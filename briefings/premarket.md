@@ -1,157 +1,149 @@
-# 🌅 Briefing pré-ouverture : séance du lundi 30/11/2026
+# 🌅 Briefing pré-ouverture : séance du mardi 01/12/2026
 
-*Préparé le samedi 28/11/2026 à 11 h 35 (heure de Paris), à partir de la dernière séance : le vendredi 27/11, raccourcie (clôture à 13 h New York, 19 h Paris). Les volumes du 27/11 sont donc faibles : un volume relatif autour de 0,4 à 0,7 est normal. Ce n'est pas un conseil en investissement.*
+*Préparé le lundi 30/11/2026 à 22 h 25 (heure de Paris), juste après la clôture. Données FMP (journalier) et Twelve Data (5 min, cotations). Ce n'est pas un conseil en investissement.*
 
-**Horaires lundi (heure de Paris)** : ouverture à **15 h 30**, clôture à **22 h**. Les États-Unis et l'Europe sont tous les deux à l'heure d'hiver, donc il n'y a pas de décalage particulier.
+**Horaires mardi (heure de Paris)** : ouverture à **15 h 30**, clôture à **22 h**. États-Unis et Europe à l'heure d'hiver : pas de décalage.
 
-**Contexte** : vendredi, rebond général après Thanksgiving (SPY +1,6 %, QQQ +2,7 %). Les indices restent sous leurs EMA 20 et 50 journalières, donc en tendance de fond **baissière**. Le rebond a eu lieu avec peu de volume : il doit être confirmé lundi, avec le vrai volume.
+**Contexte** : lundi, le rebond continue avec le vrai volume (SPY +0,6 % à 732,92, QQQ +1,1 % à 658,03), mais les deux indices restent **sous leur EMA 20** (735,5 et 663,5) : tendance de fond toujours **baissière**, rebond à confirmer. Grosse journée sur **GOOGL (+7,4 %, volume relatif 1,4)**. Le **dollar** est au plus haut de l'année (UUP 29,84, plus haut 52 semaines 29,88) ; l'or et l'argent baissent.
+
+**Données manquantes** : WTI, et structure journalière de USO et UUP (refusées par FMP ; seule la cotation Twelve Data du jour est utilisée). AVGO, MU, MSTR, SMCI, MARA et QQQ viennent de Twelve Data : leur volume relatif du jour n'est pas fiable (n.d.). Les bougies journalières FMP de **NVDA** contiennent des sauts anormaux (−14 % puis +33 % d'une séance à l'autre) : son ATR est probablement surestimé.
 
 ---
 
 ## 1. Scanner actions
 
-| Action | Clôture | Var. | ATR 14 | Vol. moyen | Tendance (EMA 20/50) | RSI | Haut / bas 27/11 |
-|---|---|---|---|---|---|---|---|
-| TSLA | 400,00 | +5,2 % | 4,9 % | 13,6 Md$ | Haussière | 56 | 401,18 / 384,66 |
-| PLTR | 172,17 | +5,2 % | 5,6 % | 4,2 Md$ | Neutre | 52 | 173,22 / 164,80 |
-| META | 628,96 | +3,1 % | 4,1 % | 10,6 Md$ | Neutre | 50 | 636,62 / 620,80 |
-| AMZN | 254,12 | +4,0 % | 4,1 % | 13,4 Md$ | Neutre (sur l'EMA 20) | 49 | 255,28 / 248,45 |
-| AAPL | 358,54 | +0,8 % | 2,3 % | 17,6 Md$ | Haussière | 60 | 359,50 / 355,64 |
-| MSFT | 492,85 | +0,6 % | 3,4 % | 15,2 Md$ | Neutre | 40 | 500,47 / 488,83 |
-| GOOGL | 274,96 | +0,7 % | 4,3 % | 11,2 Md$ | Baissière | 38 | 279,58 / 270,03 |
-| NFLX | 60,93 | +2,6 % | 3,3 % | 2,4 Md$ | Baissière | 45 | 61,12 / 59,98 |
-| AVGO* | 312,34 | +3,8 % | n.d. | ≈ 10 Md$ | n.d. | n.d. | 313,13 / 304,75 |
-| NVDA | 150,49 | +0,8 % | 8,6 % | 58 Md$ | Baissière | 38 | 151,98 / 145,39 |
-| AMD | 424,54 | +4,6 % | 10,7 % | 22,7 Md$ | Baissière | 41 | 426,88 / 398,59 |
-| INTC | 57,40 | +5,4 % | 9,4 % | 9,2 Md$ | Baissière | 40 | 58,38 / 54,55 |
-| COIN | 107,04 | +3,2 % | 8,1 % | 1,2 Md$ | Baissière | 32 | 108,90 / 104,42 |
-| MU* | 646,95 | +7,6 % | n.d. | ≈ 24,6 Md$ | n.d. | n.d. | 654,44 / 607,27 |
-| MSTR* | 81,62 | +2,1 % | n.d. | ≈ 2,0 Md$ | n.d. | n.d. | 84,67 / 78,84 |
-| HOOD | 67,92 | +3,3 % | 7,6 % | 1,5 Md$ | Baissière | 34 | 69,13 / 65,52 |
-| SOFI | 13,37 | +2,3 % | 6,2 % | 0,77 Md$ | Baissière | 38 | 13,56 / 13,10 |
-| RIVN | 12,18 | +4,0 % | 5,6 % | 0,41 Md$ | Neutre | 48 | 12,20 / 11,81 |
-| UBER | 66,63 | +0,4 % | 3,6 % | 1,3 Md$ | Baissière | 46 | 67,76 / 66,45 |
-| BA | 167,24 | +1,7 % | 3,2 % | 1,2 Md$ | Baissière | 44 | 167,57 / 164,59 |
-| SMCI* | 23,76 | +1,9 % | n.d. | ≈ 0,97 Md$ | n.d. | n.d. | 24,19 / 22,91 |
-| MARA* | 5,59 | +3,1 % | n.d. | ≈ 0,21 Md$ | n.d. | n.d. | 5,69 / 5,31 |
-| SPY | 728,32 | +1,6 % | 2,1 % | 47,7 Md$ | Baissière | 45 | 729,15 / 719,61 |
-| QQQ* | 650,99 | +2,7 % | n.d. | ≈ 42,5 Md$ | n.d. | n.d. | 651,34 / 636,72 |
+| Action | Clôture | Var. | ATR 14 | Vol. moyen | Vol. rel. | Tendance (EMA 20/50) | RSI | Haut / bas 30/11 |
+|---|---|---|---|---|---|---|---|---|
+| TSLA | 413,73 | +3,4 % | 4,7 % | 13,6 Md$ | 1,18 | Haussière | 60 | 417,00 / 404,11 |
+| GOOGL | 295,16 | +7,4 % | 4,2 % | 11,2 Md$ | 1,43 | Neutre (> EMA 20, < EMA 50 307) | 51 | 295,72 / 278,40 |
+| META | 633,47 | +0,7 % | 4,0 % | 10,6 Md$ | 1,01 | Neutre | 51 | 641,82 / 621,80 |
+| AMZN | 258,74 | +1,8 % | 4,0 % | 13,4 Md$ | 0,75 | Haussière | 52 | 261,14 / 255,63 |
+| AAPL | 354,00 | −1,3 % | 2,3 % | 17,6 Md$ | 1,03 | Haussière | 55 | 359,44 / 352,13 |
+| PLTR | 168,39 | −2,2 % | 5,6 % | 4,2 Md$ | 0,97 | Neutre | 49 | 174,17 / 168,34 |
+| AVGO | 324,10 | +3,8 % | 6,0 % | 10,5 Md$ | n.d. | Baissière | 49 | 329,78 / 318,96 |
+| MSFT | 487,20 | −1,2 % | 3,3 % | 15,2 Md$ | 1,07 | Baissière | 38 | 495,87 / 485,79 |
+| NFLX | 61,58 | +1,1 % | 3,2 % | 2,4 Md$ | 1,03 | Neutre | 47 | 61,84 / 59,87 |
+| BA | 170,98 | +2,2 % | 3,2 % | 1,2 Md$ | 0,98 | Neutre | 49 | 171,97 / 166,54 |
+| UBER | 65,83 | −1,2 % | 3,6 % | 1,3 Md$ | 0,61 | Baissière | 44 | 66,49 / 65,18 |
+| RIVN | 12,24 | +0,5 % | 5,4 % | 0,41 Md$ | 1,06 | Neutre | 49 | 12,41 / 12,01 |
+| SOFI | 13,48 | +0,8 % | 5,9 % | 0,77 Md$ | 0,78 | Baissière | 39 | 13,57 / 13,16 |
+| HOOD | 69,31 | +2,1 % | 7,2 % | 1,5 Md$ | 0,81 | Baissière | 37 | 69,50 / 67,20 |
+| NVDA | 152,55 | +1,4 % | 8,2 %* | 58 Md$ | 0,72 | Baissière | 39 | 153,35 / 146,88 |
+| COIN | 103,91 | −2,9 % | 8,2 % | 1,2 Md$ | 0,95 | Baissière | 31 | 108,85 / 103,00 |
+| INTC | 59,20 | +3,1 % | 8,8 % | 9,2 Md$ | 0,68 | Baissière | 42 | 59,57 / 57,52 |
+| MU | 690,34 | +6,7 % | 9,7 % | 26,5 Md$ | n.d. | Baissière | 44 | 703,33 / 670,00 |
+| SMCI | 23,77 | +0,0 % | 9,9 % | 1,3 Md$ | n.d. | Baissière | 38 | 24,36 / 23,49 |
+| AMD | 427,78 | +0,8 % | 10,0 % | 22,7 Md$ | 0,54 | Baissière | 41 | 437,32 / 426,47 |
+| MSTR | 79,64 | −2,4 % | 10,7 % | 2,2 Md$ | n.d. | Baissière | 28 | 82,10 / 77,35 |
+| MARA | 5,76 | +3,0 % | 11,8 % | 0,26 Md$ | n.d. | Baissière | 39 | 6,02 / 5,58 |
+| SPY | 732,92 | +0,6 % | 2,0 % | 47,7 Md$ | 0,89 | Baissière | 47 | 735,74 / 728,83 |
+| QQQ | 658,03 | +1,1 % | 3,1 % | 41,8 Md$ | n.d. | Baissière | 46 | 661,77 / 653,45 |
 
-\* Ces symboles ne sont pas couverts par l'abonnement FMP. Pour eux, j'ai seulement la cotation Twelve Data : l'ATR, les EMA et le RSI ne sont pas calculés, et le volume moyen est estimé à partir du volume moyen Twelve Data.
+\* ATR NVDA faussé par des sauts suspects dans les données FMP.
 
-**Résultats d'entreprises** : aucune de tes actions ne publie le 30/11 ni avant l'ouverture du 01/12. Le calendrier FMP ne liste que NIO, le 01/12.
+**Résultats d'entreprises** : aucune action de ta liste ne publie avant ou pendant la séance du 01/12 (le calendrier FMP ne liste que NIO).
 
 ### ✅ À trader
-1. **TSLA** : la seule tendance haussière propre parmi les grosses valeurs. Clôture sur le chiffre rond de **400**, sous le plus haut de séance 401,18 et le plus haut des 20 jours 414,23 (de la liquidité au-dessus).
-2. **PLTR** : +5,2 %, CHoCH haussier en gap vendredi, ATR de 5,6 %. Structure 5 min haussière.
-3. **META** : EQH 630,09 / 630,12 non prises juste au-dessus du prix. Retournement 5 min **en attente de CHoCH**.
-4. **AMZN** : catalyseur **Cyber Monday** (30/11). +4 % vendredi, prix sur l'EMA 20 et l'EMA 50. Plus haut des 20 jours à 275,34.
-5. **AAPL** : tendance haussière, RSI 60, près du plus haut des 20 jours à 360,83 (liquidité au-dessus). ATR juste suffisant (2,3 %) : objectifs modestes.
+1. **TSLA** : tendance haussière, +3,4 % avec volume (1,18). Ouverture à 417 qui a **pris le plus haut des 20 jours (414,23)** puis clôture dessous : prise de liquidité journalière à surveiller. Range serré 411,5–414,9 en fin de séance.
+2. **GOOGL** : **catalyseur** (+7,4 %, volume relatif 1,43), clôture près du plus haut. Plus haut des 20 jours à **304,97** (liquidité au-dessus), EMA 50 à 307.
+3. **META** : range 621,8–641,8, structure 5 min haussière ; retournement haussier validé dans la journée. Plus haut des 20 jours à 648,45.
+4. **AMZN** : tendance haussière (au-dessus des EMA 20/50), +1,8 %. Plus haut des 20 jours à 275,34.
+5. **AAPL** : tendance haussière mais repli de −1,3 % après un rejet de 359,4 (sous le plus haut des 20 jours 360,83). ATR juste suffisant (2,3 %) : objectifs modestes.
 
 ### 👀 À surveiller
-- **AVGO** : +3,8 %, clôture au plus haut (313). À confirmer avec le volume lundi.
-- **MSFT** : proche du plus bas des 20 jours, 477,39 (liquidité vendeuse) ; RSI 40. Une prise de ce plus bas suivie d'une réintégration serait un setup.
-- **GOOGL** : tendance baissière, RSI 38. Le plus bas des 20 jours (262,73) est un aimant.
-- **QQQ / SPY** : la référence du marché. Tant que SPY reste sous 735,7 (EMA 20), la tendance reste baissière.
-- **NFLX** : rebond de +2,6 % sous l'EMA 20 (61,48), un niveau à tester.
+- **AVGO** : +3,8 %, sous l'EMA 20 (325,6) qu'il teste : une cassure franche ouvrirait 337,7 (EMA 50).
+- **PLTR** : −2,2 %, clôture au plus bas du jour (168,34) et sur l'EMA 20 : support à tester.
+- **MSFT** : RSI 38, proche du plus bas des 20 jours **477,39** (liquidité vendeuse). Sweep de ce plus bas puis réintégration = setup d'achat possible.
+- **SPY / QQQ** : la référence. Tant que SPY reste sous **735,5** (EMA 20), le rebond reste un rebond dans une tendance baissière.
+- **BA** : +2,2 %, au-dessus de l'EMA 20 (169,1), plus haut des 20 jours à 179,2.
 
 ### ⛔ À éviter
-- **AMD** (ATR 10,7 %), **INTC** (9,4 %), **NVDA** (8,6 %), **COIN** (8,1 %) : **trop erratiques** (ATR supérieur à 8 %).
-- **MU** et **MSTR** : 7 % d'amplitude en une demi-séance, donc trop erratiques probablement (ATR non calculé).
-- **MARA** : **pas assez liquide** (≈ 210 M$ par jour, sous le seuil de 300 M$).
-- Aucune valeur n'est trop calme (ATR inférieur à 1,2 %), et aucune action n'est exclue pour cause de résultats.
+- **Trop erratiques (ATR > 8 %)** : AMD (10,0 %), MSTR (10,7 %), SMCI (9,9 %), MU (9,7 %), INTC (8,8 %), COIN (8,2 %), NVDA (8,2 %, donnée douteuse mais très volatile).
+- **MARA** : pas assez liquide (≈ 260 M$/jour) et ATR de 11,8 %.
+- Aucune valeur trop calme (ATR < 1,2 %), aucune exclusion pour cause de résultats.
 
 ---
 
 ## 2. Analyse institutionnelle en 5 minutes (SMC)
 
-*Bougies 5 min Twelve Data. Heures en heure de Paris pour les actions. Pour l'or, le flux n'indique pas son fuseau horaire : les heures ne sont pas garanties, et seuls les niveaux comptent.*
+*Bougies 5 min Twelve Data, heures converties en heure de Paris. Pour l'or et l'EUR/USD, le fuseau du flux n'est pas indiqué : la conversion (−10 h) est déduite de l'heure actuelle, seuls les niveaux sont garantis.*
 
-### TSLA : biais haussier
-- **Structure** : CHoCH haussier en gap le 27/11 à 15 h 30 (cassure de 383,73, plus haut de la veille), puis BOS à 16 h 20 au-dessus de 395,25. Un micro CHoCH baissier à 18 h 40 (sous 398,80) a été annulé par un CHoCH haussier à 18 h 55 (clôture 400,36).
-- **Order blocks haussiers** (non testés) : **398,19–399,03** ; 386,56–395,25 (bougie d'ouverture, large) ; 379,66–380,79. Aucun order block baissier valide.
-- **FVG non comblés** (haussiers) : **396,05–397,00**, 394,41–395,35, 389,45–390,16.
-- **Sweeps** : 15 h 35, mèche à 384,64 sous le plus bas de séance puis réintégration ; 16 h 40, mèche à 401,18 au-dessus du plus haut de séance puis clôture dessous.
-- **Liquidité** : sommets presque égaux 400,96 / 401,18 au-dessus (achat-stops). Plus haut / bas de la veille : 383,73 / 357,64.
-- **Premium / discount** : range de séance 384,64–401,18, équilibre à 392,91. Le prix est en **premium**.
-- **Retournement** : **aucun**. La tentative baissière (sweep du plus haut, puis CHoCH) a été invalidée.
-- **Plan** : achat sur repli dans le FVG **396,05–397,00** (entrée à 396,50). Stop à **394,30**. Objectif à **401,18**, puis 414 (plus haut des 20 jours). **Gain/risque ≈ 2,1**. Variante : entrée dans l'order block 398,19–399,03, avec un gain/risque de 1,5.
-- **Invalidation** : une clôture 5 min sous 394,41, puis sous 390,16 (niveau structurel).
+### TSLA : biais haussier de fond, prudence en tête de range
+- **Structure** : ouverture en gap à 415 (plus haut 416,98), purge jusqu'à 404,16, **sweep sous 405,85 à 17 h 00** puis **CHoCH haussier à 18 h 20** (au-dessus de 408,62) et montée à 414,87. Fin de séance hachée : CHoCH baissier 411,73 (20 h 40), CHoCH haussier 413,08 (20 h 55), **CHoCH baissier 411,52 à 21 h 45**.
+- **Order blocks haussiers valides** (non testés) : **398,19–399,03**, 392,55–393,87, 380,00–382,23. **Order block baissier** : **413,38–413,75** (testé).
+- **FVG haussiers non comblés** : **410,36–410,82**, 408,80–408,98, 407,40–407,61, 406,87–407,18 ; plus bas, 396,05–397,00 et 394,41–395,35.
+- **Sweeps** : sous 405,85 (17 h 00, liquidité vendeuse prise) ; **au-dessus de 414,87 à 21 h 55** (dernière bougie, clôture 413,46 dessous).
+- **Liquidité** : au-dessus, **416,98** (plus haut du jour) ; en dessous, **EQL 405,72** et plus bas du jour 404,16. Plus haut / bas de la veille : 401,18 / 384,64.
+- **Premium / discount** : dernier range 411,52–414,09, équilibre 412,80 : prix en **premium** (75 %).
+- **Retournement** : baissier **en attente de CHoCH** (sweep de 414,87 fait, il manque une clôture 5 min sous **411,52**). Le retournement haussier de 17 h–18 h 20 (sweep 405,85 → CHoCH 408,62 → FVG 406,87–407,18) est validé et toujours actif.
+- **Plan A (achat, prioritaire)** : achat au retour dans le FVG **410,36–410,82** (entrée 410,70), stop **408,50** (sous le niveau de CHoCH 408,62), objectif **416,98**. **Gain/risque ≈ 2,9**. Invalidation : clôture 5 min sous 408,6.
+- **Plan B (vente)** : seulement si clôture 5 min sous 411,52 (CHoCH). Vente au retour dans l'OB **413,38–413,75** (entrée 413,50), stop **415,10**, objectif **EQL 405,72**. **Gain/risque ≈ 4,9**. Invalidation : clôture au-dessus de 415.
+- ⚠️ Un gap à l'ouverture redéfinit tout : si TSLA ouvre au-dessus de 417, attends un retour sur 414–415 (ancien plafond) plutôt que de courir après.
 
-### PLTR : biais haussier
-- **Structure** : CHoCH haussier en gap à 15 h 30 (au-dessus de 164,75), BOS à 16 h 50 (171,04) et 17 h 20 (171,67). CHoCH baissier à 18 h 40, annulé à 18 h 55 par un CHoCH haussier au-dessus de 172,24.
-- **Order blocks haussiers** : **171,28–171,65** (non testé) ; 170,74–171,35 (testé 4 fois) ; 165,33–166,78 (non testé).
-- **FVG non comblés** (haussiers) : 170,00–170,40 et 169,12–169,43.
-- **Sweeps** : 15 h 40 sous 165,33 (réintégration) ; 17 h 35, mèche à 173,22 au-dessus du plus haut de séance puis clôture dessous.
-- **Liquidité** : au-dessus, **173,22** (plus haut de séance). En dessous, 164,80, puis le plus haut de la veille à 164,75.
-- **Premium / discount** : équilibre à 169,01. Le prix (172,25) est en **premium**.
-- **Retournement** : **aucun** (la séquence baissière a été invalidée à 18 h 55).
-- **Plan** : achat dans l'order block **171,28–171,65** (entrée à 171,47). Stop à **170,70**. Objectif à **173,22**, puis au-delà si la cassure se fait avec du volume. **Gain/risque ≈ 2,3**. Zone plus profonde possible : le FVG 170,00–170,40.
-- **Invalidation** : une clôture sous 170,40.
+### GOOGL : biais haussier fort (momentum)
+- **Structure** : série de BOS haussiers toute la journée : 283,72 (16 h 10), 292,43 (19 h 05), **292,81 (21 h 35)**. Clôture 294,87, près du plus haut 295,75.
+- **Order blocks haussiers** : **292,06–292,61** (testé), 290,63–291,56 (testé), **282,00–283,28** (non testé). Aucun OB baissier.
+- **FVG haussiers non comblés** : **292,92–293,41** (ouvert), 292,28–292,50, 290,04–290,93, 288,22–288,68, 283,28–284,00, et le gros gap d'ouverture **274,99–281,59**.
+- **Sweeps** : au-dessus de 293,02 à 20 h 10, mais suivi d'un BOS haussier (pas de retournement).
+- **Liquidité** : au-dessus, **295,75** (plus haut du jour), puis **304,97** (plus haut des 20 jours). En dessous, **EQL 291,69**.
+- **Premium / discount** : prix au-dessus du dernier range (291,69–292,81) : structure en extension, pas de zone discount proche.
+- **Retournement** : **aucun** côté baissier (pas de sweep + CHoCH).
+- **Plan** : achat au retour dans le FVG **292,92–293,41** / OB 292,06–292,61 (entrée 293,00), stop **291,40** (sous les EQL 291,69), objectifs **295,75** (gain/risque ≈ 1,7) puis **300** (≈ 4,4) et 304,97. Invalidation : clôture 5 min sous 290,63.
+- ⚠️ Après +7 %, une ouverture en baisse avec purge des EQL 291,69 puis réintégration serait un meilleur point d'entrée (stop sous la mèche).
 
-### META : neutre, retournement haussier en attente
-- **Structure** : BOS haussier à 16 h 10 (au-dessus de 626,87), puis **CHoCH baissier à 18 h 00** (sous 630,00). Clôture à 630,00, juste sous le sommet de 630,12.
-- **Order blocks haussiers** : 621,66–625,26 (non testé) ; 602,15–604,07. Aucun order block baissier valide.
-- **FVG non comblés** : baissiers 630,24–631,00 et 633,75–634,40 ; haussier 626,66–626,79.
-- **Sweeps** : 18 h 50, mèche à 626,79 sous le creux de 627,03, puis clôture à 629,04 (**prise de liquidité vendeuse**).
-- **Liquidité** : **EQH 630,09 / 630,12** non prises ; plus haut de séance à 636,62 ; plus haut de la veille à 611,05.
-- **Premium / discount** : équilibre à 628,71. Le prix est légèrement en premium.
-- **Retournement** : **en attente de CHoCH**. Le sweep est fait ; il manque une clôture 5 min au-dessus de **630,12**.
-- **Plan** : uniquement après ce CHoCH. Entrée au retour dans la dernière bougie baissière **627,33–628,11** (entrée à 627,72). Stop à **626,60**. Objectifs : 631,00, puis 634,40, puis **636,62**. **Gain/risque ≈ 2,9 sur le premier objectif**, jusqu'à 7,9 sur le dernier.
-- **Scénario inverse** : un rejet dans le FVG 630,24–631,00 sans CHoCH ouvre une vente vers 626,79, puis vers l'order block 621,66–625,26.
-- **Invalidation** : une clôture sous 626,66.
+### META : biais haussier court terme dans un range
+- **Structure** : CHoCH haussier 630,12 (15 h 30), CHoCH baissier 626,79 (16 h 05), **sweep sous 625,86 à 17 h 45 → CHoCH haussier 629,29 à 18 h 05**, BOS 631,49 (18 h 50), CHoCH baissier 631,72 (21 h 00), **CHoCH haussier 633,50 (21 h 45)**.
+- **Order blocks haussiers** : **627,07–628,26** (non testé), 632,10–633,05 (testé), 630,35–631,09 (testé), 621,66–625,26 (testé). Aucun OB baissier valide.
+- **FVG haussiers** : **628,26–629,09** (ouvert), 631,03–631,45, 625,13–627,28.
+- **Sweeps** : sous 625,86 (17 h 45) ; au-dessus de 633,50 (21 h 40).
+- **Liquidité** : au-dessus, 634,90 (sommet de 19 h 25), 636,62 (plus haut de vendredi) puis **641,82** (plus haut du jour). En dessous, **EQL 629,76**.
+- **Premium / discount** : range 630,22–633,50, équilibre 631,86 ; prix 632,29 légèrement en premium.
+- **Retournement** : haussier **validé** (sweep 625,86 → CHoCH 629,29 → OB 627,07–628,26). Baissier en attente (sweep 633,50, il manque une clôture sous 630,22).
+- **Plan** : achat dans l'OB **627,07–628,26** (idéalement après la purge des EQL 629,76 ; entrée 627,90), stop **625,50**, objectifs **634,90** (gain/risque ≈ 2,9) puis **641,82** (≈ 5,8). Invalidation : clôture 5 min sous 625,5.
+- **Scénario inverse** : clôture sous 630,22 → vente sur retour vers 632, objectif 627–628.
 
-### Or (XAU/USD) : biais haussier à court terme, de fond baissier
-- **Structure** : deux BOS baissiers (3633,32 puis 3625,01), puis un **CHoCH haussier** à 3633,32, suivi de BOS haussiers à 3638,08, 3640,33 et 3645,13.
-- **Order blocks haussiers** : **3642,06–3644,58** (non testé) ; 3629,68–3635,18 (non testé) ; 3630,16–3635,57 (testé plusieurs fois). **Order blocks baissiers** : **3677,25–3678,63** (non testé) ; 3668,51–3671,48 (testé).
-- **FVG non comblés** : haussier **3644,28–3650,46** ; baissiers 3657,13–3658,21 et 3661,00–3666,35.
-- **Sweeps** : mèche à 3617,16 sous le plus bas de séance (3619,90) puis réintégration.
-- **Liquidité** : **EQH 3678,63 / 3679,58 / 3680,12** non prises au-dessus ; EQL 3638–3639 et 3629,7 en dessous. Plus haut / bas du 27/11 (Twelve Data) : 3684,87 / 3565,54.
-- **Premium / discount** : équilibre à 3651. Le prix (≈ 3654,5) est légèrement en premium.
-- **Retournement** : **non validé**. La séquence sweep → CHoCH existe, mais l'impulsion n'a laissé ni FVG ni order block propre après le CHoCH.
-- **Plan** : achat au retour dans le FVG **3644,28–3650,46** (entrée à 3647,4, l'order block 3642–3644,6 est juste dessous). Stop à **3637**, sous les EQL. Objectif aux **EQH ≈ 3680**. **Gain/risque ≈ 3,2**.
-- **Invalidation** : une clôture 5 min sous 3629,68.
-- En journalier, la tendance reste baissière (CHoCH baissier à 3879 le 16/11), avec un FVG baissier journalier à **3712,8–3721,8** au-dessus : c'est un plafond probable.
+### Or (XAU/USD) : biais baissier, retournement baissier validé
+- **Structure** : chute de 3704 à **3609,2** (plus bas vers 15 h 30), rebond, puis **sweep au-dessus de 3638,25 / 3641,79 (18 h 50–18 h 55) → CHoCH baissier 3632,55 (20 h 05)**, BOS baissiers 3627,92 et 3626,08. Micro CHoCH haussier 3631,19 (21 h 50) annulé par un **CHoCH baissier 3625,29 (22 h 00)**. Prix ≈ 3628.
+- **Order blocks baissiers** : **3635,39–3641,66** et 3636,50–3645,64 (testés), 3626,70–3634,65 (testé). **Order block haussier** : **3614,64–3622,97** (non testé).
+- **FVG** : baissiers **3635,57–3639,29** (partiel) et 3656,31–3660,59 ; haussiers 3622,38–3629,02 (partiel) et **3611,77–3613,28** (ouvert).
+- **Liquidité** : **EQH 3641,53** au-dessus ; plus bas du jour **3609,2** en dessous.
+- **Premium / discount** : range 3625,29–3636,14, équilibre 3630,71 : prix en discount (27 %).
+- **Retournement** : **baissier validé** (sweep 3641,79 → CHoCH 3632,55 → OB/FVG 3637,8–3639,1).
+- **Plan** : vente au retour dans **3637,8–3639,1** (entrée 3638,5, sous les EQH), stop **3644,7**, objectifs **3625,3** (gain/risque ≈ 2,1) puis **3609,2** (≈ 4,7). Invalidation : clôture 5 min au-dessus de 3645.
+- **Journalier** : tendance baissière (sous EMA 20 3783 et EMA 50 3968, RSI 38), dernier CHoCH baissier à 3879 (16/11). Lundi, **sweep du plus haut de vendredi (3712,8) puis rejet** : signal vendeur. FVG baissier journalier **3759–3839** = plafond.
 
-### EUR/USD : biais baissier
-- **Structure** : CHoCH baissier à 14 h 00 (sous 1,09619), puis une série de BOS baissiers jusqu'au dernier, à **22 h 35**, sous 1,09335. Plus bas du jour à 1,09312.
-- **Order blocks baissiers non testés** : 1,09390–1,09407 et **1,09510–1,09544** ; plus haut, 1,09753–1,09786. Aucun order block haussier valide.
-- **FVG baissiers non comblés** : 1,09376–1,09390 ; 1,09471–1,09492 ; **1,09519–1,09589** ; 1,09735–1,09754.
-- **Sweeps** : EQL 1,09321 / 1,09325 / 1,09331 balayées (mèche à 1,09312), puis clôture au-dessus.
-- **Liquidité** : au-dessus, EQH 1,0936–1,0938, puis 1,0941, puis **1,0954–1,0955**. En dessous, rien de visible sous 1,0931.
-- **Premium / discount** : range 1,09312–1,09683, équilibre à 1,09498. Le prix (1,0935) est en **discount profond**.
-- **Retournement haussier** : **en attente de CHoCH**. Le sweep des EQL est fait ; il manque une clôture au-dessus de 1,09359.
-- **Plan A (vente, prioritaire)** : vendre dans la zone 1,09519–1,09549 (FVG, order block et EQH), après un sweep de 1,0955 suivi d'un CHoCH baissier. Entrée à 1,0953, stop à **1,0960**, objectif à **1,0931**. **Gain/risque ≈ 3,1**. Invalidation : une clôture au-dessus de 1,09589.
-- **Plan B (achat)** : seulement si le CHoCH au-dessus de 1,09359 se produit. Entrée au retest vers 1,0934, stop à 1,09305, objectif à 1,0941. Gain/risque ≈ 2,4.
+### EUR/USD : biais baissier de fond, retournement haussier intraday validé
+- **Structure** : CHoCH baissier 1,09055 puis BOS baissiers jusqu'à 1,08776. **Sweep des EQL 1,08645 (18 h 05) → CHoCH haussier 1,08735 (18 h 55)**, BOS haussiers 1,08843 (19 h 50) et 1,08898 (21 h 00), puis CHoCH baissier 1,08858 (21 h 35). Prix 1,08845.
+- **Order blocks** : haussier **1,08694–1,08730** (non testé) ; baissiers **1,09024–1,09065** (non testé), 1,09214–1,09244 (non testé), 1,08852–1,08886 (testé).
+- **FVG** : haussiers 1,08752–1,08791 (ouverts) ; baissiers **1,09012–1,09041**, 1,08869–1,08874.
+- **Liquidité** : **EQH 1,08896** au-dessus, puis 1,0902 ; en dessous, **1,08643** (plus bas du jour, EQL purgées).
+- **Premium / discount** : range 1,08826–1,08895, équilibre 1,08861 : prix en discount.
+- **Retournement** : haussier **validé** (sweep 1,08645 → CHoCH 1,08735 → OB 1,08694–1,08730). Nouveau sweep sous 1,08858 à 21 h 15 : en attente de CHoCH.
+- **Plan A (achat)** : achat au retour dans l'OB **1,08694–1,08730** (entrée 1,0871), stop **1,0863** (sous le sweep), objectif **EQH 1,0890** (gain/risque ≈ 2,4), puis 1,0902 (≈ 3,9). Invalidation : clôture 5 min sous 1,0864.
+- **Plan B (vente, dans la tendance de fond)** : vente dans l'OB/FVG **1,0901–1,0907** après sweep des EQH 1,0890 et CHoCH baissier, stop 1,0912, objectif 1,0864 (≈ 5).
+- **Journalier** : tendance baissière (RSI 29,5), **sweep du plus bas des 20 jours (1,0881)** : retournement haussier journalier en attente de CHoCH.
 
 ---
 
-## 3. Macro (journalier, clôture du 27/11)
+## 3. Macro (journalier)
 
-| Actif | Var. | Tendance | Structure journalière | Zone institutionnelle la plus proche | Impact possible sur les actions |
-|---|---|---|---|---|---|
-| Or (XAU) | +3,8 %* | Baissière, RSI 39 | CHoCH baissier à 3879 (16/11) | FVG baissier 3712,8–3721,8 | Fort rebond en marché peu liquide : couverture plutôt que fuite vers le refuge. Au-dessus de 3722, prudence sur le risque. |
-| Argent (XAG) | +9,1 %* | Baissière, RSI 38 | BOS baissier à 48,62 (16/11) | FVG baissier 45,79–46,76 | Rebond technique très violent, à ne pas poursuivre. |
-| Pétrole (USO) | −1,5 % (137,77) | n.d. | n.d. | Plus bas du jour 137,33 | Pétrole en baisse : moins de pression sur l'inflation, léger soutien aux valeurs tech. |
-| EUR/USD | −0,3 % | Baissière, RSI 33 | BOS baissier à 1,0953 (23/11) | FVG baissier 1,1031–1,1046 | Euro faible = dollar fort, frein pour les multinationales US. |
-| GBP/USD | −0,1 % | Baissière | CHoCH baissier à 1,3272 (12/11) | FVG baissier 1,3251–1,3266 | Confirme la force du dollar. |
-| USD/JPY | +0,2 % | Haussière | CHoCH baissier à 158,86 (20/11) | OB baissier 159,27–159,97 (prix dedans) | Sous 160, risque d'intervention du Japon : un yen qui se renforce brutalement ferait baisser l'appétit pour le risque. |
-| USD/CHF | +0,2 % | Haussière | CHoCH haussier à 0,8313 (11/11) | FVG haussier 0,8268–0,8285 | Pas de demande pour le franc suisse comme refuge. |
-| AUD/USD | +0,3 % | Baissière, RSI 29 (survente) | CHoCH baissier à 0,6894 (06/11) | FVG baissier 0,6683–0,6706 | Faible appétit pour le risque : prudence sur les valeurs cycliques. |
-| USD/CAD | 0,0 % | Haussière | CHoCH haussier à 1,4069 (06/11) | FVG baissier 1,4262–1,4266 | Stable : pas de choc pétrolier. |
-| Dollar (UUP) | +0,4 % (29,72) | Haussière | Proche du plus haut sur 52 semaines (29,84) | Plus haut sur 52 semaines, 29,84 | **Dollar fort** : vent contraire pour les grandes valeurs tech. Une cassure de 29,84 serait négative pour les actions. |
-
-\* Pour l'or et l'argent, la bougie du 27/11 de FMP couvre probablement aussi le 26/11 (Thanksgiving) : la variation est calculée par rapport au 25/11.
-**Données manquantes** : WTI (non accessible) ; tendance et structure d'USO et d'UUP non calculées (abonnement FMP insuffisant, seulement la cotation Twelve Data).
+- **Or (XAU/USD ≈ 3628, GC 3650)** : −0,5 % · baissière · CHoCH baissier 3879 (16/11), sweep 3712,8 lundi · FVG baissier 3759–3839 · or faible + dollar fort = pas de fuite vers le refuge.
+- **Argent (43,15)** : −1,3 % · baissière (RSI 36) · BOS baissier 48,62 (16/11), sweep 44,86 lundi · FVG baissier 45,78–46,76 · suit l'or, pression sur les minières.
+- **Pétrole (USO 137,48)** : −0,2 % · rejet du plus haut du jour 141,03 (bas 136,97), proche du haut de son range annuel (66–172) · structure non calculée (données refusées), WTI non disponible · pétrole cher = risque d'inflation, pression sur les taux et la tech.
+- **EUR/USD (1,0884)** : −0,4 % · baissière (RSI 29,5) · BOS baissier 1,0953 (23/11), sweep du plus bas des 20 jours · OB baissier 1,0966–1,0989 · euro faible = dollar fort.
+- **GBP/USD (1,3039)** : −0,4 % · baissière · CHoCH baissier 1,3272 (12/11), sweep 1,3024 lundi · FVG baissier 1,3251–1,3266 · confirme le dollar fort.
+- **USD/JPY (159,59)** : +0,1 % · haussière · BOS haussier 158,77 (11/11), 3 sweeps successifs des plus hauts sous 160 · OB baissier 159,63–160,27 · zone d'intervention possible du Japon : un décrochage brutal du yen ferait bouger tout le risque.
+- **USD/CHF (0,8415)** : +0,5 % · haussière · CHoCH haussier 0,8313 (11/11), sweep 0,8429 · FVG haussier 0,8268–0,8311 · le franc refuge ne monte pas : pas de stress.
+- **AUD/USD (0,6612)** : −0,5 % · baissière (RSI 25,6, survendu) · CHoCH baissier 0,6894 (06/11) · plus bas 0,6559 non pris (aimant), FVG baissier 0,6682–0,6706 · devise « risque » faible = prudence.
+- **USD/CAD (1,4283)** : +0,2 % · haussière · CHoCH haussier 1,4069 (06/11) · FVG baissier 1,4294–1,4311 juste au-dessus.
+- **Dollar (UUP 29,84)** : +0,4 % · **au plus haut de 52 semaines** (29,88) · structure non calculée · dollar fort = vent contraire pour les grandes valeurs exportatrices (AAPL, MSFT) et pour l'or.
 
 ---
 
-## 4. Règles pour lundi 30/11
+## 4. Règles pour mardi 01/12
 
-1. **Aucun ordre entre 15 h 30 et 15 h 35** : attendre la première bougie 5 min et la direction de l'écart d'ouverture. Après le pont de Thanksgiving, le vrai volume revient lundi, et les niveaux de vendredi (séance peu liquide) peuvent être balayés.
-2. **Annonces à surveiller** : lundi, fin de mois (rééquilibrage des fonds), Cyber Monday (AMZN), et probablement l'indice PMI de Chicago à 15 h 45 Paris (à vérifier dans le calendrier économique). Mardi 01/12 à 16 h, l'ISM manufacturier. Pas de nouveau trade dans les 5 minutes autour d'une annonce.
-3. **Risque maximum de 1 % du capital par trade**, stop placé dès l'entrée, et aucun trade dont le gain/risque est inférieur à 2.
+1. **Aucun ordre pendant les 5 premières minutes** (15 h 30–15 h 35) : laisse le prix prendre la liquidité d'ouverture, puis cherche sweep → CHoCH → retour dans l'OB/FVG.
+2. **Annonce macro probable à 16 h 00 (heure de Paris)** : ISM manufacturier américain (1er jour ouvré du mois, à confirmer dans ton calendrier éco). Pas de nouvelle position entre 15 h 55 et 16 h 05.
+3. **Risque maximum 1 % du capital par trade**, stop toujours posé au-delà du sweep ; on ne déplace jamais un stop pour l'éloigner.
 
-👉 **Avant l'ouverture, vérifie l'écart d'ouverture en pré-marché dans TradingView** (TSLA, PLTR, META, AMZN, QQQ). Si le prix ouvre au-delà de l'objectif ou du stop d'un plan, ce plan est annulé.
-
-*Sources : FMP (journalier) et Twelve Data (5 min et cotations). Ce n'est pas un conseil en investissement.*
+👉 Avant 15 h 30, **vérifie l'écart d'ouverture en pré-marché dans TradingView** (TSLA, GOOGL, META surtout) : un gap important déplace les zones ci-dessus.
