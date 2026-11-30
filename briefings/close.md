@@ -1,305 +1,368 @@
-# Bilan de clôture — vendredi 27/11/2026 · Plan pour lundi 30/11/2026
+# Bilan de clôture : lundi 30/11/2026 · Plan pour mardi 01/12/2026
 
-*Publié le 28/11/2026 à 11 h 26 (Paris), à titre exceptionnel pendant le week-end. Séance de vendredi raccourcie (Thanksgiving) : 9 h 30 à 13 h à New York, soit 15 h 30 à 19 h à Paris. Volumes faibles, donc les niveaux de vendredi sont moins fiables que d'habitude.*
+*Publié le 30/11/2026 à 22 h 30 (heure de Paris), après la clôture de New York. Toutes les heures sont en **heure de Paris** (New York + 6 h). Ce n'est pas un conseil en investissement.*
 
-> **Biais général :** les actions finissent la semaine en rebond (TSLA +5,2 %, AMZN +4,0 %) et toutes les clôtures se font en zone *premium* sur le 5 min. Lundi, on attend un repli vers les zones de demande avant d'acheter. Sur le journalier, NVDA, MSFT, le BTC et l'EUR/USD restent baissiers, et seul AAPL est franchement haussier.
-> Aucun `premarket.md` n'était présent dans le dépôt au moment du bilan : seuls les favoris sont analysés, plus l'or et l'EUR/USD.
+> **Biais général : mitigé, dollar fort.** Le dollar monte (UUP +0,4 %, EUR/USD au plus bas des 20 jours, USD/JPY à 159,5) et pèse sur l'or (−0,8 %) et le BTC (−2,2 %). Les actions tech se séparent : **NVDA** rebondit (+3,5 %) et **AMZN** monte (+0,8 %, Cyber Monday), mais **AAPL** (−1,4 %), **MSFT** (−1,4 %) et **PLTR** (−2,9 %) reculent. **TSLA** a pris la liquidité du plus haut des 20 jours (414,23) avant de clôturer dessous.
+> **Retournements validés (sweep → CHoCH → FVG/OB) :** AMZN haussier, NVDA haussier, AAPL baissier (en fin de séance). **En attente :** TSLA, META et EUR/USD (baissiers), BTC (haussier).
 
-**Sources :** FMP (journalier ~300 j), Twelve Data (5 min, 2000 bougies). Données manquantes ou approximatives :
-- USO et UUP en journalier FMP sont refusés par le forfait ; je les ai récupérés via Twelve Data.
-- Les moyennes mobiles et le RSI journaliers de l'or sont calculés sur le contrat à terme GC (≈ +14 $ par rapport au spot). Les niveaux intraday de l'or sont ceux du spot.
-- Les horodatages 5 min de l'or et de l'EUR/USD chez Twelve Data étaient décalés : je les ai recalés en UTC.
-- Pour le BTC, l'or et l'EUR/USD, 2000 bougies 5 min ne couvrent que 5 à 7 jours, donc les statistiques de créneaux portent sur moins de séances que les 25 visées.
+**Sources :** FMP pour le journalier (300 séances) et Twelve Data pour le 5 min (2000 bougies, soit environ 25 séances pour les actions). Ce qui manquait ou reste approximatif :
+- USO, UUP et USD/JPY viennent de Twelve Data en journalier seulement. La bougie du jour d'USO et d'UUP est un instantané partiel.
+- Les EMA, le RSI et l'ATR journaliers de l'or sont calculés sur le contrat à terme GC, qui cote environ 26 $ au-dessus du spot. Les pivots et le 5 min de l'or sont ceux du spot.
+- Les horodatages 5 min de l'or et de l'EUR/USD chez Twelve Data étaient décalés de 11 h : je les ai recalés en UTC.
+- Pour le BTC, l'or et l'EUR/USD, les créneaux horaires portent sur 7 jours seulement, et leur VWAP est une moyenne sans volume.
+- SPY et QQQ ne sont pas analysés, et je n'avais pas de calendrier macro.
+- Le `premarket.md` du 30/11 met en avant TSLA, PLTR et META : je les ai ajoutés aux favoris.
 
 ---
 
-## AAPL — 358,54 $ (+0,83 %)
-**Bilan :** progression régulière en séance courte, clôture juste sous le plus haut du jour (359,50). La tendance journalière haussière reste intacte.
+## AAPL : 354,00 $ (−1,41 %)
+**Bilan :** l'ouverture à 359 (sur le plus haut de vendredi, 359,50) a été vendue. Le titre a ensuite fait du range sous le VWAP, puis a cassé en toute fin de séance. La tendance journalière reste haussière (au-dessus de l'EMA 20).
 
 | Niveaux | |
 |---|---|
-| Pivot / R1 / R2 | 357,89 / 360,15 / 361,75 |
-| S1 / S2 | 356,29 / 354,03 |
-| Haut / Bas du jour | 359,50 / 355,64 |
-| Résistance / Support J | 360,83 / 341,0 |
-| EMA J 9 / 20 / 50 / 200 | 352,72 / 349,96 / 342,75 / 311,84 |
-| VWAP séance | 357,61 |
-| EMA 5 min 9 / 20 | 358,31 / 358,08 |
-| ATR J / 5 min | 8,24 / 0,64 |
-| RSI 14 J / 5 min | 60,2 / 60,8 |
+| Pivot / R1 / R2 | 355,18 / 358,26 / 362,51 |
+| S1 / S2 | 350,93 / 347,85 |
+| Haut / Bas du jour | 359,44 / 352,11 |
+| Résistance / Support J | 355,38 puis 360,83 / 345,13 puis 341,03 |
+| EMA J 9 / 20 / 50 / 200 | 352,98 / 350,35 / 343,19 / 313,53 |
+| VWAP séance | 355,19 |
+| EMA 5 min 9 / 20 | 355,09 / 355,22 |
+| ATR J / 5 min | 8,17 (2,3 %) / 0,77 |
+| RSI 14 J / 5 min | 55,2 / 29,3 |
 
 **SMC 5 min :**
-- Structure : haussière, avec un BOS à 358,90 (10 h 40 NY) et un autre BOS à 358,55 (12 h 50).
-- OB haussier 358,01–358,46 (testé) ; OB plus bas non testés à 353,80–354,40 et 351,07–351,93.
-- FVG haussier 357,36–357,81 (partiellement comblé) ; FVG baissier 358,69–359,07 (partiel).
-- Liquidity sweep : un seul, le haut intra 358,55 balayé à 12 h 45.
-- Liquidité restante : EQH 359,50 (= plus haut du jour) au-dessus, EQL 357,40 en dessous.
-- Premium / discount : premium (94 % du range sur 2 séances).
-- Retournement : **aucun** (il y a eu un sweep haut, mais pas de CHoCH baissier).
+- Structure : CHoCH haussier à 18 h 45, puis BOS à 19 h 15 ; CHoCH baissier à 20 h 35 ; CHoCH haussier à 21 h 10 ; **CHoCH baissier à 21 h 50** (sous 355,56).
+- OB baissiers : 355,63–356,34 (**non testé**) ; 357,22–358,51 (testé).
+- FVG baissier **355,05–355,99** (intact).
+- Sweeps : le plus haut intrajournalier 356,27 a été balayé à 21 h 20 ; deux sweeps du bas, à 354,31 (20 h 45 et 21 h 50).
+- Liquidité restante : EQH 359,39 / 359,50 au-dessus, le bas du jour 352,11 en dessous, puis les EQL 345,13 / 345,22.
+- Premium / discount : **discount** (25 % du range).
+- Retournement : **baissier VALIDÉ** sur le 5 min (sweep de 356,27, puis CHoCH baissier, puis FVG et OB). Attention : il va contre la tendance journalière.
 
 **Plan :**
-- 🟢 **Haussier (privilégié)** : on attend un repli dans le FVG 357,36–357,81 avec une bougie 5 min de rejet. Entrée ≈ 357,80, stop 357,00 (sous l'EQL), objectifs 359,50 puis 360,15 (R1). Gain/risque ≈ 2,9. Ce scénario est invalidé par une clôture 5 min sous 357,00.
-- 🔴 **Baissier** : il faut un sweep de 359,50–360,15 suivi d'un CHoCH 5 min sous 358,00. On vend sur un retour dans 358,7–359,1, avec un stop à 360,50 et des objectifs à 357,40 puis 355,64. Gain/risque ≈ 2. Ce scénario est invalidé par une clôture au-dessus de 360,83.
-- ⚪ **Range** : 357,40–359,50. On joue les bornes avec de petites tailles. Le range est invalidé dès qu'une borne casse en clôture 5 min.
+- 🔴 **Baissier (privilégié en intraday)** : on vend un retour dans le FVG 355,05–355,99 (entrée ≈ 355,50). Stop à 356,50, objectifs 352,11 puis 350,93 (S1). **Gain/risque ≈ 3,4.** Invalidé par une clôture 5 min au-dessus de 356,34.
+- 🟢 **Haussier** : il faut un sweep sous 352,11, puis un CHoCH 5 min au-dessus de 354. On achète un repli vers 352,8–353,2, stop 351,6, objectifs 355,2 (VWAP) puis 358,26. Gain/risque ≈ 1,6 puis 3,8. Invalidé par une clôture sous 351,6.
+- ⚪ **Range** : 352,11–356,34. Invalidé dès qu'une borne casse en clôture 5 min.
 
-**Créneau horaire :** le meilleur est **15 h 30–16 h 30** (Paris) : amplitude 1,60 %, directionnel 0,37. Celui à éviter est **19 h 30–20 h 30** : amplitude 0,50 %, directionnel 0,19.
-
----
-
-## MSFT — 492,85 $ (+0,60 %)
-**Bilan :** l'ouverture à 499,76 a été vendue jusqu'à 488,83, puis le titre a rebondi. Il reste sous l'EMA 20 journalière (509,5), donc la tendance de fond est baissière.
-
-| Niveaux | |
-|---|---|
-| Pivot / R1 / R2 | 494,05 / 499,27 / 505,69 |
-| S1 / S2 | 487,63 / 482,41 |
-| Haut / Bas du jour | 500,47 / 488,83 |
-| Résistance / Support J | 509,95 / 491,2–491,5 |
-| EMA J 9 / 20 / 50 / 200 | 499,43 / 509,53 / 510,53 / 475,06 |
-| VWAP séance | 491,71 |
-| EMA 5 min 9 / 20 | 491,74 / 491,38 |
-| ATR J / 5 min | 16,49 / 1,12 |
-| RSI 14 J / 5 min | 40,4 / 64,0 |
-
-**SMC 5 min :**
-- Structure : sweep du bas (488,96, 11 h 15 NY), puis cassure de 492,03 à 12 h 55.
-- OB haussier 490,65–491,54 (non testé).
-- FVG baissier 494,75–497,19 (intact, c'est le trou de l'ouverture) ; FVG haussiers anciens vers 486–488.
-- Liquidité restante : plus haut du jour 500,47 au-dessus, plus bas du jour 488,83 en dessous.
-- Premium / discount : léger premium (69 %).
-- Retournement haussier : **en attente**. Il y a eu un sweep puis une cassure, mais la cassure n'est pas un CHoCH clair. La validation viendra si 491,5 tient à l'ouverture de lundi.
-
-**Plan :**
-- 🟢 **Haussier** : on achète un repli dans l'OB 490,65–491,54. Entrée ≈ 491,50, stop 488,50 (sous le sweep), objectifs 494,75 puis 497,19 / 499,27. Gain/risque ≈ 1,9 à 2,6. Invalidé par une clôture 5 min sous 488,50.
-- 🔴 **Baissier (dans le sens du journalier)** : on attend un rejet dans le FVG 494,75–497,19 suivi d'un CHoCH 5 min. Vente ≈ 496, stop 498,50, objectif 488,83. Gain/risque ≈ 2,9. Invalidé par une clôture au-dessus de 497,2.
-- ⚪ **Range** : 488,8–494,8. Invalidé à la sortie de l'une des deux bornes.
-
-**Créneau horaire :** le meilleur est **15 h 30–16 h 30** (1,90 % ; 0,38). Celui à éviter est **20 h 30–21 h 30** (0,63 % ; 0,30).
+**Créneau horaire :** le meilleur est **15 h 30–16 h 30** (amplitude 1,59 %, directionnel 0,35). Celui à éviter est **19 h 30–20 h 30** (0,49 %, 0,18).
 
 ---
 
-## NVDA — 150,49 $ (+0,80 %)
-**Bilan :** l'ouverture a balayé le haut à 150,37, puis le titre a chuté à 145,39 avant de se reprendre fortement. Sur le journalier, la tendance reste très baissière (sous toutes les EMA, EMA 200 à 200).
+## MSFT : 487,20 $ (−1,38 %)
+**Bilan :** troisième séance de baisse. Le titre a été vendu dès l'ouverture (494,6) et clôture près du plus bas. Il reste sous ses EMA 20 et 50 journalières : la tendance de fond est **baissière**.
 
 | Niveaux | |
 |---|---|
-| Pivot / R1 / R2 | 149,29 / 153,18 / 155,88 |
-| S1 / S2 | 146,59 / 142,70 |
-| Haut / Bas du jour | 151,98 / 145,39 |
-| Résistance / Support J | 171,50 / 148,80 |
-| EMA J 9 / 20 / 50 / 200 | 154,30 / 167,82 / 189,80 / 200,10 |
-| VWAP séance | 148,35 |
-| EMA 5 min 9 / 20 | 149,36 / 148,99 |
-| ATR J / 5 min | 12,88 / 0,71 |
-| RSI 14 J / 5 min | 38,1 / 67,0 |
+| Pivot / R1 / R2 | 489,63 / 493,47 / 499,74 |
+| S1 / S2 | 483,36 / 479,52 |
+| Haut / Bas du jour | 495,90 / 485,79 |
+| Résistance / Support J | 509,95 / 486,0 puis 481,03 (plus bas des 20 jours : 477,39) |
+| EMA J 9 / 20 / 50 / 200 | 496,99 / 507,40 / 509,62 / 475,64 |
+| VWAP séance | 490,15 |
+| EMA 5 min 9 / 20 | 487,50 / 487,78 |
+| ATR J / 5 min | 16,05 (3,3 %) / 1,03 |
+| RSI 14 J / 5 min | 38,3 / 39,8 |
 
 **SMC 5 min :**
-- Structure : CHoCH haussier à 147,40 (10 h 35 NY), puis trois BOS (148,59, 149,33, 149,73).
-- OB : 148,78–149,20 (non testé), 147,86–148,25 et 146,41–147,35 (testés).
-- FVG : 148,19–148,31 et 147,70–147,97 (partiels).
-- Liquidity sweeps : 150,37 à l'ouverture, 149,62 à 12 h 25.
-- Liquidité restante : plus haut du jour 151,98 au-dessus, EQL 145,39 en dessous.
-- Premium / discount : premium (87 %).
-- Retournement haussier : **en attente**. Le CHoCH et l'OB sont là, mais aucun sweep du bas ne les a précédés.
-
-**Plan :**
-- 🟢 **Haussier** : on achète un repli dans l'OB 148,78–149,20, au-dessus du VWAP. Entrée ≈ 149,00, stop 148,20, objectifs 151,98 puis 153,18. Gain/risque ≈ 3,7. Invalidé par une clôture sous le VWAP 148,35.
-- 🔴 **Baissier (dans le sens du journalier)** : on attend un sweep de 151,98–152 puis un CHoCH 5 min sous 149,7. Vente ≈ 151, stop 152,60, objectifs 148,35 puis 146,6. Gain/risque ≈ 2,8. Invalidé par une clôture au-dessus de 153,2.
-- ⚪ **Range** : 148,3–152. Invalidé à la sortie de l'une des deux bornes.
-
-**Créneau horaire :** le meilleur est **15 h 30–16 h 30** (3,56 % ; 0,35). Celui à éviter est **20 h 30–21 h 30** (1,10 % ; 0,23).
-
----
-
-## TSLA — 400,00 $ (+5,22 %)
-**Bilan :** forte hausse sur un dépôt auprès de l'antitrust allemand, qui montre que Tesla veut racheter EMAG (machines pour engrenages de robots humanoïdes). Autre point : l'UE examinera la conduite assistée de Tesla le 15/12. Clôture au plus haut.
-
-| Niveaux | |
-|---|---|
-| Pivot / R1 / R2 | 395,28 / 405,90 / 411,80 |
-| S1 / S2 | 389,38 / 378,76 |
-| Haut / Bas du jour | 401,18 / 384,66 |
-| Résistance / Support J | 404,40 – 410,85 / 387,52 |
-| EMA J 9 / 20 / 50 / 200 | 382,94 / 381,59 / 377,44 / 379,74 |
-| VWAP séance | 395,79 |
-| EMA 5 min 9 / 20 | 399,16 / 398,60 |
-| ATR J / 5 min | 19,68 / 1,35 |
-| RSI 14 J / 5 min | 56,4 / 66,1 |
-
-**SMC 5 min :**
-- Structure : CHoCH haussier à l'ouverture, BOS à 395,25, puis une fin de séance hachée (CHoCH baissier à 398,80, puis CHoCH haussier à 399,95).
-- OB : 398,19–399,03 et 392,55–393,87 (non testés).
-- FVG haussiers intacts : 396,05–397,00, 394,41–395,35 et 389,45–390,16.
-- Liquidity sweeps : aucun.
-- Liquidité restante : EQH 400,96 et plus haut du jour 401,18 au-dessus.
-- Premium / discount : premium extrême (98 %).
+- Structure : baissière. CHoCH baissier à 19 h 25, puis **BOS à 20 h 40** (486,30) et **BOS à 21 h 35**.
+- OB baissiers **non testés** : 490,05–491,41 et 492,80–494,00.
+- FVG baissier 489,64–490,30 (intact).
+- Sweeps : aucun pendant la séance.
+- Liquidité restante : EQH 492,48 / 492,60 au-dessus ; en dessous, le bas du jour 485,79, puis les **EQL 478,69 / 478,76** et le plus bas des 20 jours, 477,39.
+- Premium / discount : **discount profond** (14 %).
 - Retournement : **aucun**.
 
 **Plan :**
-- 🟢 **Haussier** : on attend un repli dans le FVG 396–397 (ou l'OB 398,2–399). Entrée ≈ 397, stop 394,30, objectifs 404,40 puis 405,90. Gain/risque ≈ 2,7. Invalidé par une clôture sous 394,4.
-- 🔴 **Baissier** : on attend un sweep de 401,2–404,4, puis un CHoCH 5 min sous 398. Vente ≈ 401, stop 405, objectifs 395,8 (VWAP) puis 392,5. Gain/risque 1,3 à 2,1. Invalidé par une clôture au-dessus de 405,9.
-- ⚪ **Range** : 394,4–404,4. Invalidé à la sortie de l'une des deux bornes.
-- ⚠️ Après +5 % en séance courte, un gap est possible lundi : attends 15 minutes après l'ouverture.
+- 🔴 **Baissier (privilégié)** : on vend un retour dans 489,6–490,3 (FVG et VWAP), avec une entrée ≈ 490. Stop à 491,6, objectifs 485,79 puis 479,5–478,7. **Gain/risque ≈ 2,6 puis 7.** Invalidé par une clôture 5 min au-dessus de 491,41.
+- 🟢 **Haussier** : il faut un sweep de 477,4–478,7 (EQL), puis un CHoCH 5 min. On achète l'OB ou le FVG créé, stop sous la mèche du sweep, objectifs 485,8 puis 490. Invalidé par une clôture sous 477.
+- ⚪ **Range** : 485,8–491,4. Invalidé dès qu'une borne casse.
 
-**Créneau horaire :** le meilleur est **15 h 30–16 h 30** (3,35 % ; 0,45). Celui à éviter est **18 h 30–19 h 30** (0,91 % ; 0,18).
+**Créneau horaire :** le meilleur est **15 h 30–16 h 30** (1,86 %, 0,33). Celui à éviter est **20 h 30–21 h 30** (0,64 %).
 
 ---
 
-## AMZN — 254,12 $ (+3,96 %)
-**Bilan :** rachat net pendant le Black Friday, en attendant les chiffres du Cyber Monday. Le titre bute sur la zone EMA 20 / EMA 50 journalières (≈ 256).
+## NVDA : 152,55 $ (+3,55 %)
+**Bilan :** gros rebond depuis 146,88, avec la plus haute clôture depuis le 24/11. Sur le journalier, le titre reste nettement sous ses EMA 20 (166) et 50 (188) : c'est un rebond dans une tendance baissière. Avec un **ATR de 8,2 %, le titre reste trop erratique** : petite taille seulement.
 
 | Niveaux | |
 |---|---|
-| Pivot / R1 / R2 | 252,62 / 256,78 / 259,45 |
-| S1 / S2 | 249,95 / 245,79 |
-| Haut / Bas du jour | 255,28 / 248,45 |
-| Résistance / Support J | 255,36 – 257,59 / 251,93 |
-| EMA J 9 / 20 / 50 / 200 | 254,32 / 256,14 / 255,90 / 248,58 |
-| VWAP séance | 252,56 |
-| EMA 5 min 9 / 20 | 254,47 / 254,06 |
-| ATR J / 5 min | 10,45 / 0,69 |
-| RSI 14 J / 5 min | 48,6 / 57,2 |
+| Pivot / R1 / R2 | 150,97 / 155,05 / 157,56 |
+| S1 / S2 | 148,46 / 144,38 |
+| Haut / Bas du jour | 153,47 / 146,88 |
+| Résistance / Support J | 171,50 / 148,80 puis 141,17 |
+| EMA J 9 / 20 / 50 / 200 | 153,95 / 166,37 / 188,34 / 200,24 |
+| VWAP séance | 150,49 |
+| EMA 5 min 9 / 20 | 151,42 / 151,08 |
+| ATR J / 5 min | 12,45 (8,2 %) / 0,62 |
+| RSI 14 J / 5 min | 39,3 / 61,6 |
 
 **SMC 5 min :**
-- Structure : CHoCH haussier à l'ouverture, puis trois BOS (251,35, 252,13, 254,47).
-- OB : 253,75–254,14 (testé) ; 251,03–252,12 et 249,14–250,32 (non testés).
-- FVG : haussiers 252,94–253,58 (partiel) et 251,77–252,83 (intact) ; petit FVG baissier 254,26–254,52.
-- Liquidity sweeps : bas 253,2–253,5 balayé à 12 h 55, puis repris.
-- Liquidité restante : plus haut du jour 255,28 au-dessus, plus bas du jour 248,45 en dessous.
-- Premium / discount : premium (95 %).
-- Retournement : **en attente** (il y a eu un sweep bas, mais pas de nouveau CHoCH).
+- Structure : CHoCH haussier à 17 h 05 (149,85), puis BOS à 17 h 50 ; pullback baissier entre 19 h 55 et 21 h 05 ; **CHoCH haussier à 21 h 50** (151,39).
+- OB haussiers : **150,87–151,40 (non testé)** ; 149,38–149,75 et 149,63–150,34 (testés).
+- FVG haussiers intacts : **151,40–152,15**, 150,62–150,84 et 150,29–150,53.
+- Sweeps : le bas, à 147,08, balayé à 15 h 30 ; deux sweeps du haut, à 149,73 et 151,39.
+- Liquidité restante : le haut du jour 153,47 au-dessus ; les EQL 147,75 / 147,80 et 145,39 / 145,42 en dessous.
+- Premium / discount : **premium** (86 %).
+- Retournement : **haussier VALIDÉ** (sweep de 147,08, puis CHoCH haussier, puis OB 149,38–149,75).
 
 **Plan :**
-- 🟢 **Haussier** : on achète un repli dans le FVG 252,94–253,58. Entrée ≈ 253,30, stop 252,40, objectifs 255,30 puis 256,78. Gain/risque 2,2 à 3,9. Autre déclencheur possible : une clôture 5 min au-dessus de 255,36 suivie d'un retest. Invalidé par une clôture sous 252,4.
-- 🔴 **Baissier** : on attend un sweep de 255,3–256,1 puis un CHoCH 5 min. Vente ≈ 255,50, stop 256,60, objectif 252,56 (VWAP). Gain/risque ≈ 2,7. Invalidé par une clôture au-dessus de 256,8.
-- ⚪ **Range** : 252,6–255,4. Invalidé à la sortie de l'une des deux bornes.
+- 🟢 **Haussier (privilégié, petite taille)** : on achète un repli dans le FVG 151,40–152,15 (entrée ≈ 151,80). Stop à 150,80, objectifs 153,47 puis 155,05 (R1). **Gain/risque ≈ 1,7 puis 3,3.** Invalidé par une clôture 5 min sous 150,87.
+- 🔴 **Baissier** : il faut un sweep de 153,47–155, puis un CHoCH 5 min sous 151,4. On vend un retour dans la zone, stop à 155,6, objectifs 150,5 (VWAP) puis 148,46. Gain/risque ≈ 2. Invalidé par une clôture au-dessus de 155,6.
+- ⚪ **Range** : 150,5–153,5.
 
-**Créneau horaire :** le meilleur est **15 h 30–16 h 30** (2,51 % ; 0,36). Celui à éviter est **19 h 30–20 h 30** (0,72 % ; 0,23).
-
----
-
-## BTC/USD — 59 850 $ à la clôture du 27/11 (−1,07 %) ; ≈ 59 355 $ samedi matin
-**Bilan :** le BTC continue de baisser. Il est sous toutes les EMA journalières et son RSI journalier, à 26,6, signale une zone de survente.
-
-| Niveaux | |
-|---|---|
-| Pivot / R1 / R2 | 60 241 / 61 734 / 63 619 |
-| S1 / S2 | 58 356 / 56 863 |
-| Haut / Bas du 27/11 | 62 126 / 58 748 |
-| Résistance / Support J | 64 441 / 57 244 – 55 122 |
-| EMA J 9 / 20 / 50 / 200 | 61 242 / 64 843 / 71 026 / 74 426 |
-| VWAP (moyenne, pas de volume) | ≈ 60 850 |
-| EMA 5 min 9 / 20 | 59 469 / 59 535 |
-| ATR J / 5 min | 2 947 / 79 |
-| RSI 14 J / 5 min | 26,6 / 29,6 |
-
-**SMC 5 min :**
-- Structure : baissière, avec un BOS baissier à 59 545.
-- OB baissiers non testés : 60 014–60 053 et 60 167–60 245.
-- FVG baissier intact : 59 923–59 983.
-- Liquidity sweeps : sweeps intra vers 59 510.
-- Liquidité restante : bas du 27/11 58 792 / 58 748 en dessous.
-- Premium / discount : discount (16 %).
-- Retournement : **en attente** (pas de CHoCH haussier).
-
-**Plan (crypto 24 h / 24, les niveaux auront bougé lundi) :**
-- 🔴 **Baissier (privilégié)** : on vend un rejet dans la zone 59 920–60 050 (FVG + OB). Stop 60 300, objectifs 58 792 puis 58 356. Gain/risque ≈ 4. Invalidé par une clôture 5 min au-dessus de 60 250.
-- 🟢 **Haussier** : il faut un sweep sous 58 750 / 58 356, puis un CHoCH 5 min au-dessus de ≈ 59 600. Achat ≈ 59 000, stop 58 200, objectifs 60 240 (pivot) puis 61 000. Gain/risque ≈ 1,6. Invalidé sous 58 200.
-- ⚪ **Range** : 58 750–60 250. Invalidé à la sortie de l'une des deux bornes.
-
-**Créneau horaire (7 jours seulement) :** le meilleur est **14 h–15 h** (Paris). Celui à éviter est **22 h–23 h**, avec un directionnel de seulement 0,09.
+**Créneau horaire :** le meilleur est **15 h 30–16 h 30** (3,58 %, 0,33). Celui à éviter est **20 h 30–21 h 30** (1,12 %).
 
 ---
 
-## Or (XAU/USD spot) — 3 654 $ (+2,4 %)
-**Bilan :** rebond technique depuis 3 556 dans une tendance journalière baissière (sous l'EMA 20 à ≈ 3 797, RSI 39).
+## TSLA : 413,73 $ (−0,31 %)
+**Bilan :** ouverture en gap à 415. Le titre a fait un plus haut à **417**, en prenant la liquidité du plus haut des 20 jours (414,23), puis il a clôturé **dessous** : c'est un **sweep sur le journalier**. La tendance journalière reste haussière : prix au-dessus de toutes ses EMA, RSI 60.
 
 | Niveaux | |
 |---|---|
-| Pivot / R1 / R2 | 3 631,7 / 3 707,4 / 3 760,6 |
-| S1 / S2 | 3 578,6 / 3 502,9 |
-| Haut / Bas du jour | 3 684,9 / 3 556,0 |
-| Résistance / Support J | ≈ 4 097 / 3 503 – 3 425 |
-| EMA J 9 / 20 / 50 / 200 (GC) | 3 679 / 3 797 / 3 985 / 4 245 |
-| VWAP (moyenne) | ≈ 3 634 |
-| EMA 5 min 9 / 20 | 3 650,7 / 3 647,0 |
-| ATR J / 5 min | 118 / 3,4 |
-| RSI 14 J / 5 min | 38,9 / 69,5 |
+| Pivot / R1 / R2 | 411,61 / 419,12 / 424,50 |
+| S1 / S2 | 406,23 / 398,72 |
+| Haut / Bas du jour | 417,00 / 404,11 |
+| Résistance / Support J | 414,23 (prise) puis 417 / 387,52 puis 368,03 |
+| EMA J 9 / 20 / 50 / 200 | 389,10 / 384,65 / 378,86 / 384,99 |
+| VWAP séance | 410,50 |
+| EMA 5 min 9 / 20 | 413,18 / 412,99 |
+| ATR J / 5 min | 19,49 (4,7 %) / 1,11 |
+| RSI 14 J / 5 min | 60,0 / 54,3 |
 
 **SMC 5 min :**
-- Structure : sweep du bas 3 621,0 (17 h 50 UTC), puis CHoCH haussier à 3 633,3 (18 h 50 UTC), puis BOS jusqu'à 3 645,1.
-- OB haussiers : 3 629,9–3 632,5 (testé), 3 642,1–3 644,6 (non testé).
-- FVG : haussier 3 644,3–3 650,5 (intact) ; baissier 3 661,0–3 666,3 (intact).
-- Liquidité restante : plus haut du jour 3 684,9 au-dessus.
-- Premium / discount : premium (78 %).
-- Retournement haussier : **VALIDÉ** (sweep 3 621 → CHoCH 3 633,3 → OB / FVG).
+- Structure : BOS haussier à 18 h 20 (408,62) ; CHoCH baissier à 20 h 40 ; CHoCH haussier à 20 h 55 ; **CHoCH baissier à 21 h 45** (411,52).
+- OB haussiers non testés : **405,97–406,83**, 398,19–399,03 et 392,55–393,87. OB baissier 413,38–413,75 (testé).
+- FVG haussiers intacts : **410,36–410,82** et 406,87–407,18. Le gap du jour, 400,41–404,16, est partiellement comblé.
+- Sweeps : 21 h 55, mèche à 415,50 au-dessus du sommet 414,87, puis clôture dessous.
+- Liquidité restante : **EQL 405,85 / 405,90** et le bas du jour 404,11 en dessous ; le plus haut 417 au-dessus.
+- Premium / discount : **premium** (75 %).
+- Retournement : **baissier en attente**. Le sweep est venu après le CHoCH : il faut encore une clôture 5 min sous 410,36.
 
 **Plan :**
-- 🟢 **Haussier (privilégié)** : on achète un repli dans le FVG / OB 3 642–3 650. Entrée ≈ 3 646, stop 3 639. Objectifs 3 661–3 666, puis 3 684,9 et 3 707 (R1). Gain/risque de 2,5 (premier objectif) à 5,5. Invalidé par une clôture sous 3 639, et plus nettement sous 3 629.
-- 🔴 **Baissier** : on attend un rejet dans 3 661–3 666 ou un sweep de 3 685, puis un CHoCH 5 min. Vente ≈ 3 680, stop 3 692, objectif 3 632. Gain/risque ≈ 4. Invalidé au-dessus de 3 707.
-- ⚪ **Range** : 3 632–3 666. Invalidé à la sortie de l'une des deux bornes.
+- 🟢 **Haussier (tendance journalière)** : on achète un repli dans le FVG 410,36–410,82 (entrée ≈ 410,6). Stop à 409,0, objectifs 417 puis 419,12 (R1). **Gain/risque ≈ 4.** Invalidé par une clôture 5 min sous 409.
+- 🔴 **Baissier** : une clôture 5 min sous 410,36 confirme le retournement. On vend un retour dans 411,5–412,5, stop à 415,6, objectifs 406,8 puis 405,85 (EQL). Gain/risque ≈ 1,7. Invalidé par une clôture au-dessus de 415,6.
+- ⚪ **Range** : 406–417.
 
-**Créneau horaire (5 séances) :** le meilleur est **16 h–17 h** (Paris) : amplitude 0,95 %, directionnel 0,52. Celui à éviter est **01 h–02 h** (puis 12 h–13 h).
+**Créneau horaire :** le meilleur est **15 h 30–16 h 30** (3,31 %, 0,42). Celui à éviter est **18 h 30–19 h 30** (0,91 %, 0,18).
 
 ---
 
-## EUR/USD — 1,09351 (−0,31 %)
-**Bilan :** le dollar regagne du terrain. La paire termine sur son plus bas du jour, sous l'EMA 20 journalière (1,1023), RSI 34.
+## AMZN : 258,74 $ (+0,80 %)
+**Bilan :** effet **Cyber Monday**. Le titre a fait un plus haut à 261,19, consolidé, puis repris de la hauteur dans l'après-midi. Il revient sur ses EMA 20 et 50 journalières (≈ 256) : la tendance est neutre, avec un penchant haussier.
 
 | Niveaux | |
 |---|---|
-| Pivot / R1 / R2 | 1,09506 / 1,09692 / 1,10032 |
-| S1 / S2 | 1,09166 / 1,08980 |
-| Haut / Bas du jour | 1,09847 / 1,09321 |
-| Résistance / Support J | 1,10058 / 1,08812 |
-| EMA J 9 / 20 / 50 / 200 | 1,09706 / 1,10234 / 1,11404 / 1,13941 |
-| VWAP (moyenne) | ≈ 1,09609 |
-| EMA 5 min 9 / 20 | 1,09349 / 1,09349 |
-| ATR J / 5 min | 59 pips / 1,8 pip |
-| RSI 14 J / 5 min | 33,8 / 49,0 |
+| Pivot / R1 / R2 | 258,52 / 261,41 / 264,08 |
+| S1 / S2 | 255,85 / 252,96 |
+| Haut / Bas du jour | 261,19 / 255,63 |
+| Résistance / Support J | 259,49 puis 261,12 (plus haut des 20 jours : 275,34) / 257,73 puis 257,04 |
+| EMA J 9 / 20 / 50 / 200 | 255,20 / 256,39 / 256,02 / 248,76 |
+| VWAP séance | 257,58 |
+| EMA 5 min 9 / 20 | 258,72 / 258,29 |
+| ATR J / 5 min | 10,23 (4,0 %) / 0,71 |
+| RSI 14 J / 5 min | 51,5 / 50,1 |
 
 **SMC 5 min :**
-- Structure : baissière, avec quatre BOS baissiers de suite.
-- OB baissiers non testés : 1,09390–1,09407 et 1,09510–1,09544.
-- FVG baissiers intacts : 1,09376–1,09390 et 1,09471–1,09492.
-- Liquidité restante : EQH 1,09410 au-dessus, EQL 1,09321 (= plus bas du jour) en dessous.
-- Premium / discount : discount (5 %).
-- Retournement : **en attente** (sweep vers 1,0934, pas de CHoCH).
+- Structure : CHoCH baissier à 17 h 25 ; **CHoCH haussier à 19 h 15** (257,53), puis **BOS à 20 h 25** (258,17) ; micro CHoCH baissier à 21 h 00, annulé par un CHoCH haussier à 21 h 30.
+- OB haussiers : **257,78–258,09 (non testé)** ; 254,08–254,73 (non testé).
+- FVG haussiers : 254,73–255,67 (partiel) et 251,77–252,83 (intact).
+- Sweeps : à 17 h 50, les EQL 255,77 balayées jusqu'à 255,67 ; à 19 h 25, le haut 257,69.
+- Liquidité restante : le haut du jour 261,19 et R1 261,41 au-dessus ; le bas du jour 255,63 en dessous.
+- Premium / discount : équilibre (56 %).
+- Retournement : **haussier VALIDÉ** (sweep de 255,77, puis CHoCH haussier, puis BOS et OB 257,78–258,09).
 
 **Plan :**
-- 🔴 **Baissier (privilégié)** : on vend un retour dans la zone 1,0938–1,0941 (FVG + OB + EQH). Entrée ≈ 1,0940, stop 1,0946, objectifs 1,0932 puis 1,0917 (S1). Gain/risque ≈ 3,9. Invalidé par une clôture au-dessus de 1,0946.
-- 🟢 **Haussier** : il faut un sweep sous 1,0932 / 1,0917, puis un CHoCH 5 min au-dessus de 1,0941. Achat ≈ 1,0930, stop 1,0912, objectif 1,0961. Gain/risque ≈ 1,7. Invalidé sous 1,0912.
-- ⚪ **Range** : 1,0932–1,0955. Invalidé à la sortie de l'une des deux bornes.
+- 🟢 **Haussier (privilégié)** : on achète dans l'OB 257,78–258,09 (entrée ≈ 258,0). Stop à 257,2, objectifs 261,19 puis 261,41. **Gain/risque ≈ 4.** Invalidé par une clôture 5 min sous 257,2.
+- 🔴 **Baissier** : une clôture 5 min sous 257,2 casse le scénario haussier. On vend un retour sur 257,8, stop à 258,8, objectifs 255,85 puis 255,63. Gain/risque ≈ 2. Invalidé par une clôture au-dessus de 258,8.
+- ⚪ **Range** : 257,5–261,2.
 
-**Créneau horaire (5 séances) :** le meilleur est **18 h–19 h** (Paris), avec 16 h–17 h juste derrière. Celui à éviter est **07 h–08 h**.
+**Créneau horaire :** le meilleur est **15 h 30–16 h 30** (2,46 %, 0,32). Celui à éviter est **19 h 30–20 h 30** (0,72 %).
 
 ---
 
-## Macro
-- **Or :** rebond de +2,4 % (spot), mais il reste dans une tendance baissière marquée depuis ~4 200. Le rebond reste à confirmer au-dessus de 3 707.
-- **Pétrole :** USO à 137,77 (−1,5 %), toujours orienté à la baisse depuis 145,6 le 13/11. C'est un facteur de désinflation.
-- **Dollar :**
-  - UUP à 29,72 (+0,4 %, plus haut du mois proche de 29,84) ;
-  - EUR/USD à 1,0935 (−0,3 %) ;
-  - USD/JPY à 159,5, tout près de 160 : risque d'intervention du Japon, donc des mouvements brusques sont possibles sur le yen.
+## PLTR : 168,39 $ (−2,88 %)
+**Bilan :** l'ouverture à 173,4, sous le plus haut de vendredi, a été vendue toute la journée, avec une **clôture au plus bas**. Le titre est revenu juste au-dessus de son EMA 20 journalière (167,30) et reste sous son EMA 50 (173,36).
 
-**Ce que ça implique pour lundi :**
-- Un dollar ferme pèse sur l'EUR/USD et sur l'or.
-- La faiblesse du pétrole est plutôt favorable aux actions.
-- Les grosses tech restent divisées :
-  - AAPL est solide ;
-  - TSLA et AMZN rebondissent ;
-  - NVDA et MSFT sont encore fragiles sur le journalier.
-- Lundi est la première vraie séance après une semaine creuse (Thanksgiving) et le dernier jour du mois : des flux de rééquilibrage sont possibles en fin de séance.
+| Niveaux | |
+|---|---|
+| Pivot / R1 / R2 | 170,28 / 172,28 / 176,16 |
+| S1 / S2 | 166,40 / 164,40 |
+| Haut / Bas du jour | 174,17 / 168,29 |
+| Résistance / Support J | 175,41 / 168,34 puis 165,71 |
+| EMA J 9 / 20 / 50 / 200 | 163,75 / 167,30 / 173,36 / 165,00 |
+| VWAP séance | 170,73 |
+| EMA 5 min 9 / 20 | 169,62 / 170,20 |
+| ATR J / 5 min | 9,43 (5,6 %) / 0,59 |
+| RSI 14 J / 5 min | 48,8 / 29,7 |
 
-**Agenda (à vérifier sur un calendrier économique) :**
-- Lundi : Cyber Monday (AMZN) et PMI de Chicago.
-- Mardi 01/12 : ISM manufacturier.
-- Vendredi 04/12 : rapport sur l'emploi américain (NFP).
+**SMC 5 min :**
+- Structure : baissière. CHoCH baissier à 20 h 40 (171,28), puis **BOS à 21 h 05 et 21 h 55** (169,25).
+- OB baissiers non testés : **169,67–170,45**, 171,11–171,45 et 171,90–172,23.
+- FVG baissiers : 170,45–170,86 (partiel) et 170,68–171,11 (intact). FVG haussier journalier 165,98–167,16 (gap du 27/11).
+- Sweeps : trois sweeps du bas (16 h, 21 h 10, 21 h 15). Aucun n'a tenu : le titre a fait de nouveaux BOS baissiers.
+- Liquidité restante : EQH 172,22–172,29 au-dessus ; en dessous, 168,29, puis la zone **166,0–167,2** (gap et S1).
+- Premium / discount : **discount extrême** (1 %).
+- Retournement : **aucun**.
 
-## 3 règles pour lundi
-1. **Pas d'achat au premium.** Les actions ont clôturé à 87–98 % de leur range : attends le repli dans l'OB ou le FVG, n'achète pas une cassure à l'ouverture.
-2. **Ne trade pas les 15 premières minutes** (15 h 30–15 h 45 à Paris). Laisse le gap se faire, puis travaille le créneau 15 h 45–16 h 30, le plus efficace sur les 5 actions suivies.
-3. **Stop toujours posé au-delà du sweep, gain/risque d'au moins 2**, et pas plus de 2 trades perdants dans la journée. Un retournement n'est valide qu'avec sweep → CHoCH → FVG ou OB.
+**Plan :**
+- 🔴 **Baissier (privilégié)** : on vend un retour dans l'OB 169,67–170,45 (entrée ≈ 170,0). Stop à 170,95, objectifs 167,16 puis 166,40. **Gain/risque ≈ 3 puis 3,8.** Invalidé par une clôture 5 min au-dessus de 170,86.
+- 🟢 **Haussier** : il faut un sweep de 166,0–167,2, puis un CHoCH 5 min. On achète l'OB ou le FVG, stop à 165,5, objectif 170,3 (pivot). Gain/risque ≈ 2,5. Invalidé par une clôture sous 165,5.
+- ⚪ **Range** : 168,3–170,9. Peu probable après une clôture sur le plus bas.
 
-*Ce bilan est une analyse technique automatisée. Ce n'est pas un conseil en investissement.*
+**Créneau horaire :** le meilleur est **15 h 30–16 h 30** (3,68 %, 0,26). Celui à éviter est **19 h 30–20 h 30** (0,94 %).
+
+---
+
+## META : 633,47 $ (+0,42 %)
+**Bilan :** séance en V. Le titre est monté à 641,85 à l'ouverture, a été vendu jusqu'à 621,80, puis est remonté. Il bute sous l'EMA 50 (639) et l'EMA 200 (643) journalières.
+
+| Niveaux | |
+|---|---|
+| Pivot / R1 / R2 | 632,37 / 642,95 / 652,42 |
+| S1 / S2 | 622,90 / 612,32 |
+| Haut / Bas du jour | 641,85 / 621,80 |
+| Résistance / Support J | 634,68 puis 643,09 / 618,92 puis 609,0 |
+| EMA J 9 / 20 / 50 / 200 | 613,96 / 621,46 / 638,97 / 643,01 |
+| VWAP séance | 632,00 |
+| EMA 5 min 9 / 20 | 633,09 / 632,65 |
+| ATR J / 5 min | 25,07 (4,0 %) / 1,73 |
+| RSI 14 J / 5 min | 51,4 / 49,3 |
+
+**SMC 5 min :**
+- Structure : CHoCH haussier à 18 h 05, puis BOS à 18 h 50 ; CHoCH baissier à 21 h 00 ; CHoCH haussier à 21 h 45 (633,50).
+- OB haussiers : **627,07–628,26 (non testé)** ; 630,35–631,09 et 632,10–633,05 (testés). OB baissier 626,85–637,05 (la bougie d'ouverture, testée).
+- FVG haussier **628,26–629,09** (intact).
+- Sweeps : à 18 h 05 et 18 h 15, sweeps du haut (630,1 et 631,0) ; à **21 h 50, sweep du plus haut de vendredi (636,62)**, mèche à 639,24 puis clôture dessous.
+- Liquidité restante : EQL 630,0 / 630,2 et 625,86 en dessous ; le haut du jour 641,85 au-dessus.
+- Premium / discount : équilibre (58 %).
+- Retournement : **baissier en attente**. Le sweep de 636,62 n'est pas encore suivi d'un CHoCH, qu'il faudrait sous 631,7.
+
+**Plan :**
+- 🟢 **Haussier** : on achète dans le FVG 628,26–629,09 ou l'OB 627–628 (entrée ≈ 628,8). Stop à 626,5, objectifs 636,6 puis 641,85. **Gain/risque ≈ 3,4.** Invalidé par une clôture 5 min sous 626,5.
+- 🔴 **Baissier** : il faut un CHoCH 5 min sous 631,7. On vend un retour dans 633–634, stop à 637,1, objectifs 630,0 puis 625,86. Gain/risque ≈ 2,1. Invalidé par une clôture au-dessus de 637,1.
+- ⚪ **Range** : 626–641,85. Les bornes sont larges : on attend une réaction aux extrêmes.
+
+**Créneau horaire :** le meilleur est **15 h 30–16 h 30** (2,24 %, 0,27). Celui à éviter est **20 h 30–21 h 30** (0,72 %).
+
+---
+
+## BTC/USD : 58 664 $ (−2,15 % sur la journée UTC)
+**Bilan :** une chaîne de BOS baissiers toute la journée, jusqu'à 57 817. La tendance journalière est très baissière : prix sous toutes ses EMA, RSI 26 (survente). Le dollar fort pèse.
+
+| Niveaux | |
+|---|---|
+| Pivot / R1 / R2 | 58 982 / 60 147 / 61 630 |
+| S1 / S2 | 57 499 / 56 334 |
+| Haut / Bas du jour | 60 465 / 57 817 |
+| Résistance / Support J | 62 126 / 57 244 puis 55 122 (plus bas des 20 jours) |
+| EMA J 9 / 20 / 50 / 200 | 60 275 / 63 403 / 69 700 / 74 052 |
+| VWAP (moyenne sans volume) | ≈ 59 465 |
+| EMA 5 min 9 / 20 | 58 562 / 58 420 |
+| ATR J / 5 min | 2 808 (4,8 %) / 146 |
+| RSI 14 J / 5 min | 26,5 / 63,2 |
+
+**SMC 5 min :**
+- Structure : BOS baissiers à 16 h 25, 19 h, 19 h 55 et 21 h 05 ; **CHoCH haussier à 22 h** (58 502).
+- OB haussier 58 316–58 394 (non testé). OB baissier 58 861–58 986 (testé).
+- FVG haussiers intacts : **58 394–58 544** et 58 094–58 186.
+- Sweeps : deux sweeps du haut dans la nuit (60 456 et 60 614), un sweep du bas à 59 247 à 14 h 45.
+- Liquidité restante : **EQH 59 458 et 59 715–59 734** au-dessus ; 57 817 puis 57 244 en dessous.
+- Premium / discount : discount (28 %).
+- Retournement : **haussier en attente**. Le CHoCH et le FVG sont là, mais le bas 57 817 n'a balayé aucun niveau clé.
+
+**Plan :**
+- 🟢 **Haussier (contre-tendance, petite taille)** : on achète dans 58 400–58 540, stop à 58 150, objectif 59 458 (EQH). **Gain/risque ≈ 3.** Invalidé par une clôture 5 min sous 58 150.
+- 🔴 **Baissier (tendance)** : on attend un rejet dans 59 458–59 734 suivi d'un CHoCH baissier. Vente avec stop à 60 000, objectifs 57 817 puis 57 244. Gain/risque ≈ 3. Invalidé par une clôture au-dessus de 60 000.
+- ⚪ **Range** : 57 800–59 750.
+
+**Créneau horaire** (journée européenne et américaine) : le meilleur est **15 h–16 h** (1,53 %, 0,33). Celui à éviter est **13 h–14 h** (0,73 %, 0,12).
+
+---
+
+## Or (XAU/USD spot) : ≈ 3 628 $ (GC −0,81 %)
+**Bilan :** l'or a été vendu depuis 3 701 jusqu'à 3 609, sous la pression du dollar. Sur le journalier (contrat GC), le prix est sous ses EMA 20, 50 et 200 : tendance **baissière**.
+
+| Niveaux (spot) | |
+|---|---|
+| Pivot / R1 / R2 | 3 646,1 / 3 683,0 / 3 737,9 |
+| S1 / S2 | 3 591,2 / 3 554,3 |
+| Haut / Bas du jour | 3 701,0 / 3 609,2 |
+| Résistance / Support J (GC) | 4 097 / 3 503 puis 3 425 |
+| EMA J 9 / 20 / 50 / 200 (GC) | 3 674 / 3 783 / 3 972 / 4 244 |
+| VWAP (moyenne sans volume) | ≈ 3 651 |
+| EMA 5 min 9 / 20 | 3 628,4 / 3 629,3 |
+| ATR J (GC) / 5 min | 116,5 (3,2 %) / 3,4 |
+| RSI 14 J / 5 min | 38,2 / 46,8 |
+
+**SMC 5 min :**
+- Structure : baissière. CHoCH baissier à 20 h 05, puis BOS à 21 h 05 et 21 h 30 ; un CHoCH haussier à 21 h 50, aussitôt annulé par un CHoCH baissier à 22 h.
+- OB baissiers : 3 626,7–3 634,6 et 3 635,4–3 641,7 (testés).
+- FVG baissier 3 656,7–3 660,6 (intact) ; FVG haussier **3 611,8–3 613,3** (intact).
+- Sweeps : deux sweeps du bas le matin (3 648 et 3 650,7), un à 17 h 45 (3 626,1) ; un sweep du haut à 18 h 55 (3 641,8).
+- Liquidité restante : le bas du jour 3 609 en dessous ; l'EQH 3 677 au-dessus.
+- Premium / discount : discount (21 %).
+- Retournement : **aucun**.
+
+**Plan :**
+- 🔴 **Baissier (privilégié)** : on vend un retour dans 3 634–3 641 (OB), stop à 3 645, objectifs 3 609 puis 3 591 (S1). **Gain/risque ≈ 3,5.** Invalidé par une clôture 5 min au-dessus de 3 645.
+- 🟢 **Haussier** : il faut un sweep sous 3 609, puis un CHoCH 5 min. On achète l'OB ou le FVG, stop à 3 600, objectif 3 646 (pivot). Gain/risque ≈ 2,5.
+- ⚪ **Range** : 3 609–3 646.
+
+**Créneau horaire** (heures de Paris, calculé en UTC) : le meilleur est **14 h–15 h** (0,60 %, 0,34). Celui à éviter est **10 h–11 h** (0,21 %, 0,09).
+
+---
+
+## EUR/USD : 1,0884 (−0,48 %)
+**Bilan :** l'euro a cassé le plus bas des 20 jours à 1,0867 (spot à 1,0864). RSI journalier 29,4, donc survendu. Le prix est sous toutes ses EMA : tendance **baissière**.
+
+| Niveaux | |
+|---|---|
+| Pivot / R1 / R2 | 1,0899 / 1,0931 / 1,0979 |
+| S1 / S2 | 1,0852 / 1,0820 |
+| Haut / Bas du jour | 1,0947 / 1,0867 |
+| Résistance / Support J | 1,1006 / 1,0881 (cassé), puis plus de support sur 80 jours |
+| EMA J 9 / 20 / 50 / 200 | 1,0946 / 1,1002 / 1,1122 / 1,1385 |
+| VWAP (moyenne sans volume) | ≈ 1,0903 |
+| EMA 5 min 9 / 20 | 1,0884 / 1,0885 |
+| ATR J / 5 min | 0,0059 (59 pips) / 2 pips |
+| RSI 14 J / 5 min | 29,4 / 44,9 |
+
+**SMC 5 min :**
+- Structure : BOS baissier à 16 h 55 ; CHoCH haussier à 18 h 55, puis BOS à 19 h 50 et 21 h ; **CHoCH baissier à 21 h 35** (1,0886).
+- OB haussier 1,0869–1,0873 (non testé) ; OB baissier 1,0885–1,0889 (testé).
+- FVG baissiers 1,0902–1,0904 (intacts ou partiels) ; FVG haussier 1,0878–1,0879.
+- Liquidité restante : **EQL 1,0864** en dessous ; EQH 1,0890 et 1,0902 au-dessus.
+- Premium / discount : discount (28 %).
+- Retournement : **en attente**. Le rebond de 18 h 55 n'est pas parti d'un sweep, et un CHoCH baissier a suivi.
+
+**Plan :**
+- 🔴 **Baissier (privilégié)** : on vend un retour dans 1,0889–1,0897, stop à 1,0905, objectifs 1,0864 puis 1,0852 (S1). **Gain/risque ≈ 2,4.** Invalidé par une clôture 5 min au-dessus de 1,0905.
+- 🟢 **Haussier** : il faut un sweep des EQL 1,0864 puis un CHoCH 5 min. On achète, stop à 1,0855, objectifs 1,0899 puis 1,0931. Gain/risque ≈ 3.
+- ⚪ **Range** : 1,0864–1,0900.
+
+**Créneau horaire** (heures de Paris) : le meilleur est **14 h–15 h** (0,15 %, 0,24). Celui à éviter est **21 h–22 h** (0,06 %).
+
+---
+
+## 🌍 Macro
+Le **dollar** se raffermit nettement :
+- UUP est à 29,84 (+0,4 %), au plus haut depuis au moins 3 mois.
+- L'**EUR/USD** casse le plus bas des 20 jours.
+- L'**USD/JPY** est à 159,5, tout près de **160**, la zone où une intervention japonaise devient possible. Une intervention ferait baisser le dollar d'un coup.
+
+L'**or** recule (−0,8 %, sous toutes ses EMA journalières) et le **BTC** casse vers 57 800 : le dollar fort et l'aversion au risque pèsent sur ces actifs. Le **pétrole** via USO (137,5, ≈ −0,2 % en instantané) reste dans sa tendance baissière depuis fin octobre (168,8 → 137,5), ce qui limite les craintes d'inflation.
+
+**Pour demain :** un dollar fort pèse plutôt sur l'or, l'EUR/USD et le BTC. On privilégie les ventes sur rebond tant que l'EUR/USD reste sous 1,0905. Côté actions, le marché trie les titres : il faut jouer la force relative (AMZN, NVDA et TSLA en tendance) et la faiblesse relative (MSFT, PLTR).
+
+**Annonces attendues** *(mon habitude des calendriers, non vérifiée car je n'avais pas de calendrier macro)* :
+- Mardi 01/12 : **ISM manufacturier de novembre à 16 h** (Paris), et probablement les **offres d'emploi JOLTS** à 16 h.
+- Vendredi 04/12 : **rapport sur l'emploi (NFP) à 14 h 30**.
+
+Tesla : le vote européen sur l'aide à la conduite a été reporté au 15/12.
+
+## ✅ 3 règles pour mardi
+1. **Ne pas trader entre 15 h 30 et 15 h 45, ni autour de 16 h (ISM).** On attend la première bougie 5 min qui clôture *après* la publication, puis on entre uniquement sur une zone (OB ou FVG) listée ci-dessus.
+2. **Un retournement compte seulement s'il a ses 3 étapes** : sweep, puis CHoCH, puis retour dans un FVG ou un OB. Les retournements « en attente » (TSLA, META, BTC, EUR/USD) ne se jouent pas avant le CHoCH.
+3. **Gain/risque d'au moins 2, et taille réduite de moitié sur NVDA et BTC** (ATR supérieur à 4,5 %). Le stop est toujours au-delà de la mèche du sweep, jamais au milieu de la zone.
+
+**Résumé :** le dollar est fort et la tech sélective. Meilleure opportunité : **AMZN**, achat dans l'OB 257,78–258,09 (retournement haussier validé), objectif 261,2, stop 257,2, gain/risque ≈ 4. Alternative : **AAPL**, vente dans le FVG 355,05–355,99 (retournement baissier validé). Meilleur créneau : **15 h 30–16 h 30** (Paris) sur toutes les actions ; le créneau à éviter se situe entre 19 h 30 et 20 h 30 selon les titres.
