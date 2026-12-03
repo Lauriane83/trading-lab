@@ -199,6 +199,7 @@ button.mini,select.mini{padding:3px 8px;font-size:12px}
 .mcell,.msym{cursor:pointer}.mcell:hover,.msym:hover{background:rgba(59,130,246,.12)}.mcell.on{outline:2px solid var(--accent);outline-offset:-2px}
 .mtfbar{flex-wrap:wrap;gap:8px}.mtflay{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0}.chk input{width:auto;margin:0}.chk{white-space:nowrap;font-size:13px;color:var(--muted);display:inline-flex;gap:4px;align-items:center}
 tr.five td{background:rgba(250,204,21,.08)}.mtfrules{margin:6px 0 8px 18px;line-height:1.7}#mtfChart{position:relative}
+.sesnow{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--panel2)}
 
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{background:var(--panel2);color:var(--muted);border-radius:0;padding:6px 10px}.seg button.on{background:var(--accent);color:#fff}
 .tvbox{height:560px;border-radius:10px;overflow:hidden}.tvh{margin:4px 0 6px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
@@ -227,7 +228,7 @@ button:disabled{opacity:.6;cursor:wait}
 <main>
 <section id="view-focus" class="view active">
   <div class="card">
-    <div class="card-h"><h2>🎯 Focus : analyse 4H → 1H → 15m → 5m → 1m</h2><span><span id="mtfStat" class="muted small"></span> <button id="mtfRe" class="ghost mini">↻ Actualiser</button></span></div>
+    <div class="card-h"><h2>🎯 Focus : analyse 4H → 1H → 15m → 5m → 1m</h2><span id="mtfSes" class="sesnow"></span><span><span id="mtfStat" class="muted small"></span> <button id="mtfRe" class="ghost mini">↻ Actualiser</button></span></div>
     <div id="mtfGrid"></div>
   </div>
   <div class="card" id="mtfView">
@@ -237,8 +238,8 @@ button:disabled{opacity:.6;cursor:wait}
     <div id="mtfLegend" class="legend"></div>
     <div id="mtfInfo"></div>
   </div>
-  <div class="card"><h3>⭐ Order block 5 étoiles : les 5 critères</h3><ol id="mtfRules" class="mtfrules"></ol>
-    <p class="muted small">Chaque critère rempli = 1 étoile. Un OB retouché ou cassé est mort : il n'est plus affiché. Séances volatiles : Europe 8h–13h, États-Unis 14h–22h (heure de Paris).</p></div>
+  <div class="card"><h3>⭐ Order block parfait : les 4 critères</h3><ol id="mtfRules" class="mtfrules"></ol>
+    <p class="muted small">Chaque critère rempli = 1 étoile. Un OB retouché ou cassé est mort : il n'est plus affiché. Chaque OB indique aussi sa séance de création : Europe (8h–13h Paris), US (14h–22h Paris) ou hors séance. Cette info ne compte pas dans la note.</p></div>
 </section>
 <section id="view-dash" class="view">
   <div class="term">
@@ -2125,10 +2126,10 @@ function attachSmc(chart, series, host, cs, r) {
 }
 const SMC_LEGEND = [['#22c55e', 'Order block haussier (demande)', 'bar'], ['#ef4444', 'Order block baissier (offre)', 'bar'], ['#38bdf8', 'FVG haussier', 'bar'], ['#fb923c', 'FVG baissier', 'bar'], ['#22c55e', 'BOS / CHoCH (pointillés serrés)', 'dash'], ['#eab308', 'Liquidity sweep ✕ et EQH/EQL $$$', 'dot'], ['#8b97ad', 'Équilibre premium / discount', 'dash']];
 
-// ===== Focus : 6 actifs, analyse multi-unités 4H → 1m, order blocks notés de 1 à 5 étoiles =====
+// ===== Focus : 6 actifs, analyse multi-unités 4H → 1m, order blocks notés de 1 à 4 étoiles =====
 const FOCUS = [['NVDA', 'Nvidia'], ['IREN', 'IREN'], ['MSTR', 'MicroStrategy'], ['XAU/USD', 'Or'], ['EUR/USD', 'Euro / dollar'], ['BTC/USD', 'Bitcoin']];
 const MTF = [['4h', '4H', 240], ['1h', '1H', 60], ['15min', '15m', 15], ['5min', '5m', 5], ['1min', '1m', 1]];
-const OB_RULES = ['Imbalance : la 3ᵉ bougie ne touche pas le haut (ou le bas) de la bougie de l\'OB', 'Dans le sens de la tendance en cours', 'L\'OB le plus bas du mouvement (le plus haut pour une vente)', 'Jamais retouché depuis sa création', 'Créé pendant une séance volatile (Europe ou États-Unis)'];
+const OB_RULES = ['Imbalance : la 3ᵉ bougie ne touche pas le haut (ou le bas) de la bougie de l\'OB', 'Dans le sens de la tendance en cours', 'L\'OB le plus bas du mouvement (le plus haut pour une vente)', 'Jamais retouché depuis sa création'];
 const mtfData = {}, mtfRes = {}, mtfErr = {};
 let mtfSym = (() => { try { return localStorage.getItem('tl_mtfSym') || 'NVDA'; } catch { return 'NVDA'; } })(), mtfTf = (() => { try { return localStorage.getItem('tl_mtfTf') || '15min'; } catch { return '15min'; } })();
 let mtfLayers = (() => { try { return JSON.parse(localStorage.getItem('tl_mtfLay')) || null; } catch { return null; } })() || { ob: 1, sr: 1, liq: 1, sw: 1, fib: 1 };
@@ -2169,6 +2170,9 @@ function sessionOf(t, dur) { // Europe : 7h–12h Londres ; États-Unis : 8h–1
     if (L >= 420 && L < 720) return 'Europe'; if (N >= 480 && N < 960) return 'US'; }
   return null;
 }
+function sessionNow() { const t = Math.floor(Date.now() / 1000), s = sessionOf(t, 1), d = new Date().getUTCDay();
+  if (d === 6 || d === 0) return { lab: 'Week-end : marchés fermés (sauf Bitcoin)', cl: 'muted' };
+  return s === 'Europe' ? { lab: '🇪🇺 Créneau du marché européen (8h–13h Paris)', cl: 'up' } : s === 'US' ? { lab: '🇺🇸 Créneau du marché américain (14h–22h Paris)', cl: 'up' } : { lab: '😴 Hors créneau Europe / États-Unis', cl: 'muted' }; }
 function mtfAnalyze(sym, cs, tfMin) {
   const r = smcAnalyze(cs); if (!r) return null;
   const n = cs.length, P = r.P, atr = r.atr, h = cs.map(x => x.high), l = cs.map(x => x.low);
@@ -2176,14 +2180,14 @@ function mtfAnalyze(sym, cs, tfMin) {
   const legOf = ob => { let s = -1; r.ev.forEach(e => { if (e.dir !== ob.dir && e.i < ob.born) s = e.i; }); return s; };
   r.obs.forEach(ob => { ob.leg = legOf(ob); });
   const obs = r.obs.map(ob => {
-    const k = ob.k, c = [false, false, false, false, false];
+    const k = ob.k, c = [false, false, false, false];
     c[0] = k + 2 < n && (ob.dir > 0 ? l[k + 2] > h[k] : h[k + 2] < l[k]);
     c[1] = ob.dir === r.trend;
     const same = r.obs.filter(o => o.dir === ob.dir && o.leg === ob.leg);
     c[2] = ob.dir > 0 ? ob.bot <= Math.min(...same.map(o => o.bot)) : ob.top >= Math.max(...same.map(o => o.top));
     let touched = null; for (let j = k + 3; j < n; j++) if (ob.dir > 0 ? l[j] <= ob.top : h[j] >= ob.bot) { touched = j; break; }
     c[3] = touched == null;
-    const ses = sessionOf(cs[k].time, tfMin); c[4] = !!ses;
+    const ses = sessionOf(cs[k].time, tfMin);
     return { ...ob, c, stars: c.filter(Boolean).length, ses, touched, dead: touched != null || ob.state === 'invalidé' };
   });
   // Supports / résistances : regroupement des points hauts et bas
@@ -2207,19 +2211,19 @@ function mtfAnalyze(sym, cs, tfMin) {
   obs.forEach(o => { o.ote = o.top >= fib.ote[0] && o.bot <= fib.ote[1]; });
   return { r, n, P, atr, trend: r.trend, obs, res, sup, liq, sweeps: r.sweeps.slice(-4), fib, tfMin };
 }
-const starStr = k => '★'.repeat(k) + '☆'.repeat(5 - k);
+const MAXS = 4, starStr = k => '★'.repeat(k) + '☆'.repeat(MAXS - k);
 const liveObs = A => A.obs.filter(o => !o.dead && o.k > A.n - 250).sort((a, b) => b.stars - a.stars || Math.abs((a.top + a.bot) / 2 - A.P) - Math.abs((b.top + b.bot) / 2 - A.P));
 function mtfPlan(sym) {
   const R = mtfRes[sym]; if (!R) return null; const b4 = R['4h'] ? R['4h'].trend : 0, b1 = R['1h'] ? R['1h'].trend : 0, bias = b4 && b4 === b1 ? b4 : b1 || b4;
   if (!bias) return { bias: 0, txt: 'Pas de direction claire en 4H / 1H : rester dehors ou attendre une cassure.' };
   for (const tf of ['15min', '5min', '1h']) { const A = R[tf]; if (!A) continue;
-    const ob = liveObs(A).filter(o => o.dir === bias && o.stars >= 4 && (bias > 0 ? o.top < A.P : o.bot > A.P) && Math.abs((o.top + o.bot) / 2 - A.P) < A.atr * 12).sort((a, b) => Math.abs((a.top + a.bot) / 2 - A.P) - Math.abs((b.top + b.bot) / 2 - A.P))[0]; if (!ob) continue;
+    const ob = liveObs(A).filter(o => o.dir === bias && o.stars >= 3 && (bias > 0 ? o.top < A.P : o.bot > A.P) && Math.abs((o.top + o.bot) / 2 - A.P) < A.atr * 12).sort((a, b) => Math.abs((a.top + a.bot) / 2 - A.P) - Math.abs((b.top + b.bot) / 2 - A.P))[0]; if (!ob) continue;
     const entry = bias > 0 ? ob.top : ob.bot, stop = bias > 0 ? Math.min(ob.bot - A.atr * 0.2, entry - A.atr * 0.6) : Math.max(ob.top + A.atr * 0.2, entry + A.atr * 0.6);
     const tg = A.liq.filter(x => bias > 0 ? x.p > Math.max(A.P, entry) : x.p < Math.min(A.P, entry)).sort((a, b) => bias > 0 ? a.p - b.p : b.p - a.p)[0] || (bias > 0 ? A.res[0] : A.sup[0]);
     const tp = tg ? tg.p : null, rr = tp ? Math.abs(tp - entry) / Math.abs(entry - stop) : null;
     return { bias, tf, ob, entry, stop, tp, tpLab: tg ? (tg.lab || 'niveau') : '', rr };
   }
-  return { bias, txt: `Biais ${bias > 0 ? 'haussier' : 'baissier'} en 4H / 1H, mais aucun order block 4★ ou 5★ intact dans ce sens en 15m / 5m / 1H : attendre.` };
+  return { bias, txt: `Biais ${bias > 0 ? 'haussier' : 'baissier'} en 4H / 1H, mais aucun order block 3★ ou 4★ intact dans ce sens en 15m / 5m / 1H : attendre.` };
 }
 
 // ---------- Dessin ----------
@@ -2238,7 +2242,7 @@ function attachMtf(chart, series, host, cs, A) {
     if (mtfLayers.sr) { A.sup.forEach((g, i) => hline(g.p, '#22c55e', [], `Support ${fmt(g.p, dp(g.p))}${g.n > 1 ? ' · ' + g.n + ' touches' : ''}`, 0, true)); A.res.forEach(g => hline(g.p, '#ef4444', [], `Résistance ${fmt(g.p, dp(g.p))}${g.n > 1 ? ' · ' + g.n + ' touches' : ''}`, 0, true)); }
     if (mtfLayers.liq) A.liq.forEach(x => hline(x.p, '#eab308', [1, 3], `$$$ ${x.lab} ${fmt(x.p, dp(x.p))}`, X(x.i) ?? 0));
     if (mtfLayers.ob) liveObs(A).filter(o => o.stars >= 3).slice(0, 6).forEach(o => { const x1 = X(o.k), y1 = Y(o.top), y2 = Y(o.bot); if ([x1, y1, y2].some(v => v == null)) return;
-      const five = o.stars === 5, col = o.dir > 0 ? '#22c55e' : '#ef4444'; ctx.fillStyle = o.dir > 0 ? `rgba(34,197,94,${five ? .28 : .14})` : `rgba(239,68,68,${five ? .28 : .14})`; ctx.fillRect(x1, y1, pw - x1, Math.max(2, y2 - y1));
+      const five = o.stars === MAXS, col = o.dir > 0 ? '#22c55e' : '#ef4444'; ctx.fillStyle = o.dir > 0 ? `rgba(34,197,94,${five ? .28 : .14})` : `rgba(239,68,68,${five ? .28 : .14})`; ctx.fillRect(x1, y1, pw - x1, Math.max(2, y2 - y1));
       ctx.strokeStyle = five ? '#facc15' : col; ctx.lineWidth = five ? 2 : 1; ctx.strokeRect(x1, y1, pw - x1, Math.max(2, y2 - y1)); ctx.lineWidth = 1;
       ctx.fillStyle = five ? '#facc15' : col; ctx.font = (five ? 'bold ' : '') + '11px system-ui,sans-serif'; ctx.fillText(`OB ${o.dir > 0 ? '▲' : '▼'} ${starStr(o.stars)}`, x1 + 4, o.dir > 0 ? y2 - 4 : y1 + 12); ctx.font = '11px system-ui,sans-serif'; });
     if (mtfLayers.sw) A.sweeps.forEach(s => { const x = X(s.i), y = Y(s.dir > 0 ? cs[s.i].low : cs[s.i].high); if (x == null || y == null) return;
@@ -2257,7 +2261,7 @@ let mtfChart = null, mtfLayer = null;
 function mtfCell(sym, iv) {
   const A = mtfRes[sym] && mtfRes[sym][iv]; if (!A) return `<td class="muted small">${mtfErr[sym] ? '⚠' : '…'}</td>`;
   const best = liveObs(A)[0], t = A.trend;
-  return `<td class="mcell ${mtfSym === sym && mtfTf === iv ? 'on' : ''}" data-s="${esc(sym)}" data-tf="${iv}"><b class="${t > 0 ? 'up' : t < 0 ? 'down' : 'muted'}">${t > 0 ? '▲' : t < 0 ? '▼' : '◆'}</b> ${best ? `<span class="${best.stars === 5 ? 'gold' : 'muted'}" title="Meilleur order block intact">${best.stars}★</span>` : '<span class="muted">–</span>'}${A.fib.inOte ? ' <small class="muted" title="Prix dans la zone Fibonacci 0,618–0,786">OTE</small>' : ''}</td>`;
+  return `<td class="mcell ${mtfSym === sym && mtfTf === iv ? 'on' : ''}" data-s="${esc(sym)}" data-tf="${iv}"><b class="${t > 0 ? 'up' : t < 0 ? 'down' : 'muted'}">${t > 0 ? '▲' : t < 0 ? '▼' : '◆'}</b> ${best ? `<span class="${best.stars === MAXS ? 'gold' : 'muted'}" title="Meilleur order block intact">${best.stars}★</span>` : '<span class="muted">–</span>'}${A.fib.inOte ? ' <small class="muted" title="Prix dans la zone Fibonacci 0,618–0,786">OTE</small>' : ''}</td>`;
 }
 function renderMtfGrid() {
   const el = $('#mtfGrid'); if (!el) return;
@@ -2284,17 +2288,17 @@ function renderMtfView() {
   add(TA.ema(cl, 20), '#f59e0b'); add(TA.ema(cl, 50), '#3b82f6'); add(TA.ema(cl, 200), '#94a3b8');
   mtfChart.timeScale().setVisibleLogicalRange({ from: Math.max(0, cs.length - 160), to: cs.length + 12 });
   mtfLayer = attachMtf(mtfChart, se, host, cs, A);
-  $('#mtfLegend').innerHTML = legendHTML([LEG.candles, LEG.candlesD, ['#f59e0b', 'EMA 20'], ['#3b82f6', 'EMA 50'], ['#94a3b8', 'EMA 200'], ['#facc15', 'Order block 5★ (cadre doré)', 'bar'], ['#22c55e', 'OB acheteur / support', 'bar'], ['#ef4444', 'OB vendeur / résistance', 'bar'], ['#eab308', 'Liquidité $$$ et sweeps ◯', 'dot'], ['#c084fc', 'Fibonacci (zone OTE 0,618–0,786 ombrée)', 'dash']]) + '<span class="muted small">Heures de Paris</span>';
+  $('#mtfLegend').innerHTML = legendHTML([LEG.candles, LEG.candlesD, ['#f59e0b', 'EMA 20'], ['#3b82f6', 'EMA 50'], ['#94a3b8', 'EMA 200'], ['#facc15', 'Order block 4/4 (cadre doré)', 'bar'], ['#22c55e', 'OB acheteur / support', 'bar'], ['#ef4444', 'OB vendeur / résistance', 'bar'], ['#eab308', 'Liquidité $$$ et sweeps ◯', 'dot'], ['#c084fc', 'Fibonacci (zone OTE 0,618–0,786 ombrée)', 'dash']]) + '<span class="muted small">Heures de Paris</span>';
   $('#mtfInfo').innerHTML = A ? mtfInfoHTML(A, cs) : '<p class="muted small">Historique insuffisant pour cette unité de temps.</p>';
 }
 function mtfInfoHTML(A, cs) {
   const t = i => fmtT(cs[i].time + parisOff()), P = A.P, f = p => fmt(p, dp(p));
-  const obs = liveObs(A).slice(0, 6), dead = A.obs.filter(o => o.dead && o.stars >= 4 && o.k > A.n - 150).length;
-  const obRow = o => `<tr class="${o.stars === 5 ? 'five' : ''}"><td class="${o.dir > 0 ? 'up' : 'down'}">${o.dir > 0 ? '▲ achat' : '▼ vente'}</td><td class="num">${f(o.bot)} – ${f(o.top)}</td><td class="gold nowrap">${starStr(o.stars)}</td>
-    <td class="small">${o.c.map((v, i) => `<span class="${v ? 'up' : 'down'}" title="${esc(OB_RULES[i])}">${v ? '✓' : '✗'}${i + 1}</span>`).join(' ')}</td><td class="small">${t(o.k)}${o.ses ? ' · ' + o.ses : ''}${o.ote ? ' · <b>OTE</b>' : ''}</td></tr>`;
+  const obs = liveObs(A).slice(0, 6), dead = A.obs.filter(o => o.dead && o.stars >= 3 && o.k > A.n - 150).length;
+  const obRow = o => `<tr class="${o.stars === MAXS ? 'five' : ''}"><td class="${o.dir > 0 ? 'up' : 'down'}">${o.dir > 0 ? '▲ achat' : '▼ vente'}</td><td class="num">${f(o.bot)} – ${f(o.top)}</td><td class="gold nowrap">${starStr(o.stars)}</td>
+    <td class="small">${o.c.map((v, i) => `<span class="${v ? 'up' : 'down'}" title="${esc(OB_RULES[i])}">${v ? '✓' : '✗'}${i + 1}</span>`).join(' ')}</td><td class="small">${t(o.k)}${' · ' + (o.ses === 'US' ? 'séance US' : o.ses === 'Europe' ? 'séance Europe' : 'hors séance')}${o.ote ? ' · <b>OTE</b>' : ''}</td></tr>`;
   const F = A.fib, pl = mtfPlan(mtfSym);
   return `<div class="bgrid"><div class="bcol"><h4>Order blocks intacts</h4>${obs.length ? `<div class="tablewrap"><table class="tbl2 dense"><tr><th>Sens</th><th>Zone</th><th>Note</th><th>Critères</th><th>Créé</th></tr>${obs.map(obRow).join('')}</table></div>` : '<p class="muted small">Aucun order block intact.</p>'}
-      <p class="muted small">${dead ? `${dead} OB de 4–5★ déjà retouchés ou cassés : morts, ignorés. ` : ''}Survole ✓ / ✗ pour voir chaque critère.</p></div>
+      <p class="muted small">${dead ? `${dead} OB de 3–4★ déjà retouchés ou cassés : morts, ignorés. ` : ''}Survole ✓ / ✗ pour voir chaque critère.</p></div>
     <div class="bcol"><h4>Niveaux</h4><ul class="points compact">
       <li class="neu"><b>Structure ${A.trend > 0 ? '<span class="up">haussière</span>' : A.trend < 0 ? '<span class="down">baissière</span>' : 'neutre'}</b>${A.r.lastEv ? ` : dernier ${A.r.lastEv.type} à ${f(A.r.lastEv.level)} (${t(A.r.lastEv.i)})` : ''}</li>
       <li class="neg"><b>Résistances</b> : ${A.res.map(g => f(g.p) + (g.n > 1 ? ` (${g.n}×)` : '')).join(' · ') || '–'}</li>
@@ -2314,6 +2318,7 @@ function mtfRestore() { try { const j = JSON.parse(localStorage.getItem(MTF_KEY)
     MTF.forEach(([iv, , m]) => { try { mtfRes[s][iv] = mtfData[s][iv] && mtfData[s][iv].length > 40 ? mtfAnalyze(s, mtfData[s][iv], m) : null; } catch {} }); }
   return j.t; } catch { return 0; } }
 let mtfLoading = false;
+function renderSesNow() { const el = $('#mtfSes'); if (!el) return; const n = sessionNow(); el.className = 'sesnow ' + n.cl; el.textContent = n.lab; }
 async function loadMtf(force) {
   if (mtfLoading) return; mtfLoading = true; const st = $('#mtfStat');
   const order = [mtfSym, ...FOCUS.map(f => f[0]).filter(s => s !== mtfSym)].sort((a, b) => (isCrypto(a) && a !== mtfSym ? -1 : 0) - (isCrypto(b) && b !== mtfSym ? -1 : 0));
@@ -2344,7 +2349,7 @@ function initMtf() {
   $('#mtfRe').onclick = () => loadMtf(true); $('#mtfTerm').onclick = () => { setLive(mtfSym); show('dash'); };
   $('#mtfRules').innerHTML = OB_RULES.map((r, i) => `<li>${esc(r)}</li>`).join('');
   const t0 = mtfRestore(); renderMtfGrid(); renderMtfView(); if (t0) $('#mtfStat').textContent = `Données du ${new Date(t0).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}, actualisation…`;
-  setInterval(refreshMtfSym, 180e3);
+  setInterval(refreshMtfSym, 180e3); renderSesNow(); setInterval(renderSesNow, 60e3);
 }
 
 // ===== Briefing pré-ouverture (scanner 5 min) et plan de clôture (niveaux + meilleur créneau) =====
