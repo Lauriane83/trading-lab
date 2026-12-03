@@ -195,6 +195,11 @@ button.mini,select.mini{padding:3px 8px;font-size:12px}
 .bchart{background:var(--panel2);border-radius:8px;padding:8px;min-width:0}.bch{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.bch span{display:flex;align-items:center;gap:4px}
 .bcc{height:330px;position:relative}.kvline{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;margin:6px 0}
 
+.gold{color:#facc15}.nowrap{white-space:nowrap}.mgrid td,.mgrid th{text-align:center}.mgrid td:first-child{text-align:left}
+.mcell,.msym{cursor:pointer}.mcell:hover,.msym:hover{background:rgba(59,130,246,.12)}.mcell.on{outline:2px solid var(--accent);outline-offset:-2px}
+.mtfbar{flex-wrap:wrap;gap:8px}.mtflay{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0}.chk input{width:auto;margin:0}.chk{white-space:nowrap;font-size:13px;color:var(--muted);display:inline-flex;gap:4px;align-items:center}
+tr.five td{background:rgba(250,204,21,.08)}.mtfrules{margin:6px 0 8px 18px;line-height:1.7}#mtfChart{position:relative}
+
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{background:var(--panel2);color:var(--muted);border-radius:0;padding:6px 10px}.seg button.on{background:var(--accent);color:#fff}
 .tvbox{height:560px;border-radius:10px;overflow:hidden}.tvh{margin:4px 0 6px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
 .keys label{display:block;margin:12px 0}.keys input{width:100%;max-width:560px;font-family:ui-monospace,monospace}
@@ -206,7 +211,8 @@ button:disabled{opacity:.6;cursor:wait}
 <header class="top">
   <div class="brand">Trading Lab</div>
   <nav id="nav">
-    <button data-view="dash" class="active">Terminal</button>
+    <button data-view="focus" class="active">🎯 Focus</button>
+    <button data-view="dash">Terminal</button>
     <button data-view="sim">Scénarios</button>
     <button data-view="pf">Portefeuille</button>
     <button data-view="calc">🧮 Calculs</button>
@@ -219,7 +225,22 @@ button:disabled{opacity:.6;cursor:wait}
 <div id="alertBar" hidden></div>
 
 <main>
-<section id="view-dash" class="view active">
+<section id="view-focus" class="view active">
+  <div class="card">
+    <div class="card-h"><h2>🎯 Focus : analyse 4H → 1H → 15m → 5m → 1m</h2><span><span id="mtfStat" class="muted small"></span> <button id="mtfRe" class="ghost mini">↻ Actualiser</button></span></div>
+    <div id="mtfGrid"></div>
+  </div>
+  <div class="card" id="mtfView">
+    <div class="card-h mtfbar"><h2 id="mtfTitle"></h2><div class="seg" id="mtfSyms"></div><div class="seg" id="mtfTfs"></div><button id="mtfTerm" class="ghost mini">Ouvrir dans le terminal (ticket, replay)</button></div>
+    <div id="mtfLay" class="mtflay"></div>
+    <div id="mtfChart" class="chart main"></div>
+    <div id="mtfLegend" class="legend"></div>
+    <div id="mtfInfo"></div>
+  </div>
+  <div class="card"><h3>⭐ Order block 5 étoiles : les 5 critères</h3><ol id="mtfRules" class="mtfrules"></ol>
+    <p class="muted small">Chaque critère rempli = 1 étoile. Un OB retouché ou cassé est mort : il n'est plus affiché. Séances volatiles : Europe 8h–13h, États-Unis 14h–22h (heure de Paris).</p></div>
+</section>
+<section id="view-dash" class="view">
   <div class="term">
     <aside class="card wl">
       <div class="card-h"><h2>Liste de suivi</h2><button id="liveFav" class="ghost mini" title="Ajouter l'action affichée à la liste">★ Ajouter</button></div>
@@ -455,7 +476,7 @@ window.WEB = (() => {
   // ---- Crypto : Binance (sans clé), CoinGecko en secours ----
   const GECKO = { BTC: 'bitcoin', ETH: 'ethereum', SOL: 'solana', XRP: 'ripple', BNB: 'binancecoin', DOGE: 'dogecoin', ADA: 'cardano', DOT: 'polkadot', AVAX: 'avalanche-2', LTC: 'litecoin', LINK: 'chainlink', MATIC: 'matic-network', TRX: 'tron' };
   const bpair = s => { const [b, q] = s.toUpperCase().split('/'); return b + (q === 'USD' ? 'USDT' : q); };
-  const BIV = { '5min': '5m', '15min': '15m', '1h': '1h', '1day': '1d', '1week': '1w' };
+  const BIV = { '1min': '1m', '4h': '4h', '5min': '5m', '15min': '15m', '1h': '1h', '1day': '1d', '1week': '1w' };
   async function binance(path) { for (const host of ['https://data-api.binance.vision', 'https://api.binance.com']) { try { return await getJSON(host + path); } catch (e) { if (host.includes('api.binance.com')) throw e; } } }
   async function cryptoSeries(sym, interval, size) {
     try { const k = await binance(`/api/v3/klines?symbol=${bpair(sym)}&interval=${BIV[interval] || '1d'}&limit=${Math.min(size, 1000)}`);
@@ -2104,8 +2125,230 @@ function attachSmc(chart, series, host, cs, r) {
 }
 const SMC_LEGEND = [['#22c55e', 'Order block haussier (demande)', 'bar'], ['#ef4444', 'Order block baissier (offre)', 'bar'], ['#38bdf8', 'FVG haussier', 'bar'], ['#fb923c', 'FVG baissier', 'bar'], ['#22c55e', 'BOS / CHoCH (pointillés serrés)', 'dash'], ['#eab308', 'Liquidity sweep ✕ et EQH/EQL $$$', 'dot'], ['#8b97ad', 'Équilibre premium / discount', 'dash']];
 
+// ===== Focus : 6 actifs, analyse multi-unités 4H → 1m, order blocks notés de 1 à 5 étoiles =====
+const FOCUS = [['NVDA', 'Nvidia'], ['IREN', 'IREN'], ['MSTR', 'MicroStrategy'], ['XAU/USD', 'Or'], ['EUR/USD', 'Euro / dollar'], ['BTC/USD', 'Bitcoin']];
+const MTF = [['4h', '4H', 240], ['1h', '1H', 60], ['15min', '15m', 15], ['5min', '5m', 5], ['1min', '1m', 1]];
+const OB_RULES = ['Imbalance : la 3ᵉ bougie ne touche pas le haut (ou le bas) de la bougie de l\'OB', 'Dans le sens de la tendance en cours', 'L\'OB le plus bas du mouvement (le plus haut pour une vente)', 'Jamais retouché depuis sa création', 'Créé pendant une séance volatile (Europe ou États-Unis)'];
+const mtfData = {}, mtfRes = {}, mtfErr = {};
+let mtfSym = (() => { try { return localStorage.getItem('tl_mtfSym') || 'NVDA'; } catch { return 'NVDA'; } })(), mtfTf = (() => { try { return localStorage.getItem('tl_mtfTf') || '15min'; } catch { return '15min'; } })();
+let mtfLayers = (() => { try { return JSON.parse(localStorage.getItem('tl_mtfLay')) || null; } catch { return null; } })() || { ob: 1, sr: 1, liq: 1, sw: 1, fib: 1 };
+if (!FOCUS.some(f => f[0] === mtfSym)) mtfSym = 'NVDA'; if (!MTF.some(t => t[0] === mtfTf)) mtfTf = '15min';
+
+// ---------- Données ----------
+const isStockS = s => !isFx(s) && !isCrypto(s);
+async function tdSeriesUTC(sym, interval, size, stale, prio) {
+  const t = await td('get_time_series', { ...parseSym(sym), interval, outputsize: size, timezone: 'UTC' }, stale, prio);
+  const d = parseCSV(t).map(v => ({ time: Math.floor(Date.parse(v.datetime.replace(' ', 'T') + 'Z') / 1000), open: +v.open, high: +v.high, low: +v.low, close: +v.close, volume: +(v.volume || 0) })).filter(x => isFinite(x.close)).reverse();
+  if (!d.length) throw new Error('Aucune donnée pour ' + showSym(sym)); return d;
+}
+function aggregate(cs, min, sym) {
+  const out = [], stock = isStockS(sym); let cur = null, key = null, dayFirst = {};
+  for (const b of cs) {
+    let k;
+    if (stock && min >= 60) { const d = iso(new Date((b.time - 5 * 3600) * 1000)); if (dayFirst[d] == null) dayFirst[d] = b.time; k = d + ':' + Math.floor((b.time - dayFirst[d]) / (min * 60)); }
+    else k = Math.floor(b.time / (min * 60));
+    if (k !== key) { if (cur) out.push(cur); key = k; cur = { time: stock && min >= 60 ? b.time : k * min * 60, open: b.open, high: b.high, low: b.low, close: b.close, volume: b.volume }; }
+    else { cur.high = Math.max(cur.high, b.high); cur.low = Math.min(cur.low, b.low); cur.close = b.close; cur.volume += b.volume; }
+  }
+  if (cur) out.push(cur); return out;
+}
+async function getMtf(sym, prio = 1, fresh) {
+  const D = {};
+  if (!live) { MTF.forEach(([iv]) => D[iv] = demoIntraday(sym + iv, 400, MTF.find(t => t[0] === iv)[2])); return D; }
+  if (isCrypto(sym)) { for (const [iv] of MTF) D[iv] = await getCandles(sym, iv, 500, prio); return D; }
+  const m5 = await tdSeriesUTC(sym, '5min', 5000, fresh ? 60e3 : 240e3, prio), m1 = await tdSeriesUTC(sym, '1min', 600, fresh ? 45e3 : 90e3, prio);
+  D['5min'] = m5.slice(-600); D['1min'] = m1; D['15min'] = aggregate(m5, 15, sym).slice(-500); D['1h'] = aggregate(m5, 60, sym).slice(-500); D['4h'] = aggregate(m5, 240, sym).slice(-300);
+  return D;
+}
+function demoIntraday(seed, n, min) { const d = demoCandles(seed, n), t0 = Math.floor(Date.now() / 1000 / (min * 60)) * min * 60 - n * min * 60; return d.map((x, i) => ({ ...x, time: t0 + i * min * 60 })); }
+
+// ---------- Analyse ----------
+const _fmtTZ = {}; const zoneMin = (t, tz) => { const f = _fmtTZ[tz] ||= new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); const p = f.formatToParts(new Date(t * 1000)); return +p.find(x => x.type === 'hour').value * 60 + +p.find(x => x.type === 'minute').value; };
+function sessionOf(t, dur) { // Europe : 7h–12h Londres ; États-Unis : 8h–16h New York
+  for (let m = 0; m < Math.max(dur, 1); m += Math.max(1, Math.min(dur, 15))) { const tt = t + m * 60, L = zoneMin(tt, 'Europe/London'), N = zoneMin(tt, 'America/New_York');
+    if (L >= 420 && L < 720) return 'Europe'; if (N >= 480 && N < 960) return 'US'; }
+  return null;
+}
+function mtfAnalyze(sym, cs, tfMin) {
+  const r = smcAnalyze(cs); if (!r) return null;
+  const n = cs.length, P = r.P, atr = r.atr, h = cs.map(x => x.high), l = cs.map(x => x.low);
+  // Order blocks notés selon les 5 critères
+  const legOf = ob => { let s = -1; r.ev.forEach(e => { if (e.dir !== ob.dir && e.i < ob.born) s = e.i; }); return s; };
+  r.obs.forEach(ob => { ob.leg = legOf(ob); });
+  const obs = r.obs.map(ob => {
+    const k = ob.k, c = [false, false, false, false, false];
+    c[0] = k + 2 < n && (ob.dir > 0 ? l[k + 2] > h[k] : h[k + 2] < l[k]);
+    c[1] = ob.dir === r.trend;
+    const same = r.obs.filter(o => o.dir === ob.dir && o.leg === ob.leg);
+    c[2] = ob.dir > 0 ? ob.bot <= Math.min(...same.map(o => o.bot)) : ob.top >= Math.max(...same.map(o => o.top));
+    let touched = null; for (let j = k + 3; j < n; j++) if (ob.dir > 0 ? l[j] <= ob.top : h[j] >= ob.bot) { touched = j; break; }
+    c[3] = touched == null;
+    const ses = sessionOf(cs[k].time, tfMin); c[4] = !!ses;
+    return { ...ob, c, stars: c.filter(Boolean).length, ses, touched, dead: touched != null || ob.state === 'invalidé' };
+  });
+  // Supports / résistances : regroupement des points hauts et bas
+  const lv = [];
+  [...r.sw].sort((a, b) => a.p - b.p).forEach(s => { const g = lv[lv.length - 1]; if (g && s.p - g.hi <= atr * 0.35) { g.pts.push(s); g.hi = s.p; } else lv.push({ lo: s.p, hi: s.p, pts: [s] }); });
+  lv.forEach(g => { g.p = g.pts.reduce((a, s) => a + s.p, 0) / g.pts.length; g.n = g.pts.length; g.last = Math.max(...g.pts.map(s => s.i)); });
+  const strong = lv.filter(g => g.n >= 2 || g.last > n - 60);
+  const res = strong.filter(g => g.p > P).sort((a, b) => a.p - b.p).slice(0, 3), sup = strong.filter(g => g.p < P).sort((a, b) => b.p - a.p).slice(0, 3);
+  // Liquidité : sommets / creux jamais repris, sommets / creux égaux, plus haut / bas de la veille
+  const untapped = r.sw.filter(s => s.i < n - 3 && !cs.slice(s.i + 1).some(x => s.t === 'H' ? x.high > s.p : x.low < s.p));
+  const liq = [...untapped.filter(s => s.t === 'H').sort((a, b) => a.p - b.p).slice(0, 2).map(s => ({ p: s.p, i: s.i, t: 'H', lab: 'BSL' })), ...untapped.filter(s => s.t === 'L').sort((a, b) => b.p - a.p).slice(0, 2).map(s => ({ p: s.p, i: s.i, t: 'L', lab: 'SSL' })),
+    ...r.eq.map(e => ({ p: e.p, i: e.i1, t: e.t, lab: e.t === 'H' ? 'EQH' : 'EQL' }))];
+  if (tfMin < 240) { const dk = b => iso(new Date((b.time - (isStockS(sym) ? 5 * 3600 : 0)) * 1000)), days = [...new Set(cs.map(dk))];
+    if (days.length >= 2) { const pd = cs.filter(b => dk(b) === days[days.length - 2]); if (pd.length) { const H = Math.max(...pd.map(x => x.high)), L = Math.min(...pd.map(x => x.low)), i0 = cs.indexOf(pd[0]);
+      liq.push({ p: H, i: i0, t: 'H', lab: 'PDH' }, { p: L, i: i0, t: 'L', lab: 'PDL' }); } } }
+  // Fibonacci sur le dernier mouvement (120 dernières bougies)
+  const w = Math.min(120, n), seg = cs.slice(-w); let iH = 0, iL = 0; seg.forEach((b, i) => { if (b.high > seg[iH].high) iH = i; if (b.low < seg[iL].low) iL = i; });
+  const fH = seg[iH].high, fL = seg[iL].low, up = iH > iL, F = [0, 0.236, 0.382, 0.5, 0.618, 0.705, 0.786, 1].map(x => ({ x, p: up ? fH - (fH - fL) * x : fL + (fH - fL) * x }));
+  const fib = { up, hi: fH, lo: fL, i0: n - w + Math.min(iH, iL), i1: n - w + Math.max(iH, iL), lv: F, ote: up ? [fH - (fH - fL) * 0.786, fH - (fH - fL) * 0.618] : [fL + (fH - fL) * 0.618, fL + (fH - fL) * 0.786] };
+  fib.inOte = P >= fib.ote[0] && P <= fib.ote[1];
+  obs.forEach(o => { o.ote = o.top >= fib.ote[0] && o.bot <= fib.ote[1]; });
+  return { r, n, P, atr, trend: r.trend, obs, res, sup, liq, sweeps: r.sweeps.slice(-4), fib, tfMin };
+}
+const starStr = k => '★'.repeat(k) + '☆'.repeat(5 - k);
+const liveObs = A => A.obs.filter(o => !o.dead && o.k > A.n - 250).sort((a, b) => b.stars - a.stars || Math.abs((a.top + a.bot) / 2 - A.P) - Math.abs((b.top + b.bot) / 2 - A.P));
+function mtfPlan(sym) {
+  const R = mtfRes[sym]; if (!R) return null; const b4 = R['4h'] ? R['4h'].trend : 0, b1 = R['1h'] ? R['1h'].trend : 0, bias = b4 && b4 === b1 ? b4 : b1 || b4;
+  if (!bias) return { bias: 0, txt: 'Pas de direction claire en 4H / 1H : rester dehors ou attendre une cassure.' };
+  for (const tf of ['15min', '5min', '1h']) { const A = R[tf]; if (!A) continue;
+    const ob = liveObs(A).filter(o => o.dir === bias && o.stars >= 4 && (bias > 0 ? o.top < A.P : o.bot > A.P) && Math.abs((o.top + o.bot) / 2 - A.P) < A.atr * 12).sort((a, b) => Math.abs((a.top + a.bot) / 2 - A.P) - Math.abs((b.top + b.bot) / 2 - A.P))[0]; if (!ob) continue;
+    const entry = bias > 0 ? ob.top : ob.bot, stop = bias > 0 ? Math.min(ob.bot - A.atr * 0.2, entry - A.atr * 0.6) : Math.max(ob.top + A.atr * 0.2, entry + A.atr * 0.6);
+    const tg = A.liq.filter(x => bias > 0 ? x.p > Math.max(A.P, entry) : x.p < Math.min(A.P, entry)).sort((a, b) => bias > 0 ? a.p - b.p : b.p - a.p)[0] || (bias > 0 ? A.res[0] : A.sup[0]);
+    const tp = tg ? tg.p : null, rr = tp ? Math.abs(tp - entry) / Math.abs(entry - stop) : null;
+    return { bias, tf, ob, entry, stop, tp, tpLab: tg ? (tg.lab || 'niveau') : '', rr };
+  }
+  return { bias, txt: `Biais ${bias > 0 ? 'haussier' : 'baissier'} en 4H / 1H, mais aucun order block 4★ ou 5★ intact dans ce sens en 15m / 5m / 1H : attendre.` };
+}
+
+// ---------- Dessin ----------
+function attachMtf(chart, series, host, cs, A) {
+  const cv = document.createElement('canvas'); cv.className = 'smcLayer'; host.appendChild(cv); const ctx = cv.getContext('2d');
+  const draw = () => {
+    const W = host.clientWidth, H = host.clientHeight, dpr = window.devicePixelRatio || 1; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); if (!A) return;
+    const ts = chart.timeScale(), pw = ts.width(), X = i => ts.logicalToCoordinate(i), Y = p => series.priceToCoordinate(p);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, pw, H); ctx.clip(); ctx.font = '11px system-ui,sans-serif'; const used = [];
+    const free = (x, y) => { if (used.some(u => Math.abs(u[1] - y) < 12 && Math.abs(u[0] - x) < 170)) return false; used.push([x, y]); return true; };
+    const hline = (p, col, dash, lab, x0 = 0, right) => { const y = Y(p); if (y == null) return; ctx.strokeStyle = col; ctx.setLineDash(dash); ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(pw, y); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = col; const tw = ctx.measureText(lab).width, lx = right ? pw - tw - 6 : Math.max(4, x0 + 4); if (free(lx, y)) ctx.fillText(lab, lx, y - 3); };
+    if (mtfLayers.fib) { const F = A.fib, x0 = X(F.i0) ?? 0, y1 = Y(F.ote[1]), y2 = Y(F.ote[0]);
+      if (y1 != null && y2 != null) { ctx.fillStyle = 'rgba(168,85,247,.10)'; ctx.fillRect(x0, Math.min(y1, y2), pw - x0, Math.abs(y2 - y1)); }
+      F.lv.forEach(f => hline(f.p, [0.5, 0.618, 0.705, 0.786].includes(f.x) ? 'rgba(192,132,252,.95)' : 'rgba(192,132,252,.55)', [4, 4], `Fibo ${String(f.x).replace('.', ',')}`, x0)); }
+    if (mtfLayers.sr) { A.sup.forEach((g, i) => hline(g.p, '#22c55e', [], `Support ${fmt(g.p, dp(g.p))}${g.n > 1 ? ' · ' + g.n + ' touches' : ''}`, 0, true)); A.res.forEach(g => hline(g.p, '#ef4444', [], `Résistance ${fmt(g.p, dp(g.p))}${g.n > 1 ? ' · ' + g.n + ' touches' : ''}`, 0, true)); }
+    if (mtfLayers.liq) A.liq.forEach(x => hline(x.p, '#eab308', [1, 3], `$$$ ${x.lab} ${fmt(x.p, dp(x.p))}`, X(x.i) ?? 0));
+    if (mtfLayers.ob) liveObs(A).filter(o => o.stars >= 3).slice(0, 6).forEach(o => { const x1 = X(o.k), y1 = Y(o.top), y2 = Y(o.bot); if ([x1, y1, y2].some(v => v == null)) return;
+      const five = o.stars === 5, col = o.dir > 0 ? '#22c55e' : '#ef4444'; ctx.fillStyle = o.dir > 0 ? `rgba(34,197,94,${five ? .28 : .14})` : `rgba(239,68,68,${five ? .28 : .14})`; ctx.fillRect(x1, y1, pw - x1, Math.max(2, y2 - y1));
+      ctx.strokeStyle = five ? '#facc15' : col; ctx.lineWidth = five ? 2 : 1; ctx.strokeRect(x1, y1, pw - x1, Math.max(2, y2 - y1)); ctx.lineWidth = 1;
+      ctx.fillStyle = five ? '#facc15' : col; ctx.font = (five ? 'bold ' : '') + '11px system-ui,sans-serif'; ctx.fillText(`OB ${o.dir > 0 ? '▲' : '▼'} ${starStr(o.stars)}`, x1 + 4, o.dir > 0 ? y2 - 4 : y1 + 12); ctx.font = '11px system-ui,sans-serif'; });
+    if (mtfLayers.sw) A.sweeps.forEach(s => { const x = X(s.i), y = Y(s.dir > 0 ? cs[s.i].low : cs[s.i].high); if (x == null || y == null) return;
+      ctx.strokeStyle = '#eab308'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.stroke(); ctx.lineWidth = 1; ctx.fillStyle = '#eab308'; ctx.fillText('Sweep', x - 16, y + (s.dir > 0 ? 20 : -12)); });
+    ctx.restore();
+  };
+  let raf = 0; const sched = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+  chart.timeScale().subscribeVisibleLogicalRangeChange(sched); const ro = new ResizeObserver(sched); ro.observe(host); sched(); const iv = setInterval(sched, 1000);
+  return { destroy() { try { chart.timeScale().unsubscribeVisibleLogicalRangeChange(sched); } catch {} ro.disconnect(); clearInterval(iv); cv.remove(); } };
+}
+const dp = p => p < 2 ? 4 : p < 50 ? 3 : 2;
+const parisOff = () => { const now = Math.floor(Date.now() / 1000); let d = zoneMin(now, 'Europe/Paris') - zoneMin(now, 'UTC'); if (d < -720) d += 1440; if (d > 720) d -= 1440; return d * 60; };
+
+// ---------- Interface ----------
+let mtfChart = null, mtfLayer = null;
+function mtfCell(sym, iv) {
+  const A = mtfRes[sym] && mtfRes[sym][iv]; if (!A) return `<td class="muted small">${mtfErr[sym] ? '⚠' : '…'}</td>`;
+  const best = liveObs(A)[0], t = A.trend;
+  return `<td class="mcell ${mtfSym === sym && mtfTf === iv ? 'on' : ''}" data-s="${esc(sym)}" data-tf="${iv}"><b class="${t > 0 ? 'up' : t < 0 ? 'down' : 'muted'}">${t > 0 ? '▲' : t < 0 ? '▼' : '◆'}</b> ${best ? `<span class="${best.stars === 5 ? 'gold' : 'muted'}" title="Meilleur order block intact">${best.stars}★</span>` : '<span class="muted">–</span>'}${A.fib.inOte ? ' <small class="muted" title="Prix dans la zone Fibonacci 0,618–0,786">OTE</small>' : ''}</td>`;
+}
+function renderMtfGrid() {
+  const el = $('#mtfGrid'); if (!el) return;
+  el.innerHTML = `<div class="tablewrap"><table class="tbl2 dense mgrid"><tr><th>Actif</th><th>Prix</th>${MTF.map(t => `<th>${t[1]}</th>`).join('')}<th>Plan</th></tr>
+    ${FOCUS.map(([s, name]) => { const R = mtfRes[s], P = R && (R['1min'] || R['5min']) ? (R['1min'] || R['5min']).P : null, pl = R ? mtfPlan(s) : null;
+      return `<tr><td class="msym" data-s="${esc(s)}" data-tf="${mtfTf}">${logo(s, 18)}<b>${esc(showSym(s))}</b> <small class="muted">${esc(name)}</small></td><td class="num">${P ? fmt(P, dp(P)) : mtfErr[s] ? `<span class="warn small" title="${esc(mtfErr[s])}">erreur</span>` : '…'}</td>${MTF.map(t => mtfCell(s, t[0])).join('')}
+      <td class="small">${!pl ? '' : pl.ob ? `<span class="${pl.bias > 0 ? 'up' : 'down'}">${pl.bias > 0 ? 'Achat' : 'Vente'}</span> ${fmt(pl.entry, dp(pl.entry))} · stop ${fmt(pl.stop, dp(pl.stop))}${pl.rr ? ` · ${fmt(pl.rr, 1)} : 1` : ''}` : '<span class="muted">attendre</span>'}</td></tr>`; }).join('')}</table></div>
+    <p class="muted small">▲ / ▼ = structure haussière / baissière de l'unité de temps · nombre d'étoiles = meilleur order block encore intact · OTE = prix dans la zone Fibonacci 0,618–0,786. Clique sur une case pour l'ouvrir.</p>`;
+}
+function renderMtfView() {
+  const el = $('#mtfView'); if (!el) return;
+  $('#mtfSyms').innerHTML = FOCUS.map(([s]) => `<button data-s="${esc(s)}" class="${s === mtfSym ? 'on' : ''}">${esc(showSym(s).replace('/USD', ''))}</button>`).join('');
+  $('#mtfTfs').innerHTML = MTF.map(([iv, lab]) => `<button data-tf="${iv}" class="${iv === mtfTf ? 'on' : ''}">${lab}</button>`).join('');
+  $('#mtfLay').innerHTML = [['ob', 'Order blocks'], ['sr', 'Supports / résistances'], ['liq', 'Liquidité'], ['sw', 'Sweeps'], ['fib', 'Fibonacci']].map(([k, lab]) => `<label class="chk"><input type="checkbox" data-lay="${k}" ${mtfLayers[k] ? 'checked' : ''}> ${lab}</label>`).join('');
+  const D = mtfData[mtfSym], cs = D && D[mtfTf], A = mtfRes[mtfSym] && mtfRes[mtfSym][mtfTf], host = $('#mtfChart');
+  if (mtfLayer) { mtfLayer.destroy(); mtfLayer = null; } if (mtfChart) { mtfChart.remove(); mtfChart = null; }
+  $('#mtfTitle').innerHTML = `${logo(mtfSym, 20)}<b>${esc(showSym(mtfSym))}</b> · ${MTF.find(t => t[0] === mtfTf)[1]}`;
+  if (!cs) { host.innerHTML = `<p class="muted small" style="padding:20px">${mtfErr[mtfSym] ? esc(mtfErr[mtfSym]) : 'Chargement des bougies…'}</p>`; $('#mtfInfo').innerHTML = ''; return; }
+  host.innerHTML = ''; const off = parisOff();
+  mtfChart = LightweightCharts.createChart(host, { ...chartOpts, timeScale: { ...chartOpts.timeScale, timeVisible: true, rightOffset: 12 } });
+  const se = mtfChart.addCandlestickSeries({ ...candleStyle, priceFormat: { type: 'price', precision: dp(cs[cs.length - 1].close), minMove: 1 / 10 ** dp(cs[cs.length - 1].close) } });
+  const shown = cs.map(b => ({ time: b.time + off, open: b.open, high: b.high, low: b.low, close: b.close })); se.setData(shown);
+  const cl = cs.map(x => x.close), add = (arr, col) => mtfChart.addLineSeries({ color: col, lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false }).setData(shown.map((b, i) => arr[i] == null ? null : { time: b.time, value: arr[i] }).filter(Boolean));
+  add(TA.ema(cl, 20), '#f59e0b'); add(TA.ema(cl, 50), '#3b82f6'); add(TA.ema(cl, 200), '#94a3b8');
+  mtfChart.timeScale().setVisibleLogicalRange({ from: Math.max(0, cs.length - 160), to: cs.length + 12 });
+  mtfLayer = attachMtf(mtfChart, se, host, cs, A);
+  $('#mtfLegend').innerHTML = legendHTML([LEG.candles, LEG.candlesD, ['#f59e0b', 'EMA 20'], ['#3b82f6', 'EMA 50'], ['#94a3b8', 'EMA 200'], ['#facc15', 'Order block 5★ (cadre doré)', 'bar'], ['#22c55e', 'OB acheteur / support', 'bar'], ['#ef4444', 'OB vendeur / résistance', 'bar'], ['#eab308', 'Liquidité $$$ et sweeps ◯', 'dot'], ['#c084fc', 'Fibonacci (zone OTE 0,618–0,786 ombrée)', 'dash']]) + '<span class="muted small">Heures de Paris</span>';
+  $('#mtfInfo').innerHTML = A ? mtfInfoHTML(A, cs) : '<p class="muted small">Historique insuffisant pour cette unité de temps.</p>';
+}
+function mtfInfoHTML(A, cs) {
+  const t = i => fmtT(cs[i].time + parisOff()), P = A.P, f = p => fmt(p, dp(p));
+  const obs = liveObs(A).slice(0, 6), dead = A.obs.filter(o => o.dead && o.stars >= 4 && o.k > A.n - 150).length;
+  const obRow = o => `<tr class="${o.stars === 5 ? 'five' : ''}"><td class="${o.dir > 0 ? 'up' : 'down'}">${o.dir > 0 ? '▲ achat' : '▼ vente'}</td><td class="num">${f(o.bot)} – ${f(o.top)}</td><td class="gold nowrap">${starStr(o.stars)}</td>
+    <td class="small">${o.c.map((v, i) => `<span class="${v ? 'up' : 'down'}" title="${esc(OB_RULES[i])}">${v ? '✓' : '✗'}${i + 1}</span>`).join(' ')}</td><td class="small">${t(o.k)}${o.ses ? ' · ' + o.ses : ''}${o.ote ? ' · <b>OTE</b>' : ''}</td></tr>`;
+  const F = A.fib, pl = mtfPlan(mtfSym);
+  return `<div class="bgrid"><div class="bcol"><h4>Order blocks intacts</h4>${obs.length ? `<div class="tablewrap"><table class="tbl2 dense"><tr><th>Sens</th><th>Zone</th><th>Note</th><th>Critères</th><th>Créé</th></tr>${obs.map(obRow).join('')}</table></div>` : '<p class="muted small">Aucun order block intact.</p>'}
+      <p class="muted small">${dead ? `${dead} OB de 4–5★ déjà retouchés ou cassés : morts, ignorés. ` : ''}Survole ✓ / ✗ pour voir chaque critère.</p></div>
+    <div class="bcol"><h4>Niveaux</h4><ul class="points compact">
+      <li class="neu"><b>Structure ${A.trend > 0 ? '<span class="up">haussière</span>' : A.trend < 0 ? '<span class="down">baissière</span>' : 'neutre'}</b>${A.r.lastEv ? ` : dernier ${A.r.lastEv.type} à ${f(A.r.lastEv.level)} (${t(A.r.lastEv.i)})` : ''}</li>
+      <li class="neg"><b>Résistances</b> : ${A.res.map(g => f(g.p) + (g.n > 1 ? ` (${g.n}×)` : '')).join(' · ') || '–'}</li>
+      <li class="pos"><b>Supports</b> : ${A.sup.map(g => f(g.p) + (g.n > 1 ? ` (${g.n}×)` : '')).join(' · ') || '–'}</li>
+      <li class="neu"><b>Liquidité au-dessus</b> : ${A.liq.filter(x => x.p > P).sort((a, b) => a.p - b.p).map(x => `${x.lab} ${f(x.p)}`).join(' · ') || '–'}</li>
+      <li class="neu"><b>Liquidité en dessous</b> : ${A.liq.filter(x => x.p < P).sort((a, b) => b.p - a.p).map(x => `${x.lab} ${f(x.p)}`).join(' · ') || '–'}</li>
+      <li class="neu"><b>Sweeps récents</b> : ${A.sweeps.slice().reverse().map(s => `${s.dir > 0 ? 'sous' : 'au-dessus de'} ${f(s.level)} (${t(s.i)})`).join(' · ') || 'aucun'}</li>
+      <li class="neu"><b>Fibonacci</b> du mouvement ${F.up ? 'haussier' : 'baissier'} ${f(F.lo)} → ${f(F.hi)} : 0,5 = ${f(F.lv[3].p)} · 0,618 = ${f(F.lv[4].p)} · 0,786 = ${f(F.lv[6].p)}${F.inOte ? ' · <b>le prix est dans la zone OTE</b>' : ''}</li></ul></div></div>
+    <div class="note small">${!pl ? '' : pl.ob ? `<b>Plan proposé (${MTF.find(x => x[0] === pl.tf)[1]})</b> : ${pl.bias > 0 ? 'achat' : 'vente'} au retour dans l'OB ${starStr(pl.ob.stars)} ${f(pl.ob.bot)} – ${f(pl.ob.top)} → entrée ${f(pl.entry)}, stop ${f(pl.stop)}${pl.tp ? `, objectif ${pl.tpLab} ${f(pl.tp)} (ratio ${fmt(pl.rr, 1)} : 1)` : ''}. Attends une bougie de rejet en 1m dans la zone. ${pl.rr && pl.rr < 2 ? '<b class="warn">Ratio inférieur à 2 : 1, trade à éviter.</b>' : ''}` : esc(pl.txt)}
+    <br><span class="muted">Analyse automatique, à vérifier sur le graphique avant de trader. Ce n'est pas un conseil en investissement.</span></div>`;
+}
+const MTF_KEY = 'tl_mtfc';
+function mtfSave() { try { const o = {}; for (const s in mtfData) { o[s] = {}; for (const iv in mtfData[s]) o[s][iv] = mtfData[s][iv].slice(-400).map(b => [b.time, +b.open.toPrecision(7), +b.high.toPrecision(7), +b.low.toPrecision(7), +b.close.toPrecision(7), Math.round(b.volume || 0)]); }
+  localStorage.setItem(MTF_KEY, JSON.stringify({ t: Date.now(), d: o })); } catch {} }
+function mtfRestore() { try { const j = JSON.parse(localStorage.getItem(MTF_KEY) || 'null'); if (!j || Date.now() - j.t > 3 * 864e5) return 0;
+  for (const s in j.d) { if (!FOCUS.some(f => f[0] === s)) continue; mtfData[s] = {}; mtfRes[s] = {}; for (const iv in j.d[s]) mtfData[s][iv] = j.d[s][iv].map(a => ({ time: a[0], open: a[1], high: a[2], low: a[3], close: a[4], volume: a[5] }));
+    MTF.forEach(([iv, , m]) => { try { mtfRes[s][iv] = mtfData[s][iv] && mtfData[s][iv].length > 40 ? mtfAnalyze(s, mtfData[s][iv], m) : null; } catch {} }); }
+  return j.t; } catch { return 0; } }
+let mtfLoading = false;
+async function loadMtf(force) {
+  if (mtfLoading) return; mtfLoading = true; const st = $('#mtfStat');
+  const order = [mtfSym, ...FOCUS.map(f => f[0]).filter(s => s !== mtfSym)].sort((a, b) => (isCrypto(a) && a !== mtfSym ? -1 : 0) - (isCrypto(b) && b !== mtfSym ? -1 : 0));
+  let k = 0;
+  for (const s of order) {
+    if (st) st.textContent = `Analyse ${++k}/${order.length} : ${showSym(s)}…`;
+    try { const D = await getMtf(s, s === mtfSym ? 3 : 1, force); mtfData[s] = D; mtfRes[s] = {}; delete mtfErr[s];
+      MTF.forEach(([iv, , m]) => { try { mtfRes[s][iv] = D[iv] && D[iv].length > 40 ? mtfAnalyze(s, D[iv], m) : null; } catch (e) { console.warn(e); } }); }
+    catch (e) { mtfErr[s] = mcpErr(e); }
+    renderMtfGrid(); if (s === mtfSym) renderMtfView();
+  }
+  mtfSave(); if (st) st.textContent = `Mis à jour à ${new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`;
+  mtfLoading = false;
+}
+async function refreshMtfSym() {
+  if (mtfLoading || document.hidden || !$('#view-focus')?.classList.contains('active')) return;
+  try { const s = mtfSym, D = await getMtf(s, 3, true); mtfData[s] = D; MTF.forEach(([iv, , m]) => { try { mtfRes[s][iv] = D[iv] && D[iv].length > 40 ? mtfAnalyze(s, D[iv], m) : null; } catch {} }); renderMtfGrid(); renderMtfView(); } catch {}
+}
+function initMtf() {
+  const v = $('#view-focus'); if (!v) return;
+  v.addEventListener('click', e => {
+    const c = e.target.closest('[data-s][data-tf]'); if (c) { mtfSym = c.dataset.s; mtfTf = c.dataset.tf; }
+    else { const s = e.target.closest('#mtfSyms [data-s]'), t = e.target.closest('#mtfTfs [data-tf]'); if (s) mtfSym = s.dataset.s; else if (t) mtfTf = t.dataset.tf; else return; }
+    try { localStorage.setItem('tl_mtfSym', mtfSym); localStorage.setItem('tl_mtfTf', mtfTf); } catch {}
+    renderMtfGrid(); renderMtfView(); if (c) $('#mtfView').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  v.addEventListener('change', e => { const k = e.target.dataset.lay; if (!k) return; mtfLayers[k] = e.target.checked ? 1 : 0; try { localStorage.setItem('tl_mtfLay', JSON.stringify(mtfLayers)); } catch {} renderMtfView(); });
+  $('#mtfRe').onclick = () => loadMtf(true); $('#mtfTerm').onclick = () => { setLive(mtfSym); show('dash'); };
+  $('#mtfRules').innerHTML = OB_RULES.map((r, i) => `<li>${esc(r)}</li>`).join('');
+  const t0 = mtfRestore(); renderMtfGrid(); renderMtfView(); if (t0) $('#mtfStat').textContent = `Données du ${new Date(t0).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}, actualisation…`;
+  setInterval(refreshMtfSym, 180e3);
+}
+
 // ===== Briefing pré-ouverture (scanner 5 min) et plan de clôture (niveaux + meilleur créneau) =====
-const UNIVERSE = ['TSLA', 'NVDA', 'AMD', 'AAPL', 'META', 'AMZN', 'MSFT', 'GOOGL', 'NFLX', 'PLTR', 'COIN', 'MSTR', 'SMCI', 'AVGO', 'MU', 'INTC', 'SOFI', 'HOOD', 'RIVN', 'UBER', 'BA', 'MARA', 'SPY', 'QQQ'];
+const UNIVERSE = FOCUS.map(f => f[0]);
 const fmtUsd = v => v >= 1e9 ? fmt(v / 1e9, 1) + ' Md$' : v >= 1e6 ? fmt(v / 1e6, 0) + ' M$' : fmt(v, 0) + ' $';
 function nyNow() { const p = tzParts(Date.now(), 'America/New_York'); return { h: +p.hour, m: +p.minute, wd: p.weekday, ymd: `${p.year}-${p.month}-${p.day}` }; }
 function sessionPhase() { // 'pre' avant l'ouverture, 'open' séance, 'post' après la clôture, 'closed' jour sans séance
@@ -2143,7 +2386,7 @@ async function runScan(force) {
   const el = $('#scanOut'); if (!el) return; const key = 'scan_' + nyNow().ymd, cached = ls.get(key);
   if (!live) { el.innerHTML = '<p class="muted small">Le scanner a besoin des données en direct : ajoute tes clés API dans Réglages.</p>'; return; }
   if (cached && !force && Date.now() - cached.t < 3 * 3600e3) return drawScan(cached.rows, cached.t);
-  const list = [...new Set([...S.favs.filter(s => !isCrypto(s) && !s.includes('@')), ...UNIVERSE])].slice(0, window.WEB ? 32 : 12), rows = [];
+  const list = UNIVERSE, rows = [];
   for (const s of list) {
     el.innerHTML = `<p class="muted small">Scan en cours : ${rows.length}/${list.length} actions (${esc(s)})…</p>`;
     try { const c = await getCandles(s, '1day', 120, 0); let q = null, ed = null; try { q = await getQuote(s, false, 0); } catch {} try { ed = await nextEarnings(s); } catch {}
@@ -2255,13 +2498,13 @@ function renderBriefing() {
   if (!el.dataset.ok) { el.dataset.ok = 1; el.innerHTML = `<div id="clockBox"></div>
     <div class="bgrid"><div class="bcol"><h3 class="sech">🧠 Briefings de Claude</h3><div id="claudeBrief" class="md"></div></div>
       <div class="bcol"><h3 class="sech">🌙 Plan du lendemain <select id="planSym" class="mini"></select><button class="ghost mini" id="planGo">Analyser</button></h3><div id="planOut"><p class="muted small">Choisis une action et clique sur Analyser.</p></div></div></div>
-    <h3 class="sech">🌅 Scanner pré-ouverture : actions pour du 5 minutes</h3><div id="scanOut"></div>
-    <h3 class="sech">📈 Graphiques analysés : les plus intéressantes + or et EUR/USD (5 minutes)</h3><div id="briefLegend"></div><div id="briefCharts" class="bcharts"></div>
-    <h3 class="sech">🌍 Or, pétrole et devises</h3><div id="macroOut"></div>`;
+    <h3 class="sech">🌅 Scanner : tes 6 actifs pour du 5 minutes</h3><div id="scanOut"></div>
+    <h3 class="sech">📈 Graphiques analysés : tes 6 actifs (5 minutes)</h3><div id="briefLegend"></div><div id="briefCharts" class="bcharts"></div>
+    <h3 class="sech">🌍 Or et EUR/USD</h3><div id="macroOut"></div>`;
     $('#planGo').onclick = () => runPlan($('#planSym').value); }
   $('#clockBox').innerHTML = clockHTML();
-  const opts = [...new Set([liveSym, ...S.favs])]; $('#planSym').innerHTML = opts.map(s => `<option value="${esc(s)}">${esc(showSym(s))}</option>`).join('');
-  loadClaudeBriefs(); runScan(false); renderMacro(false); if (!$('#planOut').dataset.done) { $('#planOut').dataset.done = 1; runPlan(liveSym); }
+  const opts = UNIVERSE; $('#planSym').innerHTML = opts.map(s => `<option value="${esc(s)}">${esc(showSym(s))}</option>`).join('');
+  loadClaudeBriefs(); runScan(false); renderMacro(false); if (!$('#planOut').dataset.done) { $('#planOut').dataset.done = 1; runPlan(UNIVERSE.includes(liveSym) ? liveSym : UNIVERSE[0]); }
 }
 setInterval(() => { const c = $('#clockBox'); if (c && c.offsetParent) c.innerHTML = clockHTML(); }, 30e3);
 
@@ -2424,7 +2667,7 @@ function initReplayUI() {
 }
 
 // ===== Affichage SMC : graphique en direct, graphiques analysés du briefing, surveillance or / pétrole / devises =====
-const MACRO = [['XAU/USD', 'Or'], ['XAG/USD', 'Argent'], ['USO', 'Pétrole WTI (fonds USO)'], ['EUR/USD', 'Euro / dollar'], ['GBP/USD', 'Livre / dollar'], ['USD/JPY', 'Dollar / yen'], ['USD/CHF', 'Dollar / franc suisse'], ['AUD/USD', 'Dollar australien / dollar'], ['USD/CAD', 'Dollar / dollar canadien'], ['UUP', 'Indice dollar (fonds UUP)']];
+const MACRO = [['XAU/USD', 'Or'], ['EUR/USD', 'Euro / dollar']];
 const indSeries = (chart, cs, intraday) => { const cl = cs.map(x => x.close), e9 = TA.ema(cl, 9), e20 = TA.ema(cl, 20), add = (arr, col, w) => chart.addLineSeries({ color: col, lineWidth: w, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false }).setData(cs.map((b, i) => arr[i] == null ? null : { time: b.time, value: arr[i] }).filter(Boolean));
   add(e9, '#f59e0b', 1); add(e20, '#3b82f6', 1);
   if (intraday && cs.some(x => x.volume > 0)) { let d = null, pv = 0, vv = 0; const vw = cs.map(b => { const dd = iso(new Date(b.time * 1000)); if (dd !== d) { d = dd; pv = 0; vv = 0; } pv += (b.high + b.low + b.close) / 3 * (b.volume || 1); vv += b.volume || 1; return pv / vv; }); add(vw, '#a855f7', 2); } };
@@ -2450,8 +2693,7 @@ function initSmcLive() {
 let briefCharts = [], briefKey = '';
 async function renderBriefCharts(rows) {
   const el = $('#briefCharts'); if (!el) return;
-  const top = rows.filter(r => r.verdict === 'trade').sort((a, b) => b.score - a.score).slice(0, 3).map(r => r.sym);
-  const list = [...top, 'XAU/USD', 'EUR/USD'], key = list.join(); if (key === briefKey && el.children.length) return; briefKey = key;
+  const list = FOCUS.map(f => f[0]), key = list.join(); if (key === briefKey && el.children.length) return; briefKey = key;
   briefCharts.forEach(x => { try { x.o.destroy(); x.ch.remove(); } catch {} }); briefCharts = [];
   el.innerHTML = list.map(s => `<div class="bchart" id="bc_${sid(s)}"><div class="bch"><span>${logo(s, 20)}<b>${esc(showSym(s))}</b> <small class="muted">${esc(nameOf(s) || (MACRO.find(m => m[0] === s) || [])[1] || '')}</small></span>
     <span><button class="ghost mini" data-open="${esc(s)}">Ouvrir dans le terminal</button></span></div><div class="bcc chart"></div><div class="bct"><p class="muted small">Chargement des bougies 5 minutes…</p></div></div>`).join('');
@@ -2459,7 +2701,7 @@ async function renderBriefCharts(rows) {
   for (const s of list) {
     const box = document.getElementById('bc_' + sid(s)); if (!box) continue;
     try {
-      const all = await getCandles(s, '5min', 600, 1); const cs = all.slice(-(isFx(s) || isCrypto(s) ? 300 : 160));
+      const D = mtfData[s] || (mtfData[s] = await getMtf(s, 1)); const cs = D['5min'].slice(-(isFx(s) || isCrypto(s) ? 300 : 160));
       const ch = LightweightCharts.createChart(box.querySelector('.bcc'), { ...chartOpts, timeScale: { ...chartOpts.timeScale, timeVisible: true } });
       const se = ch.addCandlestickSeries(candleStyle); se.setData(ohlc(cs)); indSeries(ch, cs, true); ch.timeScale().fitContent();
       const r = smcAnalyze(cs), o = attachSmc(ch, se, box.querySelector('.bcc'), cs, r); briefCharts.push({ ch, o });
@@ -2490,7 +2732,7 @@ async function renderMacro(force) {
       `<tr><td>${logo(r.s, 18)}<b>${esc(r.name)}</b> <small class="muted">${esc(showSym(r.s))}</small></td><td class="num">${fmt(r.P, d(r.P))}</td><td class="num ${cls(r.dp)}">${sgn(r.dp)} %</td><td class="num">${fmt(r.atr, 2)} %</td>
       <td class="num">${fmt(r.rsi, 0)}</td><td class="${r.tr > 0 ? 'up' : r.tr < 0 ? 'down' : 'muted'}">${r.tr > 0 ? 'haussière' : r.tr < 0 ? 'baissière' : 'neutre'}</td><td class="${r.sdir > 0 ? 'up' : r.sdir < 0 ? 'down' : ''}">${esc(r.smc)}</td>
       <td class="num small">${esc(r.ob)}</td><td class="num small">↑ ${fmt(r.hi, d(r.hi))}<br>↓ ${fmt(r.lo, d(r.lo))}</td><td><button class="ghost mini" data-open="${esc(r.s)}">Voir</button></td></tr>`).join('')}</table></div>
-    <p class="muted small">Le pétrole est suivi via le fonds USO (le WTI direct est payant chez Twelve Data et FMP) ; l'indice dollar via le fonds UUP. Les devises s'échangent 24 h/24 du dimanche 23 h au vendredi 23 h (heure de Paris).${window.WEB ? ' <a href="https://fr.tradingview.com/chart/?symbol=TVC%3AUSOIL" target="_blank" rel="noopener">Voir le vrai cours du pétrole WTI dans mon TradingView ↗</a>' : ''} <button class="ghost mini" id="macroRe">↻</button></p>`;
+    <p class="muted small">Les devises s'échangent 24 h/24 du dimanche 23 h au vendredi 23 h (heure de Paris).${window.WEB ? ' <a href="https://fr.tradingview.com/chart/?symbol=TVC%3AUSOIL" target="_blank" rel="noopener">Voir le vrai cours du pétrole WTI dans mon TradingView ↗</a>' : ''} <button class="ghost mini" id="macroRe">↻</button></p>`;
   el.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { setLive(b.dataset.open); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   $('#macroRe').onclick = () => renderMacro(true);
 }
@@ -2526,6 +2768,7 @@ const sid = s => 'x' + normSym(s).replace(/[^A-Z0-9]/g, '_');
 let S = ls.get('state2', null) || { favs: ['AAPL', 'MSFT', 'NVDA', 'TSLA', 'AMZN'], pf: [], snaps: {}, capital: 10000 };
 S.capital ||= 10000; S.alerts ||= []; S.fees ||= { plan: 'standard', comm: 0.25, commMin: 1, crypto: null, sub: true }; S.pf ||= [];
 if (!S.btc) { if (!S.favs.includes('BTC/USD')) S.favs.push('BTC/USD'); S.btc = 1; }
+if (!S.focus1) { S.favs = FOCUS.map(f => f[0]); S.focus1 = 1; S.updatedAt = Date.now(); ls.set('state2', S); }
 let stateDoc = null, saveT = null;
 function saveState() {
   S.updatedAt = Date.now(); ls.set('state2', S); setTimeout(() => { try { refreshMyPos(); } catch {} }, 0); if (!stateDoc) return;
@@ -3110,7 +3353,7 @@ renderFavList(); renderNewsSyms(); renderExplain(); setStatus(); renderAlertBar(
   initDb();
   const mcp = await (window.claude?.use ? window.claude.use('mcp') : Promise.resolve(null)).catch(() => null);
   if (mcp) { MCP = mcp; live = true; }
-  setStatus();
+  setStatus(); try { initMtf(); loadMtf(); } catch (e) { console.warn(e); }
   const hasCache = live && memo.size > 0;
   if (hasCache) { STALE_OK = true; setStatus('Affichage des dernières données connues, actualisation…');
     try { await loadLive(); await renderAnalysis(); await renderTape(); drawPF(); } catch {}

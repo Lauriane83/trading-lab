@@ -1,50 +1,26 @@
 {
-  "note": "Actions suivies par les briefings automatiques de Claude. Demande à Claude de mettre cette liste à jour quand tu changes tes favoris.",
-  "favoris": [
-    "AAPL",
-    "MSFT",
+  "note": "Actifs suivis par les briefings automatiques de Claude (les seuls analysés).",
+  "focus": [
     "NVDA",
-    "TSLA",
-    "AMZN",
+    "IREN",
+    "MSTR",
+    "XAU/USD",
+    "EUR/USD",
     "BTC/USD"
   ],
-  "univers_5min": [
-    "TSLA",
-    "NVDA",
-    "AMD",
-    "AAPL",
-    "META",
-    "AMZN",
-    "MSFT",
-    "GOOGL",
-    "NFLX",
-    "PLTR",
-    "COIN",
-    "MSTR",
-    "SMCI",
-    "AVGO",
-    "MU",
-    "INTC",
-    "SOFI",
-    "HOOD",
-    "RIVN",
-    "UBER",
-    "BA",
-    "MARA",
-    "SPY",
-    "QQQ"
+  "unites_de_temps": [
+    "4H",
+    "1H",
+    "15m",
+    "5m",
+    "1m"
   ],
-  "macro": [
-    "XAU/USD",
-    "XAG/USD",
-    "USO",
-    "EUR/USD",
-    "GBP/USD",
-    "USD/JPY",
-    "USD/CHF",
-    "AUD/USD",
-    "USD/CAD",
-    "UUP"
-  ],
-  "note_macro": "Toujours surveillés : or, argent, pétrole (via le fonds USO, le WTI direct est payant), principales paires de devises et indice dollar (via UUP)."
+  "analyse": "Pour chaque actif et chaque unité de temps : structure (BOS/CHoCH), supports, résistances, zones de liquidité (BSL/SSL, EQH/EQL, plus haut/bas de la veille), liquidity sweeps, Fibonacci du dernier mouvement (0,5 / 0,618 / 0,786, zone OTE) et order blocks notés de 1 à 5 étoiles.",
+  "ob_5_etoiles": [
+    "Imbalance : la 3e bougie ne touche pas le haut (OB acheteur) ou le bas (OB vendeur) de la bougie de l'OB",
+    "Liquidité créée par la tendance : OB dans le sens de la tendance en cours",
+    "Prendre l'OB le plus bas du mouvement (le plus haut pour une vente)",
+    "Si l'OB a été retouché, il est mort",
+    "Créé pendant une séance volatile : Europe (8h-13h Paris) ou États-Unis (14h-22h Paris)"
+  ]
 }
