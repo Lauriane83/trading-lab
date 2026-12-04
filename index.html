@@ -201,6 +201,10 @@ button.mini,select.mini{padding:3px 8px;font-size:12px}
 tr.five td{background:rgba(250,204,21,.08)}.mtfrules{margin:6px 0 8px 18px;line-height:1.7}#mtfChart{position:relative}
 .sesnow{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--panel2)}
 
+.tkmod{grid-column:1/-1;display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.tkmod label{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--muted,#8b97ad)}
+.tkmod input{width:84px;padding:3px 6px}
+
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{background:var(--panel2);color:var(--muted);border-radius:0;padding:6px 10px}.seg button.on{background:var(--accent);color:#fff}
 .tvbox{height:560px;border-radius:10px;overflow:hidden}.tvh{margin:4px 0 6px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
 .keys label{display:block;margin:12px 0}.keys input{width:100%;max-width:560px;font-family:ui-monospace,monospace}
@@ -214,9 +218,6 @@ button:disabled{opacity:.6;cursor:wait}
   <nav id="nav">
     <button data-view="focus" class="active">🎯 Focus</button>
     <button data-view="dash">Terminal</button>
-    <button data-view="sim">Scénarios</button>
-    <button data-view="pf">Portefeuille</button>
-    <button data-view="calc">🧮 Calculs</button>
     <button data-view="learn">Formation</button>
     <button data-view="settings">⚙ Réglages</button>
   </nav>
@@ -290,103 +291,6 @@ button:disabled{opacity:.6;cursor:wait}
   </div>
 </section>
 
-<section id="view-sim" class="view">
-  <div class="grid">
-    <div class="card span2">
-      <div class="card-h">
-        <h2>Simulateur sur cours réels</h2>
-        <div class="row wrap">
-          <div class="search"><input id="simSym" value="AAPL" autocomplete="off" style="width:160px" aria-label="Action à simuler"><div class="sres" hidden></div></div>
-          <select id="simMode" aria-label="Mode">
-            <option value="live">Partir du cours actuel et simuler le futur</option>
-            <option value="replay">Rejouer l'historique réel (suite cachée)</option>
-          </select>
-          <select id="simTf" aria-label="Unité de temps"><option value="1day">Jour</option><option value="4h">4H</option><option value="1h">1H</option><option value="15min">15m</option><option value="5min">5m</option><option value="1min">1m</option></select>
-          <input id="simCash" type="text" inputmode="decimal" value="10000" style="width:100px" aria-label="Capital de départ">
-          <button id="simStart">Nouvelle partie</button>
-        </div>
-      </div>
-      <div class="simctrl" id="simCtrls">
-        <label>Tendance simulée : <b id="trendV">0 %/an</b><input id="trend" type="range" min="-80" max="80" step="5" value="0"></label>
-        <label>Volatilité : <b id="volV">×1,0 (réelle)</b><input id="volm" type="range" min="0.3" max="3" step="0.1" value="1"></label>
-        <div class="row wrap"><span class="muted small">Choc à la prochaine bougie :</span>
-          <button class="ghost shock" data-s="10">+10 %</button><button class="ghost shock" data-s="3">+3 %</button>
-          <button class="ghost shock" data-s="-3">−3 %</button><button class="ghost shock" data-s="-10">−10 %</button><button class="ghost shock" data-s="-25">Krach −25 %</button>
-          <span id="shockV" class="warn small"></span></div>
-      </div>
-      <details class="fees"><summary>💳 Frais Revolut appliqués : <span id="feesSum" class="muted small"></span></summary>
-        <div class="row wrap" style="margin-top:8px">
-          <label class="row inl">Abonnement <select id="fPlan"><option value="standard">Standard (gratuit)</option><option value="plus">Plus (3,99 €/mois)</option><option value="premium">Premium (10,99 €/mois)</option><option value="metal">Metal (18,99 €/mois)</option></select></label>
-          <label class="row inl">Commission <input id="fComm" type="number" step="0.01" min="0" style="width:70px"> %</label>
-          <label class="row inl">minimum <input id="fMin" type="number" step="0.01" min="0" style="width:70px"> €</label>
-          <label class="row inl">Crypto <input id="fCrypto" type="number" step="0.01" min="0" style="width:70px"> %</label>
-          <label class="row inl"><input id="fSub" type="checkbox"> Déduire l'abonnement chaque mois</label>
-          <button class="ghost" id="fReset" type="button">Valeurs par défaut</button>
-        </div>
-        <p class="muted small">Valeurs par défaut issues de sources publiques qui ne concordent pas toutes (fin 2026) : ordres gratuits (Premium 5/mois, Metal 10/mois), puis 0,25 % avec 1 € minimum ; change USD gratuit jusqu'à 1 000 €/mois (Standard) ou 3 000 € (Plus), puis 1 % / 0,5 % ; crypto estimée. <b>Vérifie les montants exacts dans ton appli Revolut</b> (Profil → Frais) et ajuste-les ici.</p>
-      </details>
-      <div class="simbar">
-        <div><span class="muted">Jour</span> <b id="simDay">–</b></div>
-        <div><span class="muted">Prix</span> <b id="simPrice">–</b></div>
-        <div><span class="muted">Cash</span> <b id="simCashV">–</b></div>
-        <div><span class="muted">Position</span> <b id="simPos">–</b></div>
-        <div><span class="muted">Valeur totale</span> <b id="simEq">–</b></div>
-        <div><span class="muted">Gain avant frais</span> <b id="simGross">–</b></div>
-        <div><span class="muted">Frais Revolut</span> <b id="simFees">–</b></div>
-        <div><span class="muted">Gain réel (net)</span> <b id="simPnl">–</b></div>
-      </div>
-      <div id="simChart" class="chart"></div>
-      <div id="simRsi" class="chart small"></div>
-      <div class="legend"><span><i class="lg-bar" style="--c:#22c55e"></i>Bougie haussière</span><span><i class="lg-bar" style="--c:#ef4444"></i>Bougie baissière</span><span><i class="lg-line" style="--c:#f59e0b"></i>MM20</span><span><i class="lg-line" style="--c:#3b82f6"></i>MM50</span><span><i class="lg-line" style="--c:#8b5cf6"></i>MM200</span><span><i class="lg-dash" style="--c:#8b97ad"></i>Bandes de Bollinger</span><span><i class="lg-line" style="--c:#e6ebf5"></i>RSI 14</span><span>▲ A = achat · ▼ V = vente</span></div>
-      <div class="row wrap simctl">
-        <button class="stepb" data-step="1">+1 jour</button>
-        <button class="stepb" data-step="5">+1 semaine</button>
-        <button class="stepb" data-step="21">+1 mois</button>
-        <button id="simPlay">▶ Auto</button>
-        <span class="sep"></span>
-        <label class="row inl">Montant <input id="simAmt" type="text" inputmode="decimal" value="1000" min="1" step="any" style="width:100px" aria-label="Montant en euros"> €</label>
-        <button class="buy" id="simBuy">Acheter</button>
-        <button class="sell" id="simSell">Vendre ce montant</button>
-        <button class="ghost" id="simAll">Tout vendre</button>
-        <span class="sep"></span>
-        <button class="ghost" id="simAna">🔍 Analyser maintenant</button>
-      </div>
-      <p class="muted small">La partie démarre sur le vrai cours du jour et son historique réel. Ensuite, le futur est simulé avec la volatilité réelle du titre, la tendance et les chocs que tu choisis. Tu achètes avec un montant en euros : le nombre d'actions (fractions comprises, comme sur Revolut) est calculé automatiquement, frais déduits.</p>
-    </div>
-    <div class="card">
-      <div class="card-h"><h2>Analyse de la situation</h2></div>
-      <div id="simAnaOut" class="muted">Clique sur « Analyser maintenant » pour lire les indicateurs au jour simulé.</div>
-    </div>
-    <div class="card">
-      <div class="card-h"><h2>Journal des ordres</h2></div>
-      <div id="simTrades" class="scroll"></div>
-    </div>
-  </div>
-</section>
-
-<section id="view-pf" class="view">
-  <div class="grid">
-    <div class="card span2">
-      <div class="card-h"><h2>Mon portefeuille <span id="pfUpd" class="muted small"></span></h2>
-        <div class="row wrap"><button class="ghost" id="pfCopy" title="Pour transférer vers la version web">📋 Copier mes données</button><button class="ghost" id="pfRefresh">↻ Actualiser maintenant</button></div>
-      </div>
-      <form id="pfForm" class="row wrap">
-        <div class="search"><input name="sym" id="pfSym" placeholder="Action (nom ou ticker)" required autocomplete="off" style="width:170px"><div class="sres" hidden></div></div>
-        <input name="qty" id="pfQty" type="text" inputmode="decimal" placeholder="Quantité" required style="width:100px">
-        <input name="pru" id="pfPru" type="text" inputmode="decimal" placeholder="Prix d'achat unitaire" required style="width:160px">
-        <select name="cur" id="pfCur"><option>USD</option><option>EUR</option></select>
-        <input name="date" id="pfDate" type="date" aria-label="Date d'achat" style="width:150px">
-        <button>Ajouter</button>
-      </form>
-      <div class="pfsum" id="pfSum"></div>
-      <div class="tablewrap"><table id="pfTable"></table></div>
-      <p class="muted small">Les prix suivent le marché en temps réel (actualisation toutes les 2 minutes quand cette page est ouverte). <span id="pfStore"></span></p>
-    </div>
-    <div class="card"><div class="card-h"><h2>Répartition</h2></div><div id="pfDonut"></div></div>
-    <div class="card"><div class="card-h"><h2>Évolution</h2></div><div id="pfHist" class="chart small2"></div><div id="pfLegend"></div><p class="muted small">Valeur du portefeuille, un point par jour.</p></div>
-  </div>
-</section>
-
 <section id="view-learn" class="view">
   <div class="card">
     <div class="card-h"><h2>Formation</h2><span class="muted small">Classée par importance · ⭐ = outil du jour</span></div>
@@ -403,7 +307,6 @@ button:disabled{opacity:.6;cursor:wait}
     <div id="explain"></div>
   </div>
 </section>
-<section id="view-calc" class="view"><div id="calcBody"></div></section>
 <section id="view-settings" class="view">
   <div class="grid">
     <div class="card span2">
@@ -883,7 +786,7 @@ const VIZ = (() => {
     (o.segments || []).forEach(g => s += `<line x1="${X(g.i1)}" y1="${Y(g.y1)}" x2="${X(g.i2)}" y2="${Y(g.y2)}" stroke="${g.color}" stroke-width="2"/>`);
     (o.notes || []).forEach(a => { const y = Y(a.y), x = X(a.i), up = a.dy == null ? -22 : a.dy;
       s += `<line x1="${x}" y1="${y + (up < 0 ? -4 : 4)}" x2="${x}" y2="${y + up}" stroke="${a.color || 'var(--warn)'}"/><circle cx="${x}" cy="${y}" r="3.5" fill="${a.color || 'var(--warn)'}"/>
-        <text x="${Math.min(Math.max(x, 50), W - 90)}" y="${y + up + (up < 0 ? -4 : 12)}" text-anchor="middle" class="vt" fill="${a.color || 'var(--warn)'}">${a.text}</text>`; });
+        <text x="${Math.min(Math.max(x, a.text.length * 3.4 + 6), W - PADR - a.text.length * 3.4)}" y="${y + up + (up < 0 ? -4 : 12)}" text-anchor="middle" class="vt" fill="${a.color || 'var(--warn)'}">${a.text}</text>`; });
     return { svg: s, X, Y };
   }
   function lower(o, top) { // panneau d'oscillateur
@@ -979,8 +882,121 @@ const VIZ = (() => {
       const lab = [[200, 60, 'Optimisme'], [240, 40, 'Euphorie (danger)'], [330, 130, 'Peur'], [420, 215, 'Capitulation'], [530, 140, 'Espoir']];
       return frame(`<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${pts.map(p => p.join(',')).join(' ')}"/>` + lab.map(([x, y, t]) => `<circle cx="${x}" cy="${y}" r="4" fill="var(--warn)"/><text x="${Math.min(x, 480)}" y="${y - 10}" text-anchor="middle" class="vt" fill="var(--text)">${t}</text>`).join('')) + cap('Le cycle des émotions : on a envie d\'acheter à l\'euphorie et de vendre à la capitulation. Fais l\'inverse.'); },
   };
-  return key => { try { return M[key] ? M[key]() : ''; } catch (e) { return ''; } };
+  const f = key => { try { return M[key] ? M[key]() : ''; } catch (e) { return ''; } }; Object.assign(f, { panel, frame, path, toCandles, W, H }); return f;
 })();
+
+// ===== Vocabulaire du trader : définitions + illustrations + exemples =====
+const LEXVIZ = (() => {
+  const V = VIZ, up = 'var(--up)', dn = 'var(--down)', ac = 'var(--accent)', wn = 'var(--warn)', mu = 'var(--muted)';
+  // Courbe passant par des points clés [index, prix], avec un léger bruit
+  const zz = (pts, noise = 0.25, seed = 5) => { let s = seed; const r = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+    const out = []; for (let k = 0; k < pts.length - 1; k++) { const [i1, p1] = pts[k], [i2, p2] = pts[k + 1];
+      for (let i = i1; i < i2; i++) out.push(p1 + (p2 - p1) * (i - i1) / (i2 - i1) + (k && i === i1 ? 0 : (r() - 0.5) * noise)); }
+    out.push(pts[pts.length - 1][1]); return out; };
+  const firstAt = (cl, from, f) => { for (let i = from; i < cl.length; i++) if (f(cl[i])) return i; return cl.length - 1; };
+  const title = (x, y, t, c = mu) => `<text x="${x}" y="${y}" class="vt" fill="${c}">${t}</text>`;
+  const M = {
+    tp() { const cl = zz([[0, 99], [5, 97.6], [8, 98], [14, 101.3], [17, 100.2], [24, 104.4], [27, 103.2], [34, 108.3], [37, 107.5]]), cs = V.toCandles(cl, 4);
+      const i1 = firstAt(cl, 8, v => v >= 101), i2 = firstAt(cl, i1, v => v >= 104), i3 = firstAt(cl, i2, v => v >= 108);
+      return V.frame(V.panel({ candles: cs, hlines: [{ y: 108, color: up, label: 'TP3' }, { y: 104, color: up, label: 'TP2' }, { y: 101, color: up, label: 'TP1' }, { y: 98, color: ac, label: 'Entrée' }, { y: 96.5, color: dn, label: 'SL' }],
+        notes: [{ i: 8, y: cl[8], text: 'Achat 98', color: ac, dy: 26 }, { i: i1, y: 101, text: 'TP1 : vend 50 %', color: up, dy: 28 }, { i: i2, y: 104, text: 'TP2 : vend 30 %', color: up, dy: 28 }, { i: i3, y: 108, text: 'TP3 : solde', color: up, dy: 26 }] }).svg); },
+    liq() { const cl = zz([[0, 100], [6, 104], [10, 102], [14, 103.5], [18, 95], [19, 91.2], [21, 96], [28, 101], [34, 104]], 0.3, 9), cs = V.toCandles(cl, 6);
+      cs[19].l = 89.8; cs[19].c = 93.5;
+      const p = V.panel({ candles: cs, zones: [{ y1: 89.5, y2: 91, color: dn }], hlines: [{ y: 100, color: ac, label: 'Entrée' }, { y: 90.5, color: dn, label: 'Liquid.' }],
+        notes: [{ i: 1, y: cl[1], text: 'Entrée 100 levier ×10', color: ac, dy: 34 }, { i: 19, y: 89.8, text: 'Cascade de liquidations', color: dn, dy: 16 }, { i: 27, y: cl[27], text: 'Le prix repart', color: up, dy: -24 }] });
+      return V.frame(p.svg); },
+    pips() { const cl = zz([[0, 1.0846], [6, 1.0851], [12, 1.0849], [20, 1.0866], [26, 1.0862], [32, 1.0876], [36, 1.0874]], 0.00012, 3), cs = cl.map((c, k) => { const o = k ? cl[k - 1] : c - 0.0002; return { o, c, h: Math.max(o, c) + 0.00007, l: Math.min(o, c) - 0.00007 }; });
+      const p = V.panel({ candles: cs, hlines: [{ y: 1.0850, color: ac, label: '1,0850' }, { y: 1.0875, color: up, label: '1,0875' }], segments: [{ i1: 33, y1: 1.0850, i2: 33, y2: 1.0875, color: wn }],
+        notes: [{ i: 6, y: 1.0850, text: 'Achat EUR/USD', color: ac, dy: 34 }, { i: 30, y: 1.08625, text: '+25 pips', color: wn, dy: 0 }] });
+      return V.frame(p.svg); },
+    htf() { const a = zz([[0, 100], [8, 108], [12, 104], [20, 112], [25, 106.5], [30, 110]], 0.4, 3), ca = V.toCandles(a, 3);
+      const pa = V.panel({ candles: ca, top: 22, h: 230, zones: [{ y1: 105.5, y2: 107, color: up }], notes: [{ i: 25, y: 106.5, text: 'Zone HTF (OB 4H)', color: up, dy: 20 }] });
+      const b = zz([[0, 107.6], [6, 106.6], [9, 107.1], [13, 105.9], [16, 106.4], [19, 106.1], [24, 107.4], [28, 107.1], [36, 108.6]], 0.08, 8), cb = V.toCandles(b, 5);
+      const pb = V.panel({ candles: cb, top: 262, h: 470, zones: [{ y1: 105.5, y2: 107, color: up }], hlines: [{ y: 106.5, color: wn, label: 'CHoCH' }],
+        notes: [{ i: 13, y: b[13], text: 'Sweep', color: dn, dy: 18 }, { i: 24, y: b[24], text: 'Entrée PTF (5m)', color: ac, dy: -22 }] });
+      return V.frame(title(10, 15, 'HTF : 4H, on lit la direction et la zone') + pa.svg + `<line x1="0" x2="560" y1="248" y2="248" class="vg"/>` + title(10, 260, 'PTF : 5 min, on cherche le déclencheur dans la zone') + pb.svg, 480); },
+    fvg() { const cs = [[100, 100.6], [100.6, 100.2], [100.2, 100.9], [100.9, 100.5], [100.5, 100.3], [100.3, 100.1], [100.1, 103.2], [103.2, 103.6], [103.6, 103.1], [103.1, 103.8], [103.8, 103.4], [103.4, 102.7], [102.7, 102.3], [102.3, 103.4], [103.4, 104.3]]
+        .map(([o, c], i) => ({ o, c, h: Math.max(o, c) + (i === 6 ? 0.1 : 0.2), l: Math.min(o, c) - 0.2 }));
+      cs[7].l = 102.9; cs[5].h = 100.4;
+      const p = V.panel({ candles: cs, notes: [{ i: 5, y: cs[5].h, text: 'Haut bougie 1', color: mu, dy: 30 }, { i: 7, y: cs[7].l, text: 'Bas bougie 3', color: mu, dy: -62 }, { i: 12, y: 102.3, text: 'Le prix revient dans le vide', color: ac, dy: 56 }] });
+      const x1 = p.X(5), x2 = p.X(14) + 8, y1 = p.Y(102.9), y2 = p.Y(100.4);
+      return V.frame(p.svg + `<rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" fill="#38bdf8" opacity=".18"/>` + `<text x="${x1 - 6}" y="${(y1 + y2) / 2 + 4}" text-anchor="end" class="vt" fill="#38bdf8">Imbalance (FVG) →</text>`); },
+    limit() { const cl = zz([[0, 103], [6, 104], [12, 101], [16, 99.2], [18, 98], [21, 100], [28, 104.5], [33, 106]], 0.25, 11), cs = V.toCandles(cl, 7); cs[18].l = 97.9;
+      return V.frame(V.panel({ candles: cs, hlines: [{ y: 98, color: ac, label: 'Limite' }],
+        notes: [{ i: 1, y: cl[1], text: 'Ordre posé à 98, le prix est à 103', color: mu, dy: -22 }, { i: 18, y: 98, text: 'Exécuté à 98', color: ac, dy: 18 }] }).svg); },
+    variance() { let s = 17; const r = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+      const run = () => { const e = [100]; for (let i = 0; i < 100; i++) e.push(e[i] * (r() < 0.5 ? 1.02 : 0.99)); return e; };
+      const a = run(), b = run(), c = run(), d = run();
+      return V.frame(V.panel({ closes: a, overlays: [{ vals: b, color: ac, w: 1.3 }, { vals: c, color: wn, w: 1.3 }, { vals: d, color: '#c084fc', w: 1.3 }], hlines: [{ y: 100, color: mu, label: 'Départ' }],
+        notes: [{ i: 50, y: a[50], text: 'Même stratégie, 4 résultats différents', color: mu, dy: -80 }] }).svg); },
+    be() { const cl = zz([[0, 100.6], [5, 100], [14, 103.2], [19, 100.5], [24, 102], [34, 108]], 0.25, 13), cs = V.toCandles(cl, 9);
+      return V.frame(V.panel({ candles: cs, hlines: [{ y: 100, color: ac, label: 'Entrée' }, { y: 106, color: up, label: 'TP' }, { y: 97, color: dn, label: 'SL init.' }], segments: [{ i1: 14, y1: 97, i2: 14, y2: 100, color: wn }, { i1: 14, y1: 100.08, i2: 35, y2: 100.08, color: wn }],
+        notes: [{ i: 14, y: 103.2, text: '+1R : SL monté à l\'entrée', color: wn, dy: -20 }, { i: 19, y: 100.5, text: 'Repli : stop pas touché', color: mu, dy: 26 }] }).svg); },
+    bos() { const cl = zz([[0, 100], [5, 106], [9, 103], [14, 110], [18, 106.5], [24, 114], [28, 110.5], [34, 118]], 0.3, 21), cs = V.toCandles(cl, 12);
+      const b1 = firstAt(cl, 9, v => v > 106), b2 = firstAt(cl, 18, v => v > 110), b3 = firstAt(cl, 28, v => v > 114);
+      return V.frame(V.panel({ candles: cs, segments: [{ i1: 5, y1: 106, i2: b1, y2: 106, color: up }, { i1: 14, y1: 110, i2: b2, y2: 110, color: up }, { i1: 24, y1: 114, i2: b3, y2: 114, color: up }],
+        notes: [{ i: b1, y: 106, text: 'BOS', color: up, dy: -18 }, { i: b2, y: 110, text: 'BOS', color: up, dy: -18 }, { i: b3, y: 114, text: 'BOS', color: up, dy: -18 }, { i: 9, y: 103, text: 'HL', color: mu, dy: 16 }, { i: 18, y: 106.5, text: 'HL', color: mu, dy: 16 }, { i: 28, y: 110.5, text: 'HL', color: mu, dy: 16 }] }).svg); },
+    mss() { const cl = zz([[0, 116], [5, 109], [9, 112], [14, 104], [18, 107.5], [23, 102], [26, 104], [28, 100.6], [30, 103], [34, 109.5], [37, 107.8], [42, 112]], 0.3, 25), cs = V.toCandles(cl, 15);
+      const brk = firstAt(cl, 30, v => v > 107.5);
+      return V.frame(V.panel({ candles: cs, hlines: [{ y: 102, color: dn, label: 'SSL' }], segments: [{ i1: 18, y1: 107.5, i2: brk, y2: 107.5, color: up }],
+        notes: [{ i: 9, y: 112, text: 'LH', color: mu, dy: -16 }, { i: 18, y: 107.5, text: 'Dernier LH', color: mu, dy: -18 }, { i: 28, y: 100.6, text: 'Sweep sous le creux', color: dn, dy: 18 }, { i: brk, y: 107.5, text: 'MSS', color: up, dy: -20 }, { i: 37, y: 107.8, text: 'Entrée au retour', color: ac, dy: 22 }] }).svg); },
+  };
+  return key => { try { return M[key] ? M[key]() : ''; } catch (e) { console.warn(e); return ''; } };
+})();
+
+const LEXICON = [
+ { t: "TP1 / TP2 / TP3 (prises de profit)", viz: "tp", quoi: "TP = Take Profit, l'objectif où tu encaisses ton gain. TP1, TP2, TP3 sont trois objectifs successifs : tu vends ta position par morceaux au lieu de tout vendre d'un coup.",
+   lire: "TP1 est proche et sûr (souvent 1 à 1,5R ou la première résistance). TP2 vise la liquidité suivante (un sommet, un PDH). TP3 vise l'objectif final de la tendance. Après TP1, on remonte souvent le stop au break even.",
+   ex: "Achat à 98, stop à 96,50 (risque 1,50). TP1 à 101 : tu vends 50 % (+3). TP2 à 104 : 30 % de plus. TP3 à 108 : le reste. Si le prix se retourne après TP1, tu as déjà sécurisé une partie du gain.",
+   piege: "Mettre TP1 trop loin : le prix n'y arrive jamais et tu ne sécurises rien. Ou vendre 100 % à TP1 et rater tout le mouvement.",
+   astuce: "Place chaque TP juste AVANT une zone de liquidité (sommet, EQH, PDH), pas pile dessus : beaucoup d'ordres s'y déclenchent et le prix peut s'arrêter juste avant." },
+ { t: "Zone de liquidation", viz: "liq", quoi: "Avec un effet de levier, ton courtier ferme de force ta position quand ta perte mange ta marge : c'est le prix de liquidation. Une zone de liquidation est un niveau où beaucoup de traders à levier seront liquidés en même temps.",
+   lire: "Plus le levier est grand, plus le prix de liquidation est proche de l'entrée. Long ×10 ≈ liquidé après −10 % (un peu moins à cause des frais et de la marge de maintenance). Les zones où s'accumulent les liquidations attirent le prix comme un aimant : les gros acteurs vont y chercher la liquidité.",
+   ex: "BTC acheté à 90 000 $ en ×10 : liquidation vers 81 450 $ (−9,5 %). Si des milliers de traders ont fait pareil, la zone 81 000–82 000 devient une zone de liquidation. Une mèche y descend, déclenche les ventes forcées en cascade, puis le prix repart.",
+   piege: "Confondre stop loss et liquidation. La liquidation te fait perdre TOUTE la marge engagée. Ton stop doit toujours être bien avant le prix de liquidation.",
+   astuce: "Garde un levier faible (×2 à ×5 maximum en apprentissage). Sur TradingView ou Coinglass, les « liquidation heatmaps » montrent où sont ces zones." },
+ { t: "Pips", viz: "pips", quoi: "Le pip est la plus petite unité de variation « standard » d'un prix sur le forex. Sur EUR/USD, 1 pip = 0,0001, le 4e chiffre après la virgule.",
+   lire: "Sur les paires en yen (USD/JPY), 1 pip = 0,01. Sur l'or (XAU/USD), la plupart des courtiers comptent 1 pip = 0,10 $, mais ça varie : vérifie chez le tien. Le 5e chiffre après la virgule, c'est un « pipette » (1/10 de pip). La valeur d'un pip en argent dépend de la taille de position : 1 lot standard (100 000 €) ≈ 10 $ par pip sur EUR/USD.",
+   ex: "Achat EUR/USD à 1,0850, revente à 1,0875 : +25 pips. Avec 0,1 lot (mini-lot, 1 $ par pip), le gain est 25 $. Avec 1 lot : 250 $.",
+   piege: "Raisonner en pips sans regarder la taille de position. 20 pips de stop avec 1 lot = 200 $ de risque.",
+   astuce: "Calcule d'abord ton stop en pips, PUIS la taille de position pour ne risquer que 1 % du capital." },
+ { t: "HTF / PTF (grande et petite unité de temps)", viz: "htf", quoi: "HTF = Higher Time Frame, l'unité de temps supérieure (4H, journalier). PTF = petite unité de temps, celle de ton entrée (15m, 5m, 1m). En anglais on dit souvent LTF (Lower Time Frame).",
+   lire: "La HTF donne la direction et les zones importantes (OB, supports, liquidité). La PTF sert uniquement à trouver le moment précis d'entrée DANS ces zones, avec un petit stop. Règle d'or : on ne trade pas contre la HTF.",
+   ex: "4H haussier, OB acheteur entre 105,50 et 107. Tu attends que le prix y revienne. En 5m : sweep sous un creux, puis CHoCH haussier → tu achètes à 107,40 avec un stop sous le sweep. Le stop est petit, l'objectif HTF est grand : le ratio est excellent.",
+   piege: "Ne regarder que la PTF : chaque mouvement de 1 minute paraît être une tendance, alors que c'est juste du bruit dans une zone 4H.",
+   astuce: "Ordre fixe : 4H → 1H → 15m → 5m → 1m. C'est exactement ce que fait l'onglet Focus." },
+ { t: "Imbalance (déséquilibre, FVG)", viz: "fvg", quoi: "Une imbalance (on l'écrit aussi « inbalance ») est un vide laissé par un mouvement trop rapide : sur 3 bougies, la mèche de la 1re ne touche pas la mèche de la 3e. On l'appelle aussi FVG (Fair Value Gap).",
+   lire: "Haussière : le haut de la bougie 1 est sous le bas de la bougie 3. Ce trou montre que les acheteurs ont écrasé les vendeurs : un seul camp a pu agir. Le prix revient souvent « combler » ce vide avant de continuer, ce qui offre une zone d'entrée.",
+   ex: "Bougie 1 : haut à 100,40. Bougie 2 : grande bougie verte de 100,10 à 103,20. Bougie 3 : bas à 102,90. L'imbalance va de 100,40 à 102,90. Plus tard, le prix redescend à 102,30, dans le vide, puis repart à la hausse.",
+   piege: "Toutes les imbalances ne tiennent pas. Seules comptent celles qui vont dans le sens de la tendance HTF et qui viennent d'un vrai déplacement.",
+   astuce: "Une imbalance juste après un order block, c'est le critère « déplacement » d'un OB valide." },
+ { t: "Ordre limite", viz: "limit", quoi: "Un ordre limite s'exécute seulement à ton prix ou à un meilleur prix. Achat limite = sous le prix actuel. Vente limite = au-dessus. À l'inverse, un ordre au marché s'exécute tout de suite au prix disponible.",
+   lire: "Tu poses l'ordre à l'avance dans ta zone (OB, FVG, support). Si le prix y vient, tu es servi au bon prix. S'il n'y vient pas, rien ne se passe : tu ne pourchasses pas le prix. À ne pas confondre avec l'ordre stop, qui achète AU-DESSUS du prix actuel, pour jouer une cassure.",
+   ex: "Le prix est à 103. Ton OB est entre 98 et 99. Tu poses un achat limite à 98 avec un stop à 96,50. Le prix descend, touche 98 : ton ordre est exécuté, puis le prix remonte à 106.",
+   piege: "Le prix peut traverser ta zone sans s'arrêter : ton ordre est exécuté puis le stop est touché. C'est pour ça que le stop est TOUJOURS posé en même temps.",
+   astuce: "Si le prix est déjà parti trop loin de ta zone, annule l'ordre : le setup n'existe plus." },
+ { t: "Variance", viz: "variance", quoi: "La variance mesure à quel point les résultats s'écartent de la moyenne. En trading, c'est le hasard à court terme : même une stratégie gagnante enchaîne des séries de pertes.",
+   lire: "Ta stratégie a un avantage statistique (par exemple 50 % de réussite avec un ratio 2:1). Cet avantage n'apparaît que sur des dizaines de trades. Sur 10 trades, tout peut arriver.",
+   ex: "Avec 50 % de réussite, sur 100 trades, il y a 81 % de chances d'avoir au moins 5 pertes d'affilée, et 17 % d'en avoir 8 d'affilée. Le graphique montre 4 comptes qui suivent exactement la même stratégie (+2 % ou −1 % par trade) : résultats très différents, mais tous gagnants à la fin.",
+   piege: "Changer de stratégie après 4 pertes de suite. Tu abandonnes une bonne méthode à cause du hasard.",
+   astuce: "Juge ta stratégie sur au moins 30 à 50 trades, notés dans un journal. Avec 1 % de risque par trade, une série de 8 pertes ne coûte que 8 %." },
+ { t: "Break even (BE)", viz: "be", quoi: "Break even = seuil de rentabilité. « Mettre au BE », c'est remonter ton stop loss au prix d'entrée : si le prix se retourne, tu sors à 0, sans perte.",
+   lire: "On le fait après un certain gain : souvent à +1R (le prix a avancé autant que ton risque) ou quand TP1 est touché. Le trade devient « sans risque ». Dans le Terminal, le bouton BE d'une position ouverte fait exactement ça.",
+   ex: "Achat à 100, stop à 97 (risque 3). Le prix monte à 103 (+1R) : tu montes le stop à 100. Le prix redescend à 100,50 sans toucher ton stop, puis file vers ton TP à 106.",
+   piege: "Mettre au BE trop tôt : un simple repli normal touche ton stop à 0, puis le prix part sans toi.",
+   astuce: "Attends au moins +1R ou une nouvelle cassure de structure en ta faveur avant de passer au BE." },
+ { t: "BOS (Break of Structure)", viz: "bos", quoi: "BOS = cassure de structure dans le sens de la tendance. En tendance haussière, c'est une clôture au-dessus du dernier sommet (HH, Higher High) : la tendance continue.",
+   lire: "Tendance haussière = plus hauts de plus en plus hauts (HH) et plus bas de plus en plus hauts (HL). Chaque nouvelle clôture au-dessus du dernier sommet = BOS. En baissière, c'est l'inverse : clôture sous le dernier creux.",
+   ex: "Sommets à 106, 110, 114. Creux à 103, 106,50, 110,50. Chaque passage au-dessus de 106, puis 110, puis 114 est un BOS. Le bon achat se fait au retour sur le HL ou sur l'OB qui a créé le BOS.",
+   piege: "Une mèche au-dessus du sommet n'est pas un BOS : c'est souvent un sweep. Il faut une CLÔTURE au-delà.",
+   astuce: "Plusieurs BOS d'affilée = tendance saine. Quand le BOS ne vient plus, méfie-toi d'un MSS." },
+ { t: "MSS (Market Structure Shift)", viz: "mss", quoi: "MSS = changement de structure : la PREMIÈRE cassure contre la tendance en cours. C'est le signal que la tendance s'inverse. Très proche du CHoCH (Change of Character).",
+   lire: "En baisse : le prix fait des sommets plus bas (LH) et des creux plus bas. Puis il balaie un creux (sweep de liquidité) et casse avec force au-dessus du dernier LH = MSS haussier. Un vrai MSS vient avec un déplacement : grandes bougies et souvent une imbalance.",
+   ex: "Baisse : LH à 112 puis 107,50, creux à 102. Le prix descend à 100,60 (sweep sous 102), puis remonte d'un coup et clôture au-dessus de 107,50 : MSS. Tu achètes au retour dans l'OB ou le FVG laissé par ce mouvement, stop sous 100,60.",
+   piege: "Prendre chaque petite cassure en 1m pour un MSS. Il doit casser un sommet qui compte, idéalement après un sweep.",
+   astuce: "Sweep → MSS → retour dans l'OB/FVG : c'est la séquence de retournement la plus propre en SMC." },
+];
+LEXICON.forEach(L => LESSONS.push({ ...L, imp: 0, cat: 'Vocabulaire', lexviz: L.viz }));
 
 // ===== Analyse d'un mouvement sélectionné =====
 function candlePattern(cs, i) {
@@ -1833,159 +1849,6 @@ function marketBadgeHTML(sym) {
 let mbTimer = null;
 function updateMarketBadge() { const el = $('#mktBadge'); if (!el) return; el.innerHTML = marketBadgeHTML(liveSym) + ' <span class="muted small">(heure de ton appareil)</span>'; clearTimeout(mbTimer); mbTimer = setTimeout(updateMarketBadge, 30e3); }
 
-// ===== Calculs de trading (inspiré de TradingCalc) + analyse crypto spot & futures (inspiré de Crypto Spot Futures Analyzer) =====
-const num2 = v => { const x = parseFloat(String(v ?? '').replace(/\s/g, '').replace(',', '.')); return isFinite(x) ? x : NaN; };
-const MMR = 0.005; // marge de maintenance typique (0,5 %)
-const liqPrice = (entry, lev, side) => side === 'long' ? entry * (1 - 1 / lev + MMR) : entry * (1 + 1 / lev - MMR);
-async function copyText(t) { try { await navigator.clipboard.writeText(t); toast('Copié : colle-le dans Claude (les plugins Crypto Analyzer / TradingCalc doivent être activés)'); }
-  catch { const ta = document.createElement('textarea'); ta.value = t; ta.className = 'copybox'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('Copié'); } catch { toast('Sélectionne le texte et copie-le'); } setTimeout(() => ta.remove(), 15000); } }
-
-function calcDefaults() {
-  const sym = liveSym, q = quoteMem[normSym(sym)], c = liveCandles.length ? liveCandles : null, a = c && c.length > 60 ? analyze(c) : null;
-  const P = q?.p || a?.P || 100;
-  return { sym, P, stop: a ? a.stop : P * 0.95, tgt: a && a.res > P ? a.res : P * 1.1, cur: q?.cur || 'USD' };
-}
-function renderCalc() {
-  const el = $('#calcBody'); if (!el) return; const d = calcDefaults();
-  el.innerHTML = `
-  <div class="grid">
-    <div class="card"><div class="card-h"><h2>📏 Taille de position</h2><span class="muted small">${logo(d.sym, 18)}${esc(showSym(d.sym))} pré-rempli</span></div>
-      <div class="cform">
-        <label>Capital (€)<input id="c1cap" inputmode="decimal" value="${S.capital || 10000}"></label>
-        <label>Risque accepté (% du capital)<input id="c1risk" inputmode="decimal" value="1"></label>
-        <label>Prix d'entrée<input id="c1in" inputmode="decimal" value="${d.P.toFixed(2)}"></label>
-        <label>Stop (sortie si perte)<input id="c1stop" inputmode="decimal" value="${d.stop.toFixed(2)}"></label>
-        <label>Objectif<input id="c1tgt" inputmode="decimal" value="${d.tgt.toFixed(2)}"></label>
-        <label>Devise du titre<select id="c1cur"><option ${d.cur === 'USD' ? 'selected' : ''}>USD</option><option ${d.cur === 'EUR' ? 'selected' : ''}>EUR</option></select></label>
-      </div><div id="c1out"></div></div>
-    <div class="card"><div class="card-h"><h2>⚡ Futures crypto : levier et liquidation</h2></div>
-      <div class="cform">
-        <label>Sens<select id="c2side"><option value="long">Long (je parie sur la hausse)</option><option value="short">Short (je parie sur la baisse)</option></select></label>
-        <label>Prix d'entrée<input id="c2in" inputmode="decimal" value="${d.P.toFixed(2)}"></label>
-        <label>Levier (×)<input id="c2lev" inputmode="decimal" value="3"></label>
-        <label>Marge engagée (€)<input id="c2m" inputmode="decimal" value="500"></label>
-        <label>Prix de sortie visé<input id="c2out" inputmode="decimal" value="${d.tgt.toFixed(2)}"></label>
-        <label>Stop<input id="c2stop" inputmode="decimal" value="${d.stop.toFixed(2)}"></label>
-      </div><div id="c2res"></div></div>
-    <div class="card"><div class="card-h"><h2>🪜 Plan d'achats échelonnés (DCA)</h2></div>
-      <div class="cform">
-        <label>Montant total (€)<input id="c3tot" inputmode="decimal" value="1000"></label>
-        <label>Nombre d'achats<input id="c3n" inputmode="decimal" value="4"></label>
-        <label>Écart entre achats (% de baisse)<input id="c3gap" inputmode="decimal" value="5"></label>
-        <label>Premier prix d'achat<input id="c3p" inputmode="decimal" value="${d.P.toFixed(2)}"></label>
-      </div><div id="c3out"></div></div>
-    <div class="card"><div class="card-h"><h2>🛡️ Risque de mon portefeuille</h2><button class="ghost" id="c4go">Calculer</button></div>
-      <div id="c4out"><p class="muted small">VaR (perte probable dans un mauvais jour ou un mauvais mois), volatilité, ratio de Sharpe et pire baisse, calculés sur l'historique réel de tes positions.</p></div></div>
-  </div>
-  <div class="card" style="margin-top:16px"><div class="card-h"><h2>🤖 Aller plus loin avec les plugins Claude</h2></div>
-    <p class="small">Tes plugins <b>Crypto Spot Futures Analyzer</b> et <b>TradingCalc</b> fonctionnent dans Claude, pas dans ce site. Ce bouton prépare une demande avec toutes les données affichées : colle-la dans une conversation Claude où les plugins sont activés (tu peux aussi y joindre une capture d'écran du graphique).</p>
-    <button id="cPrompt">📋 Copier une demande d'analyse pour ${esc(showSym(d.sym))}</button></div>`;
-  const run = () => { calc1(); calc2(); calc3(); };
-  el.querySelectorAll('input,select').forEach(i => i.addEventListener('input', run)); run();
-  $('#c4go').onclick = calc4; $('#cPrompt').onclick = () => copyText(claudePrompt(d.sym));
-}
-function calc1() {
-  const cap = num2($('#c1cap').value), rk = num2($('#c1risk').value) / 100, E = num2($('#c1in').value), St = num2($('#c1stop').value), T = num2($('#c1tgt').value), usd = $('#c1cur').value === 'USD';
-  const fxr = usd ? fx.usdEur : 1, out = $('#c1out'); if (![cap, rk, E, St, T].every(isFinite) || E <= 0) return out.innerHTML = '<p class="warn small">Remplis tous les champs.</p>';
-  const long = St < E, riskU = Math.abs(E - St) * fxr; if (!riskU) return out.innerHTML = '<p class="warn small">Le stop doit être différent du prix d\'entrée.</p>';
-  let qty = cap * rk / riskU, amt = qty * E * fxr, capped = false; if (amt > cap) { qty = cap / (E * fxr); amt = cap; capped = true; }
-  const c = feeCfg(), fee = e => Math.max(c.commMin, e * c.comm / 100) + (usd ? e * c.fxPct / 100 : 0);
-  const feesRT = fee(amt) + fee(qty * T * fxr), loss = qty * riskU + fee(amt) + fee(qty * St * fxr), gain = qty * Math.abs(T - E) * fxr - feesRT, rr = gain / loss;
-  const be = long ? E + feesRT / qty / fxr : E - feesRT / qty / fxr;
-  out.innerHTML = `<table class="tbl2">
-    <tr><td>Nombre d'actions à acheter</td><td><b>${fmt(qty, qty < 10 ? 4 : 2)}</b></td></tr><tr><td>Montant investi</td><td><b>${fmt(amt)} €</b> (${fmt(amt / cap * 100, 1)} % du capital)${capped ? ' <span class="warn small">plafonné à ton capital</span>' : ''}</td></tr>
-    <tr><td>Perte si le stop est touché (frais inclus)</td><td class="down"><b>−${fmt(loss)} €</b></td></tr><tr><td>Gain si l'objectif est atteint (frais inclus)</td><td class="up"><b>+${fmt(gain)} €</b></td></tr>
-    <tr><td>Ratio gain / risque</td><td class="${rr >= 2 ? 'up' : rr >= 1 ? 'warn' : 'down'}"><b>${fmt(rr, 2)} : 1</b> ${rr >= 2 ? '✓ bon' : rr >= 1 ? 'moyen' : '✗ à éviter'}</td></tr>
-    <tr><td>Seuil de rentabilité (frais Revolut inclus)</td><td><b>${fmt(be)}</b> (${sgn((be / E - 1) * 100, 2)} %)</td></tr>
-    <tr><td>Taux de réussite minimum pour être gagnante</td><td><b>${fmt(100 / (1 + rr), 0)} %</b> des trades</td></tr></table>
-    <p class="muted small">Frais selon ton abonnement Revolut (${esc(c.name)}), réglables dans Simulation.</p>`;
-}
-function calc2() {
-  const side = $('#c2side').value, E = num2($('#c2in').value), L = Math.max(1, num2($('#c2lev').value)), M = num2($('#c2m').value), X = num2($('#c2out').value), St = num2($('#c2stop').value), out = $('#c2res');
-  if (![E, L, M, X, St].every(isFinite) || E <= 0) return out.innerHTML = '<p class="warn small">Remplis tous les champs.</p>';
-  const sgnS = side === 'long' ? 1 : -1, pos = M * L, qty = pos / E, liq = liqPrice(E, L, side), pnl = sgnS * (X - E) * qty, pnlS = sgnS * (St - E) * qty, fees = pos * 0.0005 * 2;
-  const stopBeyondLiq = side === 'long' ? St <= liq : St >= liq, dist = Math.abs(E - St) / E, maxLev = Math.max(1, Math.min(10, Math.floor(1 / (dist + MMR + 0.005))));
-  out.innerHTML = `<table class="tbl2">
-    <tr><td>Taille de la position</td><td><b>${fmt(pos)} €</b> (${fmt(qty, 4)} unités)</td></tr>
-    <tr><td>Prix de liquidation (estimé)</td><td class="down"><b>${fmt(liq)}</b> (${sgn((liq / E - 1) * 100, 2)} %)</td></tr>
-    <tr><td>Résultat à l'objectif</td><td class="${cls(pnl)}"><b>${sgn(pnl - fees)} €</b> (${sgn((pnl - fees) / M * 100, 1)} % de la marge)</td></tr>
-    <tr><td>Résultat au stop</td><td class="${cls(pnlS)}"><b>${sgn(pnlS - fees)} €</b></td></tr>
-    <tr><td>Levier maximum conseillé avec ce stop</td><td><b>×${maxLev}</b></td></tr></table>
-    ${stopBeyondLiq ? '<p class="down small"><b>⚠ Ton stop est au-delà du prix de liquidation : tu serais liquidée avant que le stop ne se déclenche. Baisse le levier.</b></p>' : L > maxLev ? `<p class="warn small">⚠ Levier trop élevé pour ce stop : au-delà de ×${maxLev}, la liquidation est trop proche.</p>` : '<p class="up small">✓ Le stop se déclenche avant la liquidation.</p>'}
-    <p class="muted small">Estimation en marge isolée avec 0,5 % de marge de maintenance et 0,05 % de frais par ordre. Les futures sont très risqués : Revolut ne les propose pas aux particuliers en France.</p>`;
-}
-function calc3() {
-  const tot = num2($('#c3tot').value), n = Math.max(1, Math.min(12, Math.round(num2($('#c3n').value)))), g = num2($('#c3gap').value) / 100, P = num2($('#c3p').value), out = $('#c3out');
-  if (![tot, n, g, P].every(isFinite)) return out.innerHTML = '';
-  let q = 0, spent = 0; const rows = [];
-  for (let i = 0; i < n; i++) { const p = P * Math.pow(1 - g, i), m = tot / n; q += m / p; spent += m; rows.push(`<tr><td>Achat ${i + 1}</td><td>${fmt(p)}</td><td>${fmt(m)} €</td><td>${fmt(spent / q)}</td></tr>`); }
-  out.innerHTML = `<table class="tbl2"><tr><th>Ordre</th><th>Prix</th><th>Montant</th><th>Prix moyen après</th></tr>${rows.join('')}</table>
-    <p class="small">Si tous les achats sont exécutés : prix moyen <b>${fmt(spent / q)}</b>, soit ${sgn((spent / q / P - 1) * 100, 1)} % par rapport au premier achat. Il suffit ensuite d'un rebond jusqu'à ce prix pour être à l'équilibre.</p>`;
-}
-async function calc4() {
-  const out = $('#c4out'); if (!S.pf.length) return out.innerHTML = '<p class="muted">Ajoute d\'abord tes positions dans Portefeuille.</p>';
-  out.innerHTML = '<p class="muted small">Chargement des historiques…</p>';
-  const maps = [], weights = [];
-  for (const p of S.pf) { try { const c = await getCandles(p.sym, '1day', 400, 1); const m = new Map(c.map(x => [String(x.time).slice(0, 10), x.close])); maps.push({ m, qty: p.qty, fxr: p.cur === 'USD' ? fx.usdEur : 1 }); } catch {} }
-  if (!maps.length) return out.innerHTML = '<p class="down small">Historiques indisponibles.</p>';
-  const dates = [...maps[0].m.keys()].filter(d => maps.every(x => x.m.has(d))).sort();
-  const val = dates.map(d => maps.reduce((s, x) => s + x.qty * x.m.get(d) * x.fxr, 0)); if (val.length < 30) return out.innerHTML = '<p class="muted small">Pas assez de jours communs entre tes positions.</p>';
-  const r = []; for (let i = 1; i < val.length; i++) r.push(val[i] / val[i - 1] - 1);
-  const sorted = [...r].sort((a, b) => a - b), q5 = sorted[Math.floor(r.length * 0.05)], mean = r.reduce((a, b) => a + b, 0) / r.length, sd = Math.sqrt(r.reduce((a, b) => a + (b - mean) ** 2, 0) / r.length);
-  const V = val[val.length - 1], annR = Math.pow(val[val.length - 1] / val[0], 252 / r.length) - 1, annV = sd * Math.sqrt(252), sharpe = (annR - 0.03) / annV;
-  let pk = val[0], mdd = 0; val.forEach(v => { pk = Math.max(pk, v); mdd = Math.max(mdd, 1 - v / pk); });
-  out.innerHTML = `<table class="tbl2">
-    <tr><td>Valeur actuelle (sur l'historique)</td><td><b>${fmt(V)} €</b></td></tr>
-    <tr><td>VaR 95 % sur 1 jour</td><td class="down"><b>−${fmt(-q5 * V)} €</b> <small>(${fmt(q5 * 100, 2)} %)</small></td></tr>
-    <tr><td>VaR 95 % sur 1 mois (estimée)</td><td class="down"><b>−${fmt(-q5 * Math.sqrt(21) * V)} €</b></td></tr>
-    <tr><td>Volatilité annuelle</td><td><b>${fmt(annV * 100, 1)} %</b></td></tr>
-    <tr><td>Rendement annualisé (historique)</td><td class="${cls(annR)}"><b>${sgn(annR * 100, 1)} %</b></td></tr>
-    <tr><td>Ratio de Sharpe</td><td class="${sharpe > 1 ? 'up' : sharpe > 0 ? 'warn' : 'down'}"><b>${fmt(sharpe, 2)}</b> ${sharpe > 1 ? '(bon)' : sharpe > 0 ? '(moyen)' : '(faible)'}</td></tr>
-    <tr><td>Pire baisse sur la période</td><td class="down"><b>−${fmt(mdd * 100, 1)} %</b></td></tr></table>
-    <p class="muted small">VaR 95 % : dans 95 % des jours, la perte ne dépasse pas ce montant (1 jour sur 20 peut être pire). Sharpe : rendement au-delà d'un placement sans risque (3 %) divisé par la volatilité ; au-dessus de 1, c'est bon. Calculé sur ${r.length} séances communes à tes positions.</p>`;
-}
-function claudePrompt(sym) {
-  const c = liveCandles, a = c.length > 60 ? analyze(c) : null, q = quoteMem[normSym(sym)], pos = posOf(sym);
-  const lines = [`Analyse ${isCrypto(sym) ? 'crypto spot et futures' : 'de trading'} pour ${showSym(sym)} (utilise ${isCrypto(sym) ? 'Crypto Spot Futures Analyzer' : 'TradingCalc'}).`,
-    q ? `Prix actuel : ${q.p} ${q.cur || ''}, variation du jour ${fmt(q.dp)} %.` : '',
-    a ? `Indicateurs (journalier) : score ${a.score} (${a.label}), RSI ${fmt(a.R, 0)}, ADX ${fmt(a.A, 0)}, ATR ${fmt(a.volPct, 2)} %/jour, support ${fmt(a.sup)}, résistance ${fmt(a.res)}, stop suggéré ${fmt(a.stop)}.` : '',
-    pos ? `Ma position : ${pos.qty} à ${fmt(pos.pru)} ${pos.cur} de prix moyen.` : 'Je n\'ai pas de position.',
-    `Capital : ${S.capital || 10000} €, risque max 1 à 2 % par trade, courtier Revolut (${feeCfg().name}).`,
-    isCrypto(sym) ? 'Donne-moi : setup (entrée, stop, objectifs), levier raisonnable et prix de liquidation, rapport rendement/risque, lecture du funding et de l\'open interest, et un plan DCA.' : 'Donne-moi : taille de position exacte, rapport rendement/risque, seuil de rentabilité frais inclus et VaR de la position.'];
-  return lines.filter(Boolean).join('\n');
-}
-
-// ---- Analyse crypto spot & futures (dans l'analyse des favoris) ----
-async function binanceFut(path) { const r = await fetch('https://fapi.binance.com' + path); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
-async function renderCryptoBox(sym, c, a) {
-  const el = $('#cryptoBox'); if (!el) return; if (!isCrypto(sym)) { el.hidden = true; el.innerHTML = ''; return; }
-  el.hidden = false; const P = a.P, pair = normSym(sym).split('/')[0] + 'USDT';
-  const stopL = a.stop, distL = (P - stopL) / P, maxLev = Math.max(1, Math.min(10, Math.floor(1 / (distL + MMR + 0.005))));
-  const t1 = Math.max(a.res, P + 2 * (P - stopL)), t2 = Math.max(t1 * 1.03, P + 3.5 * (P - stopL));
-  el.innerHTML = `<h3 class="sech">₿ Analyse crypto spot &amp; futures · ${esc(showSym(sym))}</h3>
-    <div class="two"><div>
-      <h4>Setup suggéré (spot)</h4><table class="tbl2"><tr><td>Biais</td><td class="${a.score >= 15 ? 'up' : a.score <= -15 ? 'down' : 'warn'}"><b>${a.label}</b></td></tr>
-      <tr><td>Entrée</td><td>${fmt(Math.max(a.sup, Math.min(P, last(a.series.s20) || P)))} – ${fmt(P)}</td></tr><tr><td>Stop</td><td class="down">${fmt(stopL)} (${sgn(-distL * 100, 1)} %)</td></tr>
-      <tr><td>Objectif 1 / 2</td><td class="up">${fmt(t1)} / ${fmt(t2)}</td></tr><tr><td>Rapport rendement/risque</td><td><b>${fmt((t1 - P) / (P - stopL), 1)} : 1</b></td></tr></table>
-      <h4>Levier et liquidation (long)</h4><table class="tbl2"><tr><th>Levier</th><th>Liquidation</th><th>Avant le stop ?</th></tr>${[2, 3, 5, 10].map(L => { const lq = liqPrice(P, L, 'long'); return `<tr><td>×${L}</td><td>${fmt(lq)} (${sgn((lq / P - 1) * 100, 1)} %)</td><td class="${lq < stopL ? 'up' : 'down'}">${lq < stopL ? '✓ oui' : '✗ liquidée avant'}</td></tr>`; }).join('')}</table>
-      <p class="small">Levier maximum raisonnable avec ce stop : <b>×${maxLev}</b>. ${a.volPct > 4 ? 'Volatilité élevée : rester sous ×3.' : ''}</p>
-    </div><div><h4>Marché des futures (Binance)</h4><div id="futData"><p class="muted small">Chargement…</p></div>
-      <h4>Plan DCA (4 achats tous les −5 %)</h4>${(() => { let q = 0, s = 0; return '<table class="tbl2">' + [0, 1, 2, 3].map(i => { const p = P * Math.pow(0.95, i); q += 250 / p; s += 250; return `<tr><td>${fmt(p)}</td><td>250 €</td><td>moyen ${fmt(s / q)}</td></tr>`; }).join('') + '</table>'; })()}
-      <button class="ghost" id="cbPrompt" style="margin-top:8px">📋 Copier une demande pour Crypto Spot Futures Analyzer</button></div></div>`;
-  $('#cbPrompt').onclick = () => copyText(claudePrompt(sym));
-  try {
-    const [pi, oi, ls] = await Promise.all([binanceFut(`/fapi/v1/premiumIndex?symbol=${pair}`), binanceFut(`/fapi/v1/openInterest?symbol=${pair}`), binanceFut(`/futures/data/globalLongShortAccountRatio?symbol=${pair}&period=1h&limit=1`).catch(() => [])]);
-    const fr = +pi.lastFundingRate * 100, ratio = ls[0] ? +ls[0].longShortRatio : null, longPct = ls[0] ? +ls[0].longAccount * 100 : null;
-    $('#futData').innerHTML = `<table class="tbl2">
-      <tr><td>Taux de financement (funding)</td><td class="${fr > 0.03 ? 'down' : fr < 0 ? 'up' : ''}"><b>${fmt(fr, 4)} %</b> toutes les 8 h</td></tr>
-      <tr><td>Positions ouvertes (open interest)</td><td><b>${fmtVol(+oi.openInterest)}</b> ${esc(pair.replace('USDT', ''))} ≈ ${fmtVol(+oi.openInterest * P)} $</td></tr>
-      ${ratio ? `<tr><td>Comptes long / short</td><td><b>${fmt(longPct, 0)} % long</b> (ratio ${fmt(ratio, 2)})</td></tr>` : ''}
-      <tr><td>Prix futures / spot</td><td>${fmt(+pi.markPrice)} / indice ${fmt(+pi.indexPrice)}</td></tr></table>
-      <p class="small">${fr > 0.03 ? '⚠ Funding élevé : beaucoup d\'acheteurs à levier, risque de purge (chute brutale qui liquide les longs).' : fr < 0 ? 'Funding négatif : les vendeurs à découvert dominent, un rebond peut forcer leurs rachats (short squeeze).' : 'Funding normal : pas d\'excès de levier.'}
-      ${longPct > 70 ? ' Plus de 70 % des comptes sont longs : le marché est très optimiste, souvent un signal contrarien.' : longPct && longPct < 40 ? ' Majorité de comptes short : pessimisme fort, rebond contrarien possible.' : ''}</p>`;
-  } catch (e) { $('#futData').innerHTML = `<p class="muted small">Données futures Binance indisponibles depuis ton navigateur (${esc(e.message)}).</p>`; }
-}
-
 // ===== Analyse « institutionnelle » (Smart Money Concepts) : structure, order blocks, FVG, liquidity sweeps, reversals =====
 function smcAnalyze(cs, o = {}) {
   const L = o.left || 3, R = o.right || 3, n = cs.length; if (n < 30) return null;
@@ -2521,7 +2384,7 @@ let tkSide = 'long', paperLines = [];
 const acct = () => RP ? RP.acct : (S.paper ||= { cash: 10000, start: 10000, pos: [], hist: [] });
 const curPrice = () => RP ? RP.cs[RP.idx].close : (quoteMem[normSym(liveSym)]?.p || (liveCandles.length ? liveCandles[liveCandles.length - 1].close : 0));
 const fxrOf = sym => (isCrypto(sym) ? normSym(sym).split('/')[1] : (quoteMem[normSym(sym)]?.cur || defCur(sym))) === 'EUR' ? 1 : fx.usdEur;
-function orderFee(eur, sym) { const c = feeCfg(); return isCrypto(sym) ? eur * c.crypto / 100 : Math.max(c.commMin, eur * c.comm / 100); }
+function orderFee() { return 0; } // pas de frais sur les achats / ventes simulés
 function atrNow() { const c = RP ? RP.cs.slice(0, RP.idx + 1) : liveCandles; if (c.length < 20) return curPrice() * 0.01; return last(TA.atr(c.map(x => x.high), c.map(x => x.low), c.map(x => x.close), 14)) || curPrice() * 0.01; }
 const nowLabel = () => RP ? fmtT(RP.cs[RP.idx].time) : new Date().toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
 
@@ -2558,7 +2421,10 @@ function renderTicket() {
   $('#tkAcct').innerHTML = `<div><span>Capital</span><b>${fmt(eq)} €</b></div><div><span>Résultat</span><b class="${cls(eq - A.start)}">${sgn(eq - A.start)} €</b></div><div><span>Réussite</span><b>${done.length ? fmt(wins / done.length * 100, 0) + ' %' : '–'}</b></div>`;
   $('#tkPos').innerHTML = A.pos.length ? A.pos.map(p => { const px = p.sym === normSym(liveSym) ? P : (quoteMem[p.sym]?.p || p.entry), r = pnlOf(p, px);
     return `<div class="tkp"><div><b>${p.side === 'long' ? '▲' : '▼'} ${esc(showSym(p.sym))}</b> <small class="muted">${fmt(p.qty, 4)} à ${fmt(p.entry)}</small></div>
-      <div class="num ${cls(r.net)}">${sgn(r.net)} €</div><small class="muted">SL ${fmt(p.sl)} · TP ${fmt(p.tp)}</small><button class="ghost mini" data-close="${p.id}">Clôturer</button></div>`; }).join('') : '<p class="muted small">Aucune position.</p>';
+      <div class="num ${cls(r.net)}">${sgn(r.net)} €</div><button class="ghost mini" data-close="${p.id}">Clôturer</button>
+      <div class="tkmod"><label>SL<input data-msl="${p.id}" inputmode="decimal" value="${+p.sl.toFixed(6)}"></label><label>TP<input data-mtp="${p.id}" inputmode="decimal" value="${+p.tp.toFixed(6)}"></label><button class="ghost mini" data-mod="${p.id}">Modifier</button><button class="ghost mini" data-be="${p.id}" title="Remonter le stop au prix d'entrée (break even)">BE</button></div></div>`; }).join('') : '<p class="muted small">Aucune position.</p>';
+  $$('#tkPos [data-mod]').forEach(b => b.onclick = () => modPos(b.dataset.mod, num2($(`[data-msl="${b.dataset.mod}"]`).value), num2($(`[data-mtp="${b.dataset.mod}"]`).value)));
+  $$('#tkPos [data-be]').forEach(b => b.onclick = () => { const p = acct().pos.find(x => x.id == b.dataset.be); if (p) modPos(p.id, p.entry, p.tp); });
   $$('#tkPos [data-close]').forEach(b => b.onclick = () => { const p = acct().pos.find(x => x.id == b.dataset.close); if (p) closePos(p, p.sym === normSym(liveSym) ? curPrice() : (quoteMem[p.sym]?.p || p.entry), 'Clôture manuelle'); });
   $('#tkHist').innerHTML = A.hist.slice(-12).reverse().map(h => `<div class="tkh"><span>${h.side === 'long' ? '▲' : '▼'} ${esc(showSym(h.sym))}</span><small class="muted">${esc(h.why)}</small><b class="num ${cls(h.pnl)}">${sgn(h.pnl)} €</b></div>`).join('') || '<p class="muted small">Aucun trade clôturé.</p>';
   if (P > 0 && (!$('#tkSL').value || !$('#tkTP').value)) presetSLTP();
@@ -2573,7 +2439,7 @@ function tkInfo() {
   const bad = isFinite(sl) && dir * (sl - P) >= 0 ? 'Le stop loss doit être ' + (dir > 0 ? 'sous' : 'au-dessus du') + ' prix actuel.' : isFinite(tp) && dir * (tp - P) <= 0 ? 'Le take profit doit être ' + (dir > 0 ? 'au-dessus du' : 'sous le') + ' prix actuel.' : '';
   el.innerHTML = bad ? `<p class="down small">${bad}</p>` : `<div><span>Quantité</span><b>${fmt(qty, 4)}</b></div><div><span>Risque</span><b class="down">${risk != null ? '−' + fmt(risk) + ' €' : '–'}</b></div>
     <div><span>Gain visé</span><b class="up">${gain != null ? '+' + fmt(gain) + ' €' : '–'}</b></div><div><span>Gain / risque</span><b>${risk && gain ? fmt(gain / risk, 1) + ' : 1' : '–'}</b></div>
-    <div><span>Frais</span><b>${fmt(fee * 2)} €</b></div><div><span>% du capital risqué</span><b class="${risk / (acct().cash || 1) > 0.02 ? 'warn' : ''}">${risk != null ? fmt(risk / Math.max(1, acct().cash) * 100, 2) + ' %' : '–'}</b></div>`;
+   <div><span>% du capital risqué</span><b class="${risk / (acct().cash || 1) > 0.02 ? 'warn' : ''}">${risk != null ? fmt(risk / Math.max(1, acct().cash) * 100, 2) + ' %' : '–'}</b></div>`;
   $('#tkGo').disabled = !!bad;
 }
 const pnlOf = (p, px) => { const g = (p.side === 'long' ? 1 : -1) * (px - p.entry) * p.qty * p.fxr; return { g, net: g - p.feeIn - orderFee(p.qty * px * p.fxr, p.sym) }; };
@@ -2586,6 +2452,13 @@ function openPos() {
   A.cash -= amt; A.pos.push(p); A.hist.push({ sym: p.sym, side: p.side, why: `${p.side === 'long' ? 'Achat' : 'Vente'} à ${fmt(P)} · ${p.at}`, pnl: null });
   if (!RP) saveState(); else rpMarker(p.side === 'long' ? 'belowBar' : 'aboveBar', p.side === 'long' ? '#22c55e' : '#ef4444', p.side === 'long' ? 'arrowUp' : 'arrowDown', p.side === 'long' ? 'Achat' : 'Vente');
   toast(`${p.side === 'long' ? 'Achat' : 'Vente à découvert'} simulé de ${fmt(qty, 4)} ${showSym(p.sym)} à ${fmt(P)}`); drawPaperLines(); renderTicket();
+}
+function modPos(id, sl, tp) { // modifier le stop loss / take profit d'une position ouverte
+  const p = acct().pos.find(x => x.id == id); if (!p) return; const px = p.sym === normSym(liveSym) ? curPrice() : (quoteMem[p.sym]?.p || p.entry), d = p.side === 'long' ? 1 : -1;
+  if (!isFinite(sl) || !isFinite(tp)) return toast('Indique un stop loss et un take profit valides');
+  if (d * (sl - px) >= 0) return toast(`Le stop loss doit être ${d > 0 ? 'sous' : 'au-dessus du'} prix actuel (${fmt(px)})`);
+  if (d * (tp - px) <= 0) return toast(`Le take profit doit être ${d > 0 ? 'au-dessus du' : 'sous le'} prix actuel (${fmt(px)})`);
+  p.sl = sl; p.tp = tp; if (!RP) saveState(); toast(`SL ${fmt(sl)} · TP ${fmt(tp)} mis à jour`); drawPaperLines(); renderTicket();
 }
 function closePos(p, px, why) {
   const A = acct(), r = pnlOf(p, px); A.pos = A.pos.filter(x => x !== p); A.cash += p.qty * p.entry * p.fxr + r.g - orderFee(p.qty * px * p.fxr, p.sym);
@@ -2779,7 +2652,7 @@ if (!S.focus1) { S.favs = FOCUS.map(f => f[0]); S.focus1 = 1; S.updatedAt = Date
 let stateDoc = null, saveT = null;
 function saveState() {
   S.updatedAt = Date.now(); ls.set('state2', S); setTimeout(() => { try { refreshMyPos(); } catch {} }, 0); if (!stateDoc) return;
-  clearTimeout(saveT); saveT = setTimeout(() => stateDoc.set(JSON.parse(JSON.stringify(S))).then(() => { $('#pfStore').textContent = 'Sauvegardé dans ton espace privé, sur tous tes appareils.'; }).catch(e => { $('#pfStore').textContent = 'Sauvegarde en ligne impossible (' + ((e && (e.code || e.message)) || 'erreur') + ') : conservé dans ce navigateur.'; }), 800);
+  clearTimeout(saveT); saveT = setTimeout(() => stateDoc.set(JSON.parse(JSON.stringify(S))).then(() => { ($('#pfStore') || {}).textContent = 'Sauvegardé dans ton espace privé, sur tous tes appareils.'; }).catch(e => { ($('#pfStore') || {}).textContent = 'Sauvegarde en ligne impossible (' + ((e && (e.code || e.message)) || 'erreur') + ') : conservé dans ce navigateur.'; }), 800);
 }
 async function initDb() {
   try {
@@ -2790,8 +2663,8 @@ async function initDb() {
     if (snap.exists && (snap.data().updatedAt || 0) > (S.updatedAt || 0)) { const d = snap.data(); S = { ...S, ...d, favs: d.favs || S.favs, pf: d.pf || [], snaps: d.snaps || {}, alerts: d.alerts || [], fees: d.fees || S.fees, capital: d.capital || 10000 }; if (!S.btc) { if (!S.favs.includes('BTC/USD')) S.favs.push('BTC/USD'); S.btc = 1; saveState(); } ls.set('state2', S); renderAlertBar();
       $('#capital').value = S.capital; renderFavList(); renderNewsSyms(); drawPF(); if (!S.favs.includes(selFav)) { selFav = S.favs[0]; renderAnalysis(); } }
     else saveState(); // la version locale est plus récente : on la pousse
-    $('#pfStore').textContent = 'Sauvegardé dans ton espace privé, sur tous tes appareils.';
-  } catch { $('#pfStore').textContent = 'Sauvegardé dans ce navigateur uniquement.'; }
+    ($('#pfStore') || {}).textContent = 'Sauvegardé dans ton espace privé, sur tous tes appareils.';
+  } catch { ($('#pfStore') || {}).textContent = 'Sauvegardé dans ce navigateur uniquement.'; }
 }
 
 // ================== Twelve Data (file d'attente + limite gratuite 8 requêtes/min) ==================
@@ -2921,8 +2794,7 @@ function show(v) {
   $$('#nav button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
   $$('.view').forEach(s => s.classList.toggle('active', s.id === 'view-' + v));
   if (v === 'dash') { try { refreshMyPos(); } catch {} setTimeout(fixHiddenCharts, 30); }
-  if (v === 'calc') renderCalc();
-  if (v === 'sim') renderSim(); if (v === 'pf') renderPF(true); if (v === 'learn') renderLearn(); window.scrollTo(0, 0);
+  if (v === 'learn') renderLearn(); window.scrollTo(0, 0);
 }
 
 // ================== Graphiques ==================
@@ -3141,223 +3013,30 @@ function renderExplain() {
 }
 
 // ================== Formation ==================
-const IMP = { 1: ['Essentiel', 'var(--down)'], 2: ['Important', 'var(--warn)'], 3: ['Avancé', 'var(--accent)'] };
+const IMP = { 0: ['Vocabulaire du trader', 'var(--up)'], 1: ['Essentiel', 'var(--down)'], 2: ['Important', 'var(--warn)'], 3: ['Avancé', 'var(--accent)'] };
 const dayIdx = () => { const d = new Date(); return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5) % LESSONS.length; };
 const ORDER = LESSONS.map((L, i) => i).sort((a, b) => LESSONS[a].imp - LESSONS[b].imp);
 let selLesson = ORDER[0];
 function renderLearn() {
-  let h = '', cur = 0;
+  let h = '', cur = -1;
   ORDER.forEach(i => { const L = LESSONS[i]; if (L.imp !== cur) { cur = L.imp; h += `<div class="lgrp" style="color:${IMP[cur][1]}">${IMP[cur][0]}</div>`; }
     h += `<div data-i="${i}" class="${i === selLesson ? 'sel' : ''}">${i === dayIdx() ? '⭐ ' : ''}${L.t}</div>`; });
   $('#lessonList').innerHTML = h;
   const L = LESSONS[selLesson];
   $('#lessonView').innerHTML = `<div class="lesson"><span class="tag" style="border-color:${IMP[L.imp][1]};color:${IMP[L.imp][1]}">${IMP[L.imp][0]}</span><span class="tag">${L.cat}</span><h3>${L.t}</h3>
-    <div class="vizbox">${VIZ(L.viz)}</div><p>${L.quoi}</p>
-    <h4>Comment le lire</h4><p>${L.lire}</p><h4>Signaux</h4><p>${L.signaux}</p><h4>⚠️ Piège classique</h4><p>${L.piege}</p><h4>💡 Astuce</h4><p>${L.astuce}</p></div>`;
+    <div class="vizbox">${L.lexviz ? LEXVIZ(L.lexviz) : VIZ(L.viz)}</div>${L.lexviz ? '<h4>📖 Définition</h4>' : ''}<p>${L.quoi}</p>
+    <h4>${L.lexviz ? 'Comment ça marche' : 'Comment le lire'}</h4><p>${L.lire}</p>${L.signaux ? `<h4>Signaux</h4><p>${L.signaux}</p>` : ''}${L.ex ? `<h4>📌 Exemple</h4><p>${L.ex}</p>` : ''}<h4>⚠️ Piège classique</h4><p>${L.piege}</p><h4>💡 Astuce</h4><p>${L.astuce}</p></div>`;
 }
 $('#lessonList').addEventListener('click', e => { const i = e.target.dataset.i; if (i != null) { selLesson = +i; renderLearn(); } });
 
-// ================== Simulation sur cours réels (montants en €, frais Revolut) ==================
-const PLANS = {
-  standard: { name: 'Standard (gratuit)', price: 0, free: 0, fxFree: 1000, fxPct: 1, crypto: 1.49 },
-  plus: { name: 'Plus (3,99 €/mois)', price: 3.99, free: 0, fxFree: 3000, fxPct: 0.5, crypto: 1.49 },
-  premium: { name: 'Premium (10,99 €/mois)', price: 10.99, free: 5, fxFree: 1e12, fxPct: 0, crypto: 0.99 },
-  metal: { name: 'Metal (18,99 €/mois)', price: 18.99, free: 10, fxFree: 1e12, fxPct: 0, crypto: 0.49 },
-};
-const feeCfg = () => { const f = S.fees, p = PLANS[f.plan] || PLANS.standard; return { ...p, comm: f.comm, commMin: f.commMin, crypto: f.crypto ?? p.crypto, sub: f.sub }; };
-let sim = ls.get('sim3', null), simCharts = [], simTimer = null, simSym = sim ? sim.sym : 'AAPL';
-attachSearch($('#simSym'), code => { simSym = code; });
-function renderFees() {
-  const c = feeCfg();
-  $('#fPlan').value = S.fees.plan; $('#fComm').value = S.fees.comm; $('#fMin').value = S.fees.commMin; $('#fCrypto').value = c.crypto; $('#fSub').checked = !!S.fees.sub;
-  $('#feesSum').textContent = `${c.name} · ${c.free ? c.free + ' ordre(s) gratuit(s)/mois puis ' : ''}${fmt(c.comm, 2)} % (min ${fmt(c.commMin, 2)} €) · change USD : ${c.fxPct ? `gratuit jusqu'à ${fmt(c.fxFree, 0)} €/mois puis ${fmt(c.fxPct, 1)} %` : 'gratuit'} · crypto ${fmt(c.crypto, 2)} %`;
-}
-['fPlan', 'fComm', 'fMin', 'fCrypto', 'fSub'].forEach(id => $('#' + id).onchange = () => {
-  const plan = $('#fPlan').value, changedPlan = plan !== S.fees.plan;
-  S.fees = { plan, comm: +$('#fComm').value || 0, commMin: +$('#fMin').value || 0, crypto: changedPlan ? null : (+$('#fCrypto').value || 0), sub: $('#fSub').checked };
-  saveState(); renderFees(); });
-$('#fReset').onclick = () => { S.fees = { plan: S.fees.plan, comm: 0.25, commMin: 1, crypto: null, sub: true }; saveState(); renderFees(); };
-$('#trend').oninput = () => { $('#trendV').textContent = (+$('#trend').value > 0 ? '+' : '') + $('#trend').value + ' %/an'; if (sim) { sim.trend = +$('#trend').value / 100; ls.set('sim3', sim); } };
-$('#volm').oninput = () => { $('#volV').textContent = '×' + fmt(+$('#volm').value, 1) + (+$('#volm').value === 1 ? ' (réelle)' : ''); if (sim) { sim.volm = +$('#volm').value; ls.set('sim3', sim); } };
-$$('.shock').forEach(b => b.onclick = () => { if (!sim) return toast('Lance d\'abord une partie'); if (sim.mode === 'replay') return toast('Les chocs ne s\'appliquent qu\'en mode « cours actuel »');
-  sim.shock = (sim.shock || 0) + +b.dataset.s; ls.set('sim3', sim); $('#shockV').textContent = `Choc prévu : ${sim.shock > 0 ? '+' : ''}${sim.shock} % à la prochaine bougie`; });
-$('#simMode').onchange = () => { $('#simCtrls').classList.toggle('dim', $('#simMode').value === 'replay'); };
-$('#simStart').onclick = async () => {
-  const sym = normSym($('#simSym').value.replace(' · ', '@')) || simSym, mode = $('#simMode').value, tf = $('#simTf').value, tfm = TFMIN[tf] || 0, cash = num($('#simCash').value) || 10000;
-  $('#simStart').disabled = true; $('#simStart').textContent = 'Chargement…';
-  try {
-    const c = await getCandles(sym, tf, tfm ? 2000 : 400, 3); if (c.length < 120) return toast('Historique trop court pour cette action');
-    let cur = isCrypto(sym) ? normSym(sym).split('/')[1] : defCur(sym);
-    if (mode === 'live' && live) { try { const q = await getQuote(sym, true, 3); if (q.cur) cur = q.cur; const L = c[c.length - 1]; L.close = q.p; L.high = Math.max(L.high, q.p); L.low = Math.min(L.low, q.p); } catch {} }
-    await loadFx();
-    const lr = []; for (let i = Math.max(1, c.length - 252); i < c.length; i++) lr.push(Math.log(c[i].close / c[i - 1].close));
-    const m = lr.reduce((s, x) => s + x, 0) / lr.length, sd = Math.sqrt(lr.reduce((s, x) => s + (x - m) ** 2, 0) / lr.length);
-    const avgVol = c.slice(-50).reduce((s, x) => s + x.volume, 0) / 50;
-    const all = mode === 'replay' ? c.slice() : c.slice(tfm ? -600 : -250); const vis = mode === 'replay' ? Math.max(80, c.length - (tfm ? 300 : 150)) : all.length;
-    const bpy = tfm ? (isCrypto(sym) ? 365 * 1440 : 252 * 390) / tfm : (isCrypto(sym) ? 365 : 252);
-    sim = { sym, mode, all, vis, start: cash, cash, qty: 0, avg: 0, costEur: 0, realized: 0, trades: [], cur, fxr: cur === 'USD' ? fx.usdEur : 1,
-      sigma: sd * Math.sqrt(bpy), dpy: bpy, tf, tfm, crypto: isCrypto(sym), avgVol, seed: Date.now() % 1e9,
-      trend: +$('#trend').value / 100, volm: +$('#volm').value, shock: 0, realEnd: all.length - 1, usage: {}, fees: 0, fxFees: 0, subs: 0, lastMonth: monthK(all[vis - 1].time) };
-    ls.set('sim3', sim); $('#shockV').textContent = ''; renderSim();
-    toast(mode === 'replay' ? 'Replay : la suite du cours est cachée. À toi de jouer !' : `Partie lancée au vrai cours de ${showSym(sym)} : ${fmt(c[c.length - 1].close)} ${cur}`);
-  } catch (e) { toast(mcpErr(e)); } finally { $('#simStart').disabled = false; $('#simStart').textContent = 'Nouvelle partie'; }
-};
-function genNext() {
-  const r = rng(sim.seed + sim.all.length * 7919); const L = sim.all[sim.all.length - 1]; const dt = 1 / (sim.dpy || 252);
-  const sg = sim.sigma * sim.volm, mu = sim.trend;
-  let z = gauss(r); if (r() < 0.03) z *= 2.2;
-  let ret = (mu - sg * sg / 2) * dt + sg * Math.sqrt(dt) * z;
-  if (sim.shock) { ret += Math.log(1 + sim.shock / 100); sim.shock = 0; $('#shockV').textContent = ''; }
-  const o = L.close * Math.exp(gauss(r) * sg * Math.sqrt(dt) * 0.25), cl = L.close * Math.exp(ret);
-  const hi = Math.max(o, cl) * (1 + Math.abs(gauss(r)) * sg * Math.sqrt(dt) * 0.5), lo = Math.min(o, cl) * (1 - Math.abs(gauss(r)) * sg * Math.sqrt(dt) * 0.5);
-  sim.all.push({ time: sim.tfm ? L.time + sim.tfm * 60 : nextBizDay(L.time, sim.crypto), open: o, high: hi, low: lo, close: cl, volume: Math.round(sim.avgVol * (0.6 + r() * 0.8) * (1 + Math.abs(z) * 0.5)) });
-}
-function chargeSub() { // abonnement Revolut prélevé à chaque nouveau mois simulé
-  const mk = monthK(sim.all[sim.vis - 1].time), c = feeCfg();
-  if (mk !== sim.lastMonth) { sim.lastMonth = mk; if (c.sub && c.price) { sim.cash -= c.price; sim.subs += c.price; } }
-}
-function simStep(n) {
-  if (!sim) return toast('Lance d\'abord une partie');
-  for (let i = 0; i < n; i++) {
-    if (sim.mode === 'replay') { if (sim.vis >= sim.all.length) { toast('Fin de l\'historique. Résultat net : ' + sgn(equity() - sim.start) + ' €'); stopPlay(); break; } sim.vis++; }
-    else { genNext(); sim.vis = sim.all.length; }
-    chargeSub();
-  } ls.set('sim3', sim); renderSim();
-}
-const visC = () => sim.all.slice(0, sim.vis);
-const price = () => sim.all[sim.vis - 1].close;
-const pxEur = () => price() * sim.fxr;
-const equity = () => sim.cash + sim.qty * pxEur();
-function feesFor(eur) {
-  const c = feeCfg(), mk = monthK(sim.all[sim.vis - 1].time), u = sim.usage[mk] ||= { orders: 0, fx: 0 };
-  let comm = 0, fxf = 0;
-  if (sim.crypto) comm = eur * c.crypto / 100;
-  else { comm = u.orders < c.free ? 0 : Math.max(c.commMin, eur * c.comm / 100);
-    if (sim.cur !== 'EUR') { const over = Math.max(0, u.fx + eur - c.fxFree) - Math.max(0, u.fx - c.fxFree); fxf = over * c.fxPct / 100; } }
-  return { comm, fxf, commit: () => { u.orders++; if (!sim.crypto && sim.cur !== 'EUR') u.fx += eur; } };
-}
-function buy(eur) {
-  if (!sim) return toast('Lance d\'abord une partie'); eur = Math.min(+eur || 0, sim.cash); if (eur < 1) return toast('Montant trop faible ou cash insuffisant');
-  const f = feesFor(eur), net = eur - f.comm - f.fxf; if (net <= 0) return toast('Montant inférieur aux frais');
-  const q = net / pxEur(); f.commit();
-  sim.avg = (sim.avg * sim.qty + price() * q) / (sim.qty + q); sim.qty += q; sim.cash -= eur; sim.costEur += eur; sim.fees += f.comm; sim.fxFees += f.fxf;
-  sim.trades.push({ side: 'buy', eur, q, p: price(), day: sim.all[sim.vis - 1].time, fee: f.comm + f.fxf, pnl: null });
-  ls.set('sim3', sim); renderSim(); toast(`Achat de ${fmt(q, 4)} ${showSym(sim.sym)} pour ${fmt(eur)} € (frais ${fmt(f.comm + f.fxf)} €)`);
-}
-function sell(eur, all) {
-  if (!sim) return toast('Lance d\'abord une partie'); if (sim.qty <= 0) return toast('Aucune action à vendre');
-  let q = all ? sim.qty : Math.min(sim.qty, (+eur || 0) / pxEur()); if (q <= 0) return;
-  if (sim.qty - q < 1e-9) q = sim.qty;
-  const gross = q * pxEur(), f = feesFor(gross), proceeds = gross - f.comm - f.fxf; f.commit();
-  const costPart = sim.costEur * (q / sim.qty), pnl = proceeds - costPart;
-  sim.qty -= q; sim.costEur -= costPart; sim.cash += proceeds; sim.realized += pnl; sim.fees += f.comm; sim.fxFees += f.fxf; if (sim.qty < 1e-9) { sim.qty = 0; sim.avg = 0; sim.costEur = 0; }
-  sim.trades.push({ side: 'sell', eur: gross, q, p: price(), day: sim.all[sim.vis - 1].time, fee: f.comm + f.fxf, pnl });
-  ls.set('sim3', sim); renderSim(); toast(`Vente de ${fmt(q, 4)} ${showSym(sim.sym)} : ${fmt(proceeds)} € reçus (frais ${fmt(f.comm + f.fxf)} €)`);
-}
-function renderSim() {
-  renderFees();
-  if (sim) { $('#simSym').value = showSym(sim.sym); $('#simSym')._updLogo && $('#simSym')._updLogo(); $('#simMode').value = sim.mode; $('#simTf').value = sim.tf || '1day'; simStepLabels(); $('#trend').value = Math.round((sim.trend || 0) * 100); $('#volm').value = sim.volm || 1; $('#trend').oninput(); $('#volm').oninput(); $('#simMode').onchange(); }
-  if (!sim) { $('#simTrades').innerHTML = '<p class="muted">Aucune partie. Choisis une action et clique « Nouvelle partie ».</p>'; return; }
-  if (!$('#view-sim').classList.contains('active')) return;
-  const c = visC();
-  const r = drawChart($('#simChart'), $('#simRsi'), c, simCharts); simCharts = [r.ch, r.rc];
-  const mk = sim.trades.filter(t => t.day <= c[c.length - 1].time).map(t => ({ time: t.day, position: t.side === 'buy' ? 'belowBar' : 'aboveBar',
-    color: t.side === 'buy' ? '#22c55e' : '#ef4444', shape: t.side === 'buy' ? 'arrowUp' : 'arrowDown', text: (t.side === 'buy' ? 'A ' : 'V ') + fmt(t.eur, 0) + '€' }));
-  if (sim.mode === 'live' && sim.realEnd < c.length - 1) mk.push({ time: c[sim.realEnd].time, position: 'aboveBar', color: '#8b97ad', shape: 'circle', text: 'Aujourd\'hui (réel) → simulé' });
-  r.cs.setMarkers(mk.sort((a, b) => typeof a.time === 'number' ? a.time - b.time : String(a.time).localeCompare(String(b.time))));
-  const eq = equity(), net = eq - sim.start, feesAll = sim.fees + sim.fxFees + sim.subs, gross = net + feesAll, isSim = sim.mode === 'live' && sim.vis - 1 > sim.realEnd;
-  $('#simDay').textContent = `${fmtT(c[c.length - 1].time)} ${sim.tfm ? '· ' + $('#simTf').selectedOptions[0].text + ' ' : ''}(${sim.mode === 'replay' ? 'replay' : isSim ? 'simulé' : 'réel'})`;
-  $('#simPrice').textContent = `${fmt(price())} ${sim.cur}${sim.cur !== 'EUR' ? ` ≈ ${fmt(pxEur())} €` : ''}`; $('#simCashV').textContent = fmt(sim.cash) + ' €';
-  $('#simPos').innerHTML = sim.qty ? `${fmt(sim.qty, 4)} ${esc(showSym(sim.sym))} = ${fmt(sim.qty * pxEur())} € <span class="${cls(sim.qty * pxEur() - sim.costEur)}">(${sgn((sim.qty * pxEur() / sim.costEur - 1) * 100)} %)</span>` : '—';
-  $('#simEq').textContent = fmt(eq) + ' €';
-  $('#simGross').innerHTML = `<span class="${cls(gross)}">${sgn(gross)} €</span>`;
-  $('#simFees').innerHTML = `<span class="down">−${fmt(feesAll)} €</span>`;
-  $('#simPnl').innerHTML = `<span class="${cls(net)}">${sgn(net)} € (${sgn(net / sim.start * 100)} %)</span>`;
-  const sells = sim.trades.filter(t => t.pnl != null), wins = sells.filter(t => t.pnl > 0).length;
-  $('#simTrades').innerHTML = `<p class="small">Frais payés : commissions <b>${fmt(sim.fees)} €</b> · change USD/EUR <b>${fmt(sim.fxFees)} €</b> · abonnement <b>${fmt(sim.subs)} €</b></p>` +
-    (sells.length ? `<p>Ventes : ${sells.length} · Gagnantes après frais : ${wins} (${fmt(wins / sells.length * 100, 0)} %) · Gain réalisé net : <b class="${cls(sim.realized)}">${sgn(sim.realized)} €</b></p>` : '') +
-    (sim.trades.length ? `<table><tr><th>Date</th><th>Ordre</th><th>Montant</th><th>Qté</th><th>Prix</th><th>Frais</th><th>Gain net</th></tr>${[...sim.trades].reverse().map(t =>
-      `<tr><td>${fmtT(t.day)}</td><td class="${t.side === 'buy' ? 'up' : 'down'}">${t.side === 'buy' ? 'Achat' : 'Vente'}</td><td>${fmt(t.eur)} €</td><td>${fmt(t.q, 4)}</td><td>${fmt(t.p)}</td><td>${fmt(t.fee)} €</td><td class="${t.pnl == null ? '' : cls(t.pnl)}">${t.pnl == null ? '' : sgn(t.pnl) + ' €'}</td></tr>`).join('')}</table>` : '<p class="muted">Aucun ordre passé.</p>');
-}
-$$('[data-step]').forEach(b => b.onclick = () => simStep(+b.dataset.step));
-function simStepLabels() { const m = TFMIN[$('#simTf').value]; const L = m ? ['+1 bougie', '+5 bougies', '+20 bougies'] : ['+1 jour', '+1 semaine', '+1 mois'], N = m ? [1, 5, 20] : [1, 5, 21];
-  $$('.stepb').forEach((b, i) => { b.textContent = L[i]; b.dataset.step = N[i]; }); }
-$('#simTf').onchange = () => { simStepLabels(); if (sim && (sim.tf || '1day') !== $('#simTf').value) toast('Clique « Nouvelle partie » pour jouer dans cette unité de temps'); };
-function stopPlay() { clearInterval(simTimer); simTimer = null; $('#simPlay').textContent = '▶ Auto'; }
-$('#simPlay').onclick = () => { if (simTimer) return stopPlay(); if (!sim) return toast('Lance d\'abord une partie'); simTimer = setInterval(() => simStep(1), 450); $('#simPlay').textContent = '⏸ Pause'; };
+// ================== Change USD/EUR ==================
 const num = v => parseFloat(String(v).replace(/\s/g, '').replace(',', '.'));
-$('#simBuy').onclick = () => buy(num($('#simAmt').value));
-$('#simSell').onclick = () => sell(num($('#simAmt').value));
-$('#simAll').onclick = () => sell(0, true);
-$('#simAna').onclick = () => { if (!sim) return toast('Lance d\'abord une partie'); const a = analyze(visC()); $('#simAnaOut').innerHTML = a ? analysisHTML(a, showSym(sim.sym) + ' au ' + fmtT(sim.all[sim.vis - 1].time)) : 'Historique insuffisant'; };
-
-// ================== Portefeuille relié au marché ==================
-let pfPrices = {}, fx = ls.get('fx', { usdEur: 0.91, t: 0 }), pfHistChart = null, editing = null, pfTimer = null, pfLast = null;
-let pfPick = null;
-attachSearch($('#pfSym'), (code, x) => { pfPick = code; if (x && x.currency) $('#pfCur').value = x.currency === 'EUR' ? 'EUR' : 'USD'; });
-$('#pfForm').onsubmit = e => { e.preventDefault();
-  const sym = normSym(String($('#pfSym').value).replace(' · ', '@')) || pfPick;
-  const qty = parseFloat(String($('#pfQty').value).replace(',', '.')), pru = parseFloat(String($('#pfPru').value).replace(',', '.'));
-  if (!sym) return toast('Choisis une action dans la liste');
-  if (!(qty > 0) || !(pru > 0)) return toast('Indique une quantité et un prix d\'achat supérieurs à 0');
-  S.pf.push({ id: Date.now(), sym, qty, pru, cur: $('#pfCur').value, date: $('#pfDate').value || null, manual: null });
-  if (!S.favs.includes(sym)) S.favs.push(sym);
-  saveState(); e.target.reset(); $('#pfSym')._updLogo(); pfPick = null; renderFavList(); renderNewsSyms(); renderPF(true); toast(showSym(sym) + ' ajouté : le cours sera suivi en direct'); };
+const num2 = v => { const x = parseFloat(String(v ?? '').replace(/\s/g, '').replace(',', '.')); return isFinite(x) ? x : NaN; };
+const drawPF = () => {};
+let fx = ls.get('fx', { usdEur: 0.91, t: 0 });
 async function loadFx() { if (!live || Date.now() - fx.t < 3 * 3600e3) return;
   try { const r = parseCSV(await td('currency_conversion', { symbol: 'USD/EUR' }, 3 * 3600e3, 1))[0]; if (+r.rate) { fx = { usdEur: +r.rate, t: Date.now() }; ls.set('fx', fx); } } catch {} }
 const toEur = (v, cur) => cur === 'USD' ? v * fx.usdEur : v;
-async function renderPF(fetchPrices) {
-  drawPF();
-  if (fetchPrices) {
-    await loadFx();
-    for (const sym of [...new Set(S.pf.filter(p => p.manual == null).map(p => p.sym))]) { try { pfPrices[sym] = await getQuote(sym, true, 2); } catch (e) { pfPrices[sym] = { err: mcpErr(e) }; } }
-    pfLast = new Date(); const tot = drawPF();
-    if (S.pf.length && live) { S.snaps[iso(new Date())] = Math.round(tot * 100) / 100; saveState(); }
-    drawPF(true);
-  }
-  clearTimeout(pfTimer); pfTimer = setTimeout(() => { if ($('#view-pf').classList.contains('active') && !document.hidden) renderPF(true); }, 120e3);
-}
-function drawPF(withChart) {
-  const rows = S.pf.map(p => { const q = pfPrices[p.sym]; const px = p.manual ?? (q && q.p) ?? p.pru; const val = p.qty * px, cost = p.qty * p.pru;
-    const dayE = q && q.d != null && p.manual == null ? toEur(p.qty * q.d, p.cur) : null;
-    return { ...p, q, px, val, valE: toEur(val, p.cur), pnlE: toEur(val - cost, p.cur), pnlP: (px / p.pru - 1) * 100, costE: toEur(cost, p.cur), dayE, dayP: q && p.manual == null ? q.dp : null }; });
-  const tot = rows.reduce((s, r) => s + r.valE, 0), cost = rows.reduce((s, r) => s + r.costE, 0), day = rows.reduce((s, r) => s + (r.dayE || 0), 0);
-  $('#pfUpd').textContent = pfLast ? '· cours du ' + pfLast.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : '';
-  $('#pfSum').innerHTML = `<div><span>Valeur totale</span><b>${fmt(tot)} €</b></div><div><span>Investi</span><b>${fmt(cost)} €</b></div>
-    <div><span>Gain / perte total</span><b class="${cls(tot - cost)}">${sgn(tot - cost)} € (${cost ? sgn((tot / cost - 1) * 100) : '0'} %)</b></div>
-    <div><span>Aujourd'hui</span><b class="${cls(day)}">${sgn(day)} €</b></div><div><span>1 USD en EUR</span><b>${fmt(fx.usdEur, 4)}</b></div>`;
-  $('#pfTable').innerHTML = `<tr><th>Action</th><th>Qté</th><th>Prix d'achat</th><th>Cours actuel</th><th>Jour</th><th>Valeur €</th><th>Gain/perte €</th><th>%</th><th>Poids</th><th></th></tr>` +
-    (rows.length ? rows.map(r => `<tr><td>${logo(r.sym, 20)}<b>${esc(showSym(r.sym))}</b> <span class="muted small">${r.cur}${r.date ? ' · ' + new Date(r.date).toLocaleDateString('fr-FR') : ''}${r.manual != null ? ' · prix manuel' : ''}</span>${r.q && r.q.err ? `<br><span class="warn small">${esc(r.q.err)}</span>` : ''}</td>
-      <td>${+(+r.qty).toFixed(6)}</td><td>${fmt(r.pru)}</td>
-      <td>${editing === r.id ? `<input id="pfEditIn" type="number" step="any" value="${r.manual ?? ''}" placeholder="auto" style="width:90px" aria-label="Prix manuel">` : `${fmt(r.px)}${r.q && r.q.open ? ' <span class="up" title="Marché ouvert">●</span>' : ''}`}</td>
-      <td class="${r.dayP == null ? '' : cls(r.dayP)}">${r.dayP == null ? '–' : sgn(r.dayP) + ' %'}</td>
-      <td>${fmt(r.valE)}</td><td class="${cls(r.pnlE)}"><b>${sgn(r.pnlE)}</b></td><td class="${cls(r.pnlP)}">${sgn(r.pnlP)} %</td><td>${tot ? fmt(r.valE / tot * 100, 1) : 0} %</td>
-      <td class="acts"><button class="ghost" data-live="${esc(r.sym)}" title="Voir le cours">📈</button><button class="ghost" data-edit="${r.id}" title="${editing === r.id ? 'Valider' : 'Forcer un prix manuel'}">${editing === r.id ? '✓' : '✎'}</button><button class="ghost" data-rm="${r.id}" title="Supprimer">✕</button></td></tr>`).join('')
-    : '<tr><td colspan="10" class="muted" style="text-align:left">Ajoute tes achats Revolut ci-dessus : action, quantité, prix d\'achat. Le cours sera ensuite suivi en direct.</td></tr>');
-  const COLORS = ['#3b82f6', '#22c55e', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', '#ec4899', '#84cc16', '#f97316', '#64748b'];
-  let acc = 0; const R = 70, C = 2 * Math.PI * R;
-  const arcs = rows.map((r, i) => { const f = tot ? r.valE / tot : 0; const s = `<circle r="${R}" cx="90" cy="90" fill="none" stroke="${COLORS[i % 10]}" stroke-width="28" stroke-dasharray="${f * C} ${C}" stroke-dashoffset="${-acc * C}" transform="rotate(-90 90 90)"/>`; acc += f; return s; }).join('');
-  $('#pfDonut').innerHTML = rows.length ? `<div class="row wrap" style="gap:20px"><svg width="180" height="180" viewBox="0 0 180 180">${arcs}<text x="90" y="95" text-anchor="middle" fill="#e6ebf5" font-size="14">${fmt(tot, 0)} €</text></svg>
-    <div>${rows.map((r, i) => `<div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${COLORS[i % 10]}"></span> ${logo(r.sym, 16)}${esc(showSym(r.sym))} : ${fmt(tot ? r.valE / tot * 100 : 0, 1)} %</div>`).join('')}</div></div>` : '<p class="muted">Aucune position pour le moment.</p>';
-  if (withChart && $('#view-pf').classList.contains('active')) {
-    const data = Object.keys(S.snaps).sort().map(t => ({ time: t, value: S.snaps[t] }));
-    if (pfHistChart) { try { pfHistChart.remove(); } catch {} }
-    pfHistChart = LightweightCharts.createChart($('#pfHist'), chartOpts);
-    pfHistChart.addAreaSeries({ lineColor: '#3b82f6', topColor: 'rgba(59,130,246,.35)', bottomColor: 'rgba(59,130,246,0)' }).setData(data);
-    $('#pfLegend').innerHTML = legendHTML([['#3b82f6', 'Valeur totale du portefeuille en €', 'area']]);
-  }
-  return tot;
-}
-$('#pfTable').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.rm) { S.pf = S.pf.filter(p => p.id != b.dataset.rm); saveState(); drawPF(true); }
-  if (b.dataset.live) { setLive(b.dataset.live); show('dash'); }
-  if (b.dataset.edit) { const id = +b.dataset.edit;
-    if (editing === id) { const p = S.pf.find(x => x.id === id); const v = $('#pfEditIn').value.trim(); p.manual = v === '' ? null : +v; editing = null; saveState(); renderPF(true); }
-    else { editing = id; drawPF(); $('#pfEditIn')?.focus(); } } });
-$('#pfRefresh').onclick = () => renderPF(true);
-$('#pfCopy') && ($('#pfCopy').onclick = async () => { const txt = JSON.stringify({ version: 1, state: S, sim: ls.get('sim3', null) });
-  try { await navigator.clipboard.writeText(txt); toast('Données copiées : colle-les dans Réglages de la version web'); }
-  catch { const t = document.createElement('textarea'); t.value = txt; t.style.cssText = 'width:100%;height:120px'; $('#pfStore').after(t); t.select(); toast('Copie automatique refusée : sélectionne le texte affiché et copie-le'); } });
 
 // ================== Démarrage ==================
 renderFavList(); renderNewsSyms(); renderExplain(); setStatus(); renderAlertBar(); $('#liveSym').value = showSym(liveSym); $('#liveSym')._updLogo();
