@@ -238,7 +238,7 @@ button:disabled{opacity:.6;cursor:wait}
     <div id="mtfLegend" class="legend"></div>
     <div id="mtfInfo"></div>
   </div>
-  <div class="card"><h3>⭐ Order block parfait : les 4 critères</h3><ol id="mtfRules" class="mtfrules"></ol>
+  <div class="card"><h3>⭐ Order block parfait : les 4 critères (Captain Trading)</h3><ol id="mtfRules" class="mtfrules"></ol>
     <p class="muted small">Chaque critère rempli = 1 étoile. Un OB retouché ou cassé est mort : il n'est plus affiché. Chaque OB indique aussi sa séance de création : Europe (8h–13h Paris), US (14h–22h Paris) ou hors séance. Cette info ne compte pas dans la note.</p></div>
 </section>
 <section id="view-dash" class="view">
@@ -2129,7 +2129,7 @@ const SMC_LEGEND = [['#22c55e', 'Order block haussier (demande)', 'bar'], ['#ef4
 // ===== Focus : 6 actifs, analyse multi-unités 4H → 1m, order blocks notés de 1 à 4 étoiles =====
 const FOCUS = [['NVDA', 'Nvidia'], ['IREN', 'IREN'], ['MSTR', 'MicroStrategy'], ['XAU/USD', 'Or'], ['EUR/USD', 'Euro / dollar'], ['BTC/USD', 'Bitcoin']];
 const MTF = [['4h', '4H', 240], ['1h', '1H', 60], ['15min', '15m', 15], ['5min', '5m', 5], ['1min', '1m', 1]];
-const OB_RULES = ['Imbalance : la 3ᵉ bougie ne touche pas le haut (ou le bas) de la bougie de l\'OB', 'Dans le sens de la tendance en cours', 'L\'OB le plus bas du mouvement (le plus haut pour une vente)', 'Jamais retouché depuis sa création'];
+const OB_RULES = ['Liquidité prise : un point bas (haut pour une vente) a été balayé juste avant / par l\'OB', 'Déplacement avec imbalance : départ impulsif qui laisse un FVG', 'Cassure de structure nette : clôture au-delà du dernier swing (BOS / CHoCH) dans les 10 bougies', 'Frais : zone jamais retestée (on ne la joue qu\'au 1er retour)'];
 const mtfData = {}, mtfRes = {}, mtfErr = {};
 let mtfSym = (() => { try { return localStorage.getItem('tl_mtfSym') || 'NVDA'; } catch { return 'NVDA'; } })(), mtfTf = (() => { try { return localStorage.getItem('tl_mtfTf') || '15min'; } catch { return '15min'; } })();
 let mtfLayers = (() => { try { return JSON.parse(localStorage.getItem('tl_mtfLay')) || null; } catch { return null; } })() || { ob: 1, sr: 1, liq: 1, sw: 1, fib: 1 };
@@ -2176,15 +2176,16 @@ function sessionNow() { const t = Math.floor(Date.now() / 1000), s = sessionOf(t
 function mtfAnalyze(sym, cs, tfMin) {
   const r = smcAnalyze(cs); if (!r) return null;
   const n = cs.length, P = r.P, atr = r.atr, h = cs.map(x => x.high), l = cs.map(x => x.low);
-  // Order blocks notés selon les 5 critères
-  const legOf = ob => { let s = -1; r.ev.forEach(e => { if (e.dir !== ob.dir && e.i < ob.born) s = e.i; }); return s; };
-  r.obs.forEach(ob => { ob.leg = legOf(ob); });
+  // Order blocks notés sur les 4 critères Captain Trading : liquidité, déplacement, structure, fraîcheur
   const obs = r.obs.map(ob => {
     const k = ob.k, c = [false, false, false, false];
-    c[0] = k + 2 < n && (ob.dir > 0 ? l[k + 2] > h[k] : h[k + 2] < l[k]);
-    c[1] = ob.dir === r.trend;
-    const same = r.obs.filter(o => o.dir === ob.dir && o.leg === ob.leg);
-    c[2] = ob.dir > 0 ? ob.bot <= Math.min(...same.map(o => o.bot)) : ob.top >= Math.max(...same.map(o => o.top));
+    // liquidité : sweep repéré entre k-5 et la cassure, ou mèche de la zone OB qui passe sous un ancien point bas (au-dessus d'un ancien haut) encore intact
+    const a = Math.max(0, k - 3), b = Math.min(n - 1, k + 1);
+    const ext = ob.dir > 0 ? Math.min(...l.slice(a, b + 1)) : Math.max(...h.slice(a, b + 1));
+    c[0] = r.sweeps.some(s => s.dir === ob.dir && s.i >= k - 5 && s.i <= ob.born) ||
+      r.sw.some(s => s.t === (ob.dir > 0 ? 'L' : 'H') && s.i < a && s.i >= k - 80 && (ob.dir > 0 ? ext < s.p && Math.min(...l.slice(s.i + 1, a).concat([Infinity])) >= s.p : ext > s.p && Math.max(...h.slice(s.i + 1, a).concat([-Infinity])) <= s.p));
+    c[1] = (k + 2 < n && (ob.dir > 0 ? l[k + 2] > h[k] : h[k + 2] < l[k])) || r.fvgs.some(f => f.dir === ob.dir && f.i0 >= k && f.i0 <= ob.born);
+    c[2] = ob.born - k <= 10;
     let touched = null; for (let j = k + 3; j < n; j++) if (ob.dir > 0 ? l[j] <= ob.top : h[j] >= ob.bot) { touched = j; break; }
     c[3] = touched == null;
     const ses = sessionOf(cs[k].time, tfMin);

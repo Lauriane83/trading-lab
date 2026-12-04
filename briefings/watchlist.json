@@ -16,11 +16,11 @@
     "1m"
   ],
   "analyse": "Pour chaque actif et chaque unité de temps : structure (BOS/CHoCH), supports, résistances, zones de liquidité (BSL/SSL, EQH/EQL, plus haut/bas de la veille), liquidity sweeps, Fibonacci du dernier mouvement (0,5 / 0,618 / 0,786, zone OTE) et order blocks notés de 1 à 5 étoiles.",
-  "ob_parfait_4_criteres": [
-    "Imbalance : la 3e bougie ne touche pas le haut (OB acheteur) ou le bas (OB vendeur) de la bougie de l'OB",
-    "Liquidité créée par la tendance : OB dans le sens de la tendance en cours",
-    "Prendre l'OB le plus bas du mouvement (le plus haut pour une vente)",
-    "Si l'OB a été retouché, il est mort"
-  ],
-  "seance": "Ne compte pas dans la note : indiquer seulement si l'OB a été créé sur le créneau européen (8h-13h Paris), américain (14h-22h Paris) ou hors séance."
+  "seance": "Ne compte pas dans la note : indiquer seulement si l'OB a été créé sur le créneau européen (8h-13h Paris), américain (14h-22h Paris) ou hors séance.",
+  "ob_4_etoiles_captain_trading": [
+    "Liquidité prise : un point bas (haut pour une vente) balayé juste avant / par l'OB",
+    "Déplacement avec imbalance : départ impulsif qui laisse un FVG",
+    "Cassure de structure nette (BOS / CHoCH) dans les 10 bougies",
+    "Frais : zone jamais retestée, jouée au 1er retour uniquement"
+  ]
 }
