@@ -301,6 +301,7 @@ button:disabled{opacity:.6;cursor:wait}
             <option value="live">Partir du cours actuel et simuler le futur</option>
             <option value="replay">Rejouer l'historique réel (suite cachée)</option>
           </select>
+          <select id="simTf" aria-label="Unité de temps"><option value="1day">Jour</option><option value="4h">4H</option><option value="1h">1H</option><option value="15min">15m</option><option value="5min">5m</option><option value="1min">1m</option></select>
           <input id="simCash" type="text" inputmode="decimal" value="10000" style="width:100px" aria-label="Capital de départ">
           <button id="simStart">Nouvelle partie</button>
         </div>
@@ -308,7 +309,7 @@ button:disabled{opacity:.6;cursor:wait}
       <div class="simctrl" id="simCtrls">
         <label>Tendance simulée : <b id="trendV">0 %/an</b><input id="trend" type="range" min="-80" max="80" step="5" value="0"></label>
         <label>Volatilité : <b id="volV">×1,0 (réelle)</b><input id="volm" type="range" min="0.3" max="3" step="0.1" value="1"></label>
-        <div class="row wrap"><span class="muted small">Choc au prochain jour :</span>
+        <div class="row wrap"><span class="muted small">Choc à la prochaine bougie :</span>
           <button class="ghost shock" data-s="10">+10 %</button><button class="ghost shock" data-s="3">+3 %</button>
           <button class="ghost shock" data-s="-3">−3 %</button><button class="ghost shock" data-s="-10">−10 %</button><button class="ghost shock" data-s="-25">Krach −25 %</button>
           <span id="shockV" class="warn small"></span></div>
@@ -338,9 +339,9 @@ button:disabled{opacity:.6;cursor:wait}
       <div id="simRsi" class="chart small"></div>
       <div class="legend"><span><i class="lg-bar" style="--c:#22c55e"></i>Bougie haussière</span><span><i class="lg-bar" style="--c:#ef4444"></i>Bougie baissière</span><span><i class="lg-line" style="--c:#f59e0b"></i>MM20</span><span><i class="lg-line" style="--c:#3b82f6"></i>MM50</span><span><i class="lg-line" style="--c:#8b5cf6"></i>MM200</span><span><i class="lg-dash" style="--c:#8b97ad"></i>Bandes de Bollinger</span><span><i class="lg-line" style="--c:#e6ebf5"></i>RSI 14</span><span>▲ A = achat · ▼ V = vente</span></div>
       <div class="row wrap simctl">
-        <button data-step="1">+1 jour</button>
-        <button data-step="5">+1 semaine</button>
-        <button data-step="21">+1 mois</button>
+        <button class="stepb" data-step="1">+1 jour</button>
+        <button class="stepb" data-step="5">+1 semaine</button>
+        <button class="stepb" data-step="21">+1 mois</button>
         <button id="simPlay">▶ Auto</button>
         <span class="sep"></span>
         <label class="row inl">Montant <input id="simAmt" type="text" inputmode="decimal" value="1000" min="1" step="any" style="width:100px" aria-label="Montant en euros"> €</label>
@@ -2879,6 +2880,7 @@ const mcpErr = e => ({ server_not_connected: 'Ajoute le connecteur Twelve Data d
 function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 function gauss(r) { let u = 0, v = 0; while (!u) u = r(); while (!v) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+const TFMIN = { '4h': 240, '1h': 60, '15min': 15, '5min': 5, '1min': 1 }, monthK = t => typeof t === 'number' ? new Date(t * 1000).toISOString().slice(0, 7) : String(t).slice(0, 7);
 function nextBizDay(d, all7) { const x = new Date(String(d).slice(0, 10) + 'T12:00:00Z'); do { x.setUTCDate(x.getUTCDate() + 1); } while (!all7 && [0, 6].includes(x.getUTCDay())); return iso(x); }
 function demoCandles(sym, n = 400) {
   const r = rng(hash(sym)); let p = 40 + r() * 260; const mu = (r() - 0.35) * 0.6, sig = 0.18 + r() * 0.35, dt = 1 / 252;
@@ -2931,7 +2933,7 @@ const candleStyle = { upColor: '#22c55e', downColor: '#ef4444', borderVisible: f
 const ohlc = c => c.map(({ time, open, high, low, close }) => ({ time, open, high, low, close }));
 function drawChart(el, rsiEl, candles, prevCharts) {
   (prevCharts || []).forEach(c => { try { c.remove(); } catch {} });
-  const ch = LightweightCharts.createChart(el, chartOpts);
+  const ch = LightweightCharts.createChart(el, { ...chartOpts, timeScale: { ...chartOpts.timeScale, timeVisible: typeof candles[0]?.time === 'number' } });
   const cs = ch.addCandlestickSeries(candleStyle); cs.setData(ohlc(candles));
   const c = candles.map(x => x.close); const bb = TA.boll(c);
   ch.addLineSeries({ color: '#f59e0b', lineWidth: 1, priceLineVisible: false, lastValueVisible: false }).setData(lineOf(TA.sma(c, 20), candles));
@@ -3178,23 +3180,24 @@ $('#fReset').onclick = () => { S.fees = { plan: S.fees.plan, comm: 0.25, commMin
 $('#trend').oninput = () => { $('#trendV').textContent = (+$('#trend').value > 0 ? '+' : '') + $('#trend').value + ' %/an'; if (sim) { sim.trend = +$('#trend').value / 100; ls.set('sim3', sim); } };
 $('#volm').oninput = () => { $('#volV').textContent = '×' + fmt(+$('#volm').value, 1) + (+$('#volm').value === 1 ? ' (réelle)' : ''); if (sim) { sim.volm = +$('#volm').value; ls.set('sim3', sim); } };
 $$('.shock').forEach(b => b.onclick = () => { if (!sim) return toast('Lance d\'abord une partie'); if (sim.mode === 'replay') return toast('Les chocs ne s\'appliquent qu\'en mode « cours actuel »');
-  sim.shock = (sim.shock || 0) + +b.dataset.s; ls.set('sim3', sim); $('#shockV').textContent = `Choc prévu : ${sim.shock > 0 ? '+' : ''}${sim.shock} % au prochain jour`; });
+  sim.shock = (sim.shock || 0) + +b.dataset.s; ls.set('sim3', sim); $('#shockV').textContent = `Choc prévu : ${sim.shock > 0 ? '+' : ''}${sim.shock} % à la prochaine bougie`; });
 $('#simMode').onchange = () => { $('#simCtrls').classList.toggle('dim', $('#simMode').value === 'replay'); };
 $('#simStart').onclick = async () => {
-  const sym = normSym($('#simSym').value.replace(' · ', '@')) || simSym, mode = $('#simMode').value, cash = num($('#simCash').value) || 10000;
+  const sym = normSym($('#simSym').value.replace(' · ', '@')) || simSym, mode = $('#simMode').value, tf = $('#simTf').value, tfm = TFMIN[tf] || 0, cash = num($('#simCash').value) || 10000;
   $('#simStart').disabled = true; $('#simStart').textContent = 'Chargement…';
   try {
-    const c = await getCandles(sym, '1day', 400, 3); if (c.length < 120) return toast('Historique trop court pour cette action');
+    const c = await getCandles(sym, tf, tfm ? 2000 : 400, 3); if (c.length < 120) return toast('Historique trop court pour cette action');
     let cur = isCrypto(sym) ? normSym(sym).split('/')[1] : defCur(sym);
     if (mode === 'live' && live) { try { const q = await getQuote(sym, true, 3); if (q.cur) cur = q.cur; const L = c[c.length - 1]; L.close = q.p; L.high = Math.max(L.high, q.p); L.low = Math.min(L.low, q.p); } catch {} }
     await loadFx();
     const lr = []; for (let i = Math.max(1, c.length - 252); i < c.length; i++) lr.push(Math.log(c[i].close / c[i - 1].close));
     const m = lr.reduce((s, x) => s + x, 0) / lr.length, sd = Math.sqrt(lr.reduce((s, x) => s + (x - m) ** 2, 0) / lr.length);
     const avgVol = c.slice(-50).reduce((s, x) => s + x.volume, 0) / 50;
-    const all = mode === 'replay' ? c.slice() : c.slice(-250); const vis = mode === 'replay' ? Math.max(80, c.length - 150) : all.length;
+    const all = mode === 'replay' ? c.slice() : c.slice(tfm ? -600 : -250); const vis = mode === 'replay' ? Math.max(80, c.length - (tfm ? 300 : 150)) : all.length;
+    const bpy = tfm ? (isCrypto(sym) ? 365 * 1440 : 252 * 390) / tfm : (isCrypto(sym) ? 365 : 252);
     sim = { sym, mode, all, vis, start: cash, cash, qty: 0, avg: 0, costEur: 0, realized: 0, trades: [], cur, fxr: cur === 'USD' ? fx.usdEur : 1,
-      sigma: sd * Math.sqrt(isCrypto(sym) ? 365 : 252), dpy: isCrypto(sym) ? 365 : 252, crypto: isCrypto(sym), avgVol, seed: Date.now() % 1e9,
-      trend: +$('#trend').value / 100, volm: +$('#volm').value, shock: 0, realEnd: all.length - 1, usage: {}, fees: 0, fxFees: 0, subs: 0, lastMonth: String(all[vis - 1].time).slice(0, 7) };
+      sigma: sd * Math.sqrt(bpy), dpy: bpy, tf, tfm, crypto: isCrypto(sym), avgVol, seed: Date.now() % 1e9,
+      trend: +$('#trend').value / 100, volm: +$('#volm').value, shock: 0, realEnd: all.length - 1, usage: {}, fees: 0, fxFees: 0, subs: 0, lastMonth: monthK(all[vis - 1].time) };
     ls.set('sim3', sim); $('#shockV').textContent = ''; renderSim();
     toast(mode === 'replay' ? 'Replay : la suite du cours est cachée. À toi de jouer !' : `Partie lancée au vrai cours de ${showSym(sym)} : ${fmt(c[c.length - 1].close)} ${cur}`);
   } catch (e) { toast(mcpErr(e)); } finally { $('#simStart').disabled = false; $('#simStart').textContent = 'Nouvelle partie'; }
@@ -3207,10 +3210,10 @@ function genNext() {
   if (sim.shock) { ret += Math.log(1 + sim.shock / 100); sim.shock = 0; $('#shockV').textContent = ''; }
   const o = L.close * Math.exp(gauss(r) * sg * Math.sqrt(dt) * 0.25), cl = L.close * Math.exp(ret);
   const hi = Math.max(o, cl) * (1 + Math.abs(gauss(r)) * sg * Math.sqrt(dt) * 0.5), lo = Math.min(o, cl) * (1 - Math.abs(gauss(r)) * sg * Math.sqrt(dt) * 0.5);
-  sim.all.push({ time: nextBizDay(L.time, sim.crypto), open: o, high: hi, low: lo, close: cl, volume: Math.round(sim.avgVol * (0.6 + r() * 0.8) * (1 + Math.abs(z) * 0.5)) });
+  sim.all.push({ time: sim.tfm ? L.time + sim.tfm * 60 : nextBizDay(L.time, sim.crypto), open: o, high: hi, low: lo, close: cl, volume: Math.round(sim.avgVol * (0.6 + r() * 0.8) * (1 + Math.abs(z) * 0.5)) });
 }
 function chargeSub() { // abonnement Revolut prélevé à chaque nouveau mois simulé
-  const mk = String(sim.all[sim.vis - 1].time).slice(0, 7), c = feeCfg();
+  const mk = monthK(sim.all[sim.vis - 1].time), c = feeCfg();
   if (mk !== sim.lastMonth) { sim.lastMonth = mk; if (c.sub && c.price) { sim.cash -= c.price; sim.subs += c.price; } }
 }
 function simStep(n) {
@@ -3226,7 +3229,7 @@ const price = () => sim.all[sim.vis - 1].close;
 const pxEur = () => price() * sim.fxr;
 const equity = () => sim.cash + sim.qty * pxEur();
 function feesFor(eur) {
-  const c = feeCfg(), mk = String(sim.all[sim.vis - 1].time).slice(0, 7), u = sim.usage[mk] ||= { orders: 0, fx: 0 };
+  const c = feeCfg(), mk = monthK(sim.all[sim.vis - 1].time), u = sim.usage[mk] ||= { orders: 0, fx: 0 };
   let comm = 0, fxf = 0;
   if (sim.crypto) comm = eur * c.crypto / 100;
   else { comm = u.orders < c.free ? 0 : Math.max(c.commMin, eur * c.comm / 100);
@@ -3253,7 +3256,7 @@ function sell(eur, all) {
 }
 function renderSim() {
   renderFees();
-  if (sim) { $('#simSym').value = showSym(sim.sym); $('#simSym')._updLogo && $('#simSym')._updLogo(); $('#simMode').value = sim.mode; $('#trend').value = Math.round((sim.trend || 0) * 100); $('#volm').value = sim.volm || 1; $('#trend').oninput(); $('#volm').oninput(); $('#simMode').onchange(); }
+  if (sim) { $('#simSym').value = showSym(sim.sym); $('#simSym')._updLogo && $('#simSym')._updLogo(); $('#simMode').value = sim.mode; $('#simTf').value = sim.tf || '1day'; simStepLabels(); $('#trend').value = Math.round((sim.trend || 0) * 100); $('#volm').value = sim.volm || 1; $('#trend').oninput(); $('#volm').oninput(); $('#simMode').onchange(); }
   if (!sim) { $('#simTrades').innerHTML = '<p class="muted">Aucune partie. Choisis une action et clique « Nouvelle partie ».</p>'; return; }
   if (!$('#view-sim').classList.contains('active')) return;
   const c = visC();
@@ -3261,9 +3264,9 @@ function renderSim() {
   const mk = sim.trades.filter(t => t.day <= c[c.length - 1].time).map(t => ({ time: t.day, position: t.side === 'buy' ? 'belowBar' : 'aboveBar',
     color: t.side === 'buy' ? '#22c55e' : '#ef4444', shape: t.side === 'buy' ? 'arrowUp' : 'arrowDown', text: (t.side === 'buy' ? 'A ' : 'V ') + fmt(t.eur, 0) + '€' }));
   if (sim.mode === 'live' && sim.realEnd < c.length - 1) mk.push({ time: c[sim.realEnd].time, position: 'aboveBar', color: '#8b97ad', shape: 'circle', text: 'Aujourd\'hui (réel) → simulé' });
-  r.cs.setMarkers(mk.sort((a, b) => String(a.time).localeCompare(String(b.time))));
+  r.cs.setMarkers(mk.sort((a, b) => typeof a.time === 'number' ? a.time - b.time : String(a.time).localeCompare(String(b.time))));
   const eq = equity(), net = eq - sim.start, feesAll = sim.fees + sim.fxFees + sim.subs, gross = net + feesAll, isSim = sim.mode === 'live' && sim.vis - 1 > sim.realEnd;
-  $('#simDay').textContent = `${c[c.length - 1].time} (${sim.mode === 'replay' ? 'replay' : isSim ? 'simulé' : 'réel'})`;
+  $('#simDay').textContent = `${fmtT(c[c.length - 1].time)} ${sim.tfm ? '· ' + $('#simTf').selectedOptions[0].text + ' ' : ''}(${sim.mode === 'replay' ? 'replay' : isSim ? 'simulé' : 'réel'})`;
   $('#simPrice').textContent = `${fmt(price())} ${sim.cur}${sim.cur !== 'EUR' ? ` ≈ ${fmt(pxEur())} €` : ''}`; $('#simCashV').textContent = fmt(sim.cash) + ' €';
   $('#simPos').innerHTML = sim.qty ? `${fmt(sim.qty, 4)} ${esc(showSym(sim.sym))} = ${fmt(sim.qty * pxEur())} € <span class="${cls(sim.qty * pxEur() - sim.costEur)}">(${sgn((sim.qty * pxEur() / sim.costEur - 1) * 100)} %)</span>` : '—';
   $('#simEq').textContent = fmt(eq) + ' €';
@@ -3274,16 +3277,19 @@ function renderSim() {
   $('#simTrades').innerHTML = `<p class="small">Frais payés : commissions <b>${fmt(sim.fees)} €</b> · change USD/EUR <b>${fmt(sim.fxFees)} €</b> · abonnement <b>${fmt(sim.subs)} €</b></p>` +
     (sells.length ? `<p>Ventes : ${sells.length} · Gagnantes après frais : ${wins} (${fmt(wins / sells.length * 100, 0)} %) · Gain réalisé net : <b class="${cls(sim.realized)}">${sgn(sim.realized)} €</b></p>` : '') +
     (sim.trades.length ? `<table><tr><th>Date</th><th>Ordre</th><th>Montant</th><th>Qté</th><th>Prix</th><th>Frais</th><th>Gain net</th></tr>${[...sim.trades].reverse().map(t =>
-      `<tr><td>${t.day}</td><td class="${t.side === 'buy' ? 'up' : 'down'}">${t.side === 'buy' ? 'Achat' : 'Vente'}</td><td>${fmt(t.eur)} €</td><td>${fmt(t.q, 4)}</td><td>${fmt(t.p)}</td><td>${fmt(t.fee)} €</td><td class="${t.pnl == null ? '' : cls(t.pnl)}">${t.pnl == null ? '' : sgn(t.pnl) + ' €'}</td></tr>`).join('')}</table>` : '<p class="muted">Aucun ordre passé.</p>');
+      `<tr><td>${fmtT(t.day)}</td><td class="${t.side === 'buy' ? 'up' : 'down'}">${t.side === 'buy' ? 'Achat' : 'Vente'}</td><td>${fmt(t.eur)} €</td><td>${fmt(t.q, 4)}</td><td>${fmt(t.p)}</td><td>${fmt(t.fee)} €</td><td class="${t.pnl == null ? '' : cls(t.pnl)}">${t.pnl == null ? '' : sgn(t.pnl) + ' €'}</td></tr>`).join('')}</table>` : '<p class="muted">Aucun ordre passé.</p>');
 }
 $$('[data-step]').forEach(b => b.onclick = () => simStep(+b.dataset.step));
+function simStepLabels() { const m = TFMIN[$('#simTf').value]; const L = m ? ['+1 bougie', '+5 bougies', '+20 bougies'] : ['+1 jour', '+1 semaine', '+1 mois'], N = m ? [1, 5, 20] : [1, 5, 21];
+  $$('.stepb').forEach((b, i) => { b.textContent = L[i]; b.dataset.step = N[i]; }); }
+$('#simTf').onchange = () => { simStepLabels(); if (sim && (sim.tf || '1day') !== $('#simTf').value) toast('Clique « Nouvelle partie » pour jouer dans cette unité de temps'); };
 function stopPlay() { clearInterval(simTimer); simTimer = null; $('#simPlay').textContent = '▶ Auto'; }
 $('#simPlay').onclick = () => { if (simTimer) return stopPlay(); if (!sim) return toast('Lance d\'abord une partie'); simTimer = setInterval(() => simStep(1), 450); $('#simPlay').textContent = '⏸ Pause'; };
 const num = v => parseFloat(String(v).replace(/\s/g, '').replace(',', '.'));
 $('#simBuy').onclick = () => buy(num($('#simAmt').value));
 $('#simSell').onclick = () => sell(num($('#simAmt').value));
 $('#simAll').onclick = () => sell(0, true);
-$('#simAna').onclick = () => { if (!sim) return toast('Lance d\'abord une partie'); const a = analyze(visC()); $('#simAnaOut').innerHTML = a ? analysisHTML(a, showSym(sim.sym) + ' au ' + sim.all[sim.vis - 1].time) : 'Historique insuffisant'; };
+$('#simAna').onclick = () => { if (!sim) return toast('Lance d\'abord une partie'); const a = analyze(visC()); $('#simAnaOut').innerHTML = a ? analysisHTML(a, showSym(sim.sym) + ' au ' + fmtT(sim.all[sim.vis - 1].time)) : 'Historique insuffisant'; };
 
 // ================== Portefeuille relié au marché ==================
 let pfPrices = {}, fx = ls.get('fx', { usdEur: 0.91, t: 0 }), pfHistChart = null, editing = null, pfTimer = null, pfLast = null;
