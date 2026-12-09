@@ -1,180 +1,181 @@
-# 🌅 Briefing pré-ouverture : séance du mercredi 09/12/2026
+# 🌅 Briefing pré-ouverture : séance du jeudi 10/12/2026
 
-*Préparé le mardi 08/12/2026 à 22 h 15 (heure de Paris), juste après la clôture de New York. Données Twelve Data : bougies 5 min (≈ 3 mois pour les actions, ≈ 17 jours pour l'or, l'EUR/USD et le BTC) ; 15m / 1H / 4H reconstruits à partir du 5 min. Ce n'est pas un conseil en investissement.*
+*Préparé le mercredi 09/12/2026 vers 22 h 20 (heure de Paris), juste après la clôture de New York. Données Twelve Data : bougies 5 min (≈ 3 mois pour les actions, ≈ 17 jours pour l'or, l'EUR/USD et le BTC) et 1 min ; 15m / 1H / 4H reconstruits à partir du 5 min. Ce n'est pas un conseil en investissement.*
 
-**Données manquantes / limites** : 1 min complet (600 bougies) pour NVDA et MSTR seulement ; 90 dernières minutes en 1 min pour IREN, l'or, l'EUR/USD et le BTC (déclencheurs 1m à lire en direct). Pas de pré-marché ni d'après-bourse pour les actions, pas de volume pour l'or, l'EUR/USD et le BTC, **pas de calendrier économique** dans les connecteurs. Les OB sont détectés par script (swings fractals, BOS/CHoCH à la clôture) puis relus : **vérifie-les sur ton graphique**. L'or, l'EUR/USD et le BTC cotent toute la nuit : un OB touché avant ton entrée est mort.
+**Données manquantes / limites** : pas de pré-marché ni d'après-bourse pour les actions, pas de volume pour l'or, l'EUR/USD et le BTC, **pas de calendrier économique** dans les connecteurs. Les OB sont détectés par script (swings fractals, BOS/CHoCH à la clôture) puis relus : **vérifie-les sur ton graphique**. L'or, l'EUR/USD et le BTC cotent toute la nuit : un OB touché avant ton entrée est mort.
 
-**Contexte mardi** : NVDA ouvre à 130,70, monte à 132,92 (nouveau PDH), puis se fait rejeter et clôture au plus bas de la fin de séance (129,74). **IREN** casse le plus bas de lundi (12,96), descend à 12,68, puis remonte à 13,33 (CHoCH↑ en 15m). **MSTR** casse 62,32, descend à 60,98, puis remonte à 64,39 (rebond de +5,6 %). **L'or** se fait rejeter sous 3 798,8 (EQH) et termine au plus bas, à 3 758. **L'EUR/USD** se tasse en range haussier, entre 1,0836 et 1,0877. **Le BTC** stagne : rejet à 48 168, plus bas à 46 191, clôture vers 47 470.
+**Contexte mercredi (séance très volatile vers 20 h, probablement la décision de la Fed)** : **NVDA** monte à 134,35 à l'ouverture, retombe à 128,78 à 21 h 20 (juste au-dessus du PDL 128,75), puis remonte et clôture au plus haut, à 132,92. **IREN** gagne +7 % et clôture au plus haut (14,305). **MSTR** ouvre en gap à 67,69, touche 71,10 et clôture à 70,08. **L'or** descend à 3 720 à 20 h 10, puis monte jusqu'à 3 852 (+130 $ en 2 h). **L'EUR/USD** balaie 1,0815, puis remonte au PDH 1,0892. **Le BTC** passe de 47 300 à 51 100 et finit vers 50 190.
 
 ---
 
-## 1. 🥇 EUR/USD : achat au 1er retour dans l'OB 5m 4★ (dans l'OTE)
+## 1. 🥇 EUR/USD : achat au 1er retour dans l'OB 5m 4★ (toutes les unités haussières)
 
 | UT | Structure | Dernier signal |
 |---|---|---|
-| 4H | **Haussière** | CHoCH↑ 1,08340 (07/12) |
-| 1H | **Haussière** | CHoCH↑ 1,08589 (08/12, 16 h) |
-| 15m | Haussière | CHoCH↑ 1,08667 (08/12, 21 h 15) |
-| 5m | Haussière | BOS↑ 1,08659 |
-| 1m | Range serré | 1,08633 – 1,08693 |
+| 4H | **Haussière** | BOS↑ 1,0876 (09/12) |
+| 1H | **Haussière** | CHoCH↑ 1,0871 (09/12, 12 h) |
+| 15m | Haussière | BOS↑ 1,0891 (21 h 45) |
+| 5m | Haussière | BOS↑ 1,0891 (21 h 55) |
+| 1m | Petit repli | CHoCH↓ 1,0888 (22 h 06) |
 
 **Biais global : ACHETEUR.**
 
-- **Résistances / BSL** : 1,08693 · **EQH 1,08756 / 1,08768 / 1,08770 (= PDH)** · 1,08912 (sommet du 07/12) · 1,09259.
-- **Supports / SSL** : **EQL 1,08606 / 1,08618 / 1,08625 / 1,08633** (liquidité à prendre) · EQL 1,08441 / 1,08447 · **1,08362 = PDL** · 1,08116 / 1,08162 (EQL 4H).
-- **Sweeps** : creux 1,08595 puis 1,08556 balayés mardi matin (9 h) avant le CHoCH↑ ; sommet 1,08667 balayé à 21 h 05.
-- **Fibonacci** (1H 1,08362 → 1,08756) : 0,5 = 1,08559 · 0,618 = 1,08513 · 0,786 = 1,08446 → **OTE 1,08446–1,08513** ; prix (1,08642) **au-dessus de l'OTE**.
+- **Résistances / BSL** : **EQH 1,08918 / 1,08925 (= PDH, 2 touches)** · 1,0895–1,0898 (offre 5m du 01/12) · 1,0913–1,0918 · **1,0923 / 1,0926** · EQH 1,0957–1,0958 (4 touches, aimant 4H).
+- **Supports / SSL** : 1,0869 (EQL 1,08689 / 1,08693) · **1,0858** (creux 15m) · EQL **1,08147 / 1,08154 = PDL** · 1,0812 / 1,0790.
+- **Sweeps** : PDL du 08/12 (1,0836) cassé, puis 1,0815 balayé à 20 h 15 ; creux 1,0869 balayé à 19 h 35 avant la reprise.
+- **Fibonacci** (1H 1,08147 → 1,08925) : 0,5 = 1,0854 · 0,618 = 1,0844 · 0,786 = 1,0831 → **OTE 1,0831–1,0844** ; prix (1,0889) **au-dessus de l'OTE**.
 - **OB intacts** :
-  - ⭐⭐⭐⭐ **ACHETEUR 5m 1,08463–1,08486** (08/12, 16 h 30, **US**) : liquidité prise + FVG + BOS + frais ; **dans l'OTE**.
-  - ⭐⭐⭐ ACHETEUR 15m 1,08474–1,08524 (08/12, 16 h 15, US) : FVG + BOS + frais ; dans l'OTE.
-  - ⭐⭐⭐ ACHETEUR 1H 1,08379–1,08589 (08/12, 12 h, EU) : FVG + CHoCH + frais ; recouvre l'OTE.
-  - ⭐⭐⭐⭐ ACHETEUR 4H 1,08116–1,08325 (06/12, 17 h, US) : de fond, loin.
-- **Plan principal (achat)** : on attend la prise des EQL 1,0860x, puis le 1er retour dans **1,08463–1,08486**. Déclencheur 1m : CHoCH↑. Entrée ≈ 1,08480, stop **1,08430** (sous l'OB et les EQL 1,08441), risque 5 pips. Objectifs : 1,08693, puis **1,08756–1,08770 (EQH/PDH)** ≈ **5,5:1**, puis 1,08912.
-- **Scénario alternatif** : si le prix casse et clôture en 15m au-dessus de 1,08770 sans revenir, attendre un retour sur le FVG / OB 5m laissé par la cassure, avec 1,08912 pour cible.
-- **Invalidation** : clôture 1H sous 1,08441 ; on vise alors le PDL 1,08362 (pas de vente, contre le 4H).
+  - ⭐⭐⭐⭐ **ACHETEUR 5m 1,0861–1,0878** (09/12, 21 h 15, **US**) : liquidité prise + FVG + BOS↑ + frais ; hors OTE.
+  - ⭐⭐⭐⭐ ACHETEUR 15m 1,0858–1,0878 (09/12, 21 h 15, US) : même zone, de plus haute unité de temps.
+  - ⭐⭐⭐⭐ VENDEUR 1H 1,0916–1,0926 (01/12, 11 h, EU) : offre sur la cible.
+- **Plan principal (achat)** : laisser le prix prendre les EQH 1,0892 (sweep), puis acheter au 1er retour dans **1,0861–1,0878**. Déclencheur 1m : CHoCH↑. Entrée ≈ 1,0872, stop **1,0855** (sous le creux 1,0858), risque 17 pips. Objectifs : 1,0898, puis **1,0916** ≈ **2,6:1** (1,0926 en extension).
+- **Scénario alternatif** : clôture 15m au-dessus de 1,0898 sans retour → attendre le 1er retour sur l'OB 5m laissé par la cassure, avec 1,0926 pour objectif.
+- **Invalidation** : clôture 1H sous 1,0855 ; on vise alors 1,0815 (pas de vente contre le 4H).
 
 ---
 
-## 2. 🥈 BTC/USD : vente au 1er retour dans l'OB 5m 4★ (après balayage des EQH)
+## 2. 🥈 BTC/USD : achat au 1er retour dans l'OB 5m 4★ post-Fed
 
 | UT | Structure | Dernier signal |
 |---|---|---|
-| 4H | **Baissière** | CHoCH↓ 46 550 (08/12, 13 h) |
-| 1H | **Baissière** | CHoCH↓ 47 258 (08/12, 15 h) |
-| 15m | Baissière | BOS↓ 47 355 |
-| 5m | Rebond | BOS↑ 47 109 (19 h) |
+| 4H | **Haussière** | CHoCH↑ 48 168 (09/12, 5 h) |
+| 1H | **Haussière** | CHoCH↑ 47 839 (09/12, 8 h) |
+| 15m | Repli | CHoCH↓ 50 385 (20 h) |
+| 5m | Haussière | BOS↑ 50 141 (21 h 55) |
+| 1m | Repli | CHoCH↓ 50 095 (22 h 08) |
 
-**Biais global : VENDEUR.** Le rebond 5m est un pullback dans l'OTE.
+**Biais global : ACHETEUR.** Le 15m corrige dans un 4H haussier.
 
-- **Résistances / BSL** : **EQH 47 874 / 47 888** · **48 168 = PDH** · 48 267 · 48 767 (sommet du 07/12, EQH 48 779).
-- **Supports / SSL** : 47 296 / 47 370 (creux 5m) · **46 191 = PDL** · 46 067 · 45 552 · 43 420.
-- **Sweeps** : sommets 47 724 puis 47 817 balayés (19 h et 20 h 35) sans casser 47 888.
-- **Fibonacci** (1H/4H 48 168 → 46 191) : 0,5 = 47 180 · 0,618 = 47 413 · 0,786 = 47 745 → **OTE 47 413–47 745** ; prix (≈ 47 470) **dans l'OTE**.
+- **Résistances / BSL** : EQH 50 225 / 50 319 · 50 533 · **EQH 51 054 / 51 100 (= PDH)** · 51 464 · 52 762.
+- **Supports / SSL** : EQL 49 810 / 49 946 · EQL 49 551 / 49 579 · **EQL 49 123 / 49 220** · EQL 48 452 / 48 504 · 46 831 (PDL).
+- **Sweeps** : sommets 50 909 / 50 995 balayés à 17 h 20 et 18 h 10 (EQH 51 054 / 51 100 intacts) ; creux 49 427 balayé à 20 h 35, d'où part la reprise.
+- **Fibonacci** : jambe 1H 46 831 → 51 100 : **OTE 47 745–48 462** (loin) ; repli 15m 50 533 → 49 220 : OTE 50 032–50 252, prix (50 190) **dedans**.
 - **OB intacts** :
-  - ⭐⭐⭐⭐ **VENDEUR 5m 47 902–48 168** (08/12, 13 h 15, hors séance) : liquidité prise + FVG + CHoCH↓ + frais ; juste au-dessus de l'OTE.
-  - ⭐⭐⭐⭐ ACHETEUR 5m 46 259–46 396 (08/12, 17 h 55, US) : contre-tendance.
-  - ⭐⭐⭐ ACHETEUR 5m 46 808–46 904 (08/12, 18 h 45, US).
-  - ⭐⭐⭐ VENDEUR 15m 48 468–48 736 (07/12, 10 h, EU).
-- **Plan principal (vente)** : mèche au-dessus des EQH 47 888, puis 1er retour dans **47 902–48 168**. Déclencheur 1m : CHoCH↓. Entrée ≈ 47 950, stop **48 280** (au-dessus du PDH), risque ≈ 330. Objectifs : 47 300, puis **46 191 (PDL)** ≈ **5,3:1**.
-- **Scénario alternatif (achat, contre-tendance)** : 1er retour dans 46 259–46 396 après la prise du PDL ; stop 46 150, objectif 46 900–47 300 (≥ 3:1). Petite taille.
-- **Invalidation** : clôture 1H au-dessus de 48 267 ; on vise alors 48 767.
+  - ⭐⭐⭐⭐ **ACHETEUR 5m 49 533–49 895** (09/12, 21 h 15, **US**) : liquidité prise + FVG + BOS↑ + frais.
+  - ⭐⭐⭐⭐ VENDEUR 5m 50 748–50 988 / 15m 50 700–51 054 (09/12, 19 h 45–19 h 50, US) : sous les EQH 51 054 / 51 100.
+  - ⭐⭐⭐⭐ ACHETEUR 5m 48 504–48 587 et 48 133–48 210 (09/12, 12 h 45 et 10 h 45, EU) : **dans / au bord de l'OTE 1H**.
+- **Plan principal (achat)** : prise des EQL 49 810 / 49 946, puis 1er retour dans **49 533–49 895**. Déclencheur 1m : CHoCH↑. Entrée ≈ 49 800, stop **49 380** (sous le sweep 49 427), risque ≈ 420. Objectifs : 50 533, puis **50 750** (bas de l'offre) ≈ **2,3:1** ; 51 100 si l'offre cède.
+- **Scénario alternatif (vente, contre-tendance)** : 1er retour dans 50 748–50 988 avec mèche au-dessus de 50 900, CHoCH↓ en 1m. Stop 51 200, objectif 49 900 (≈ 2,5:1). Petite taille.
+- **Invalidation** : clôture 1H sous 49 123 ; on attend alors l'OTE 1H 48 133–48 587 pour racheter.
 
 ---
 
-## 3. 🥉 NVDA : vente au 1er retour dans l'OB 5m (dans le sens du biais)
+## 3. 🥉 XAU/USD (or) : achat au 1er retour dans l'OB 1H 4★ (après l'explosion post-Fed)
+
+| UT | Structure | Dernier signal |
+|---|---|---|
+| 4H | **Haussière** | BOS↑ 3 798,8 (09/12, 21 h) |
+| 1H | **Haussière** | BOS↑ 3 816,8 (09/12, 21 h) |
+| 15m | Haussière | CHoCH↑ 3 792,3 (21 h 30) |
+| 5m | Haussière | BOS↑ 3 804,6 (21 h 40) |
+| 1m | Repli | CHoCH↓ 3 841,3 (22 h 05) |
+
+**Biais global : ACHETEUR**, mais le prix est très étendu (+130 $ en 2 h).
+
+- **Résistances / BSL** : **3 852,5** (plus haut de la journée et des 3 dernières semaines). Plus rien au-dessus dans les données.
+- **Supports / SSL** : 3 836 · 3 816,6 · 3 798,8 / 3 790 (ancien PDH, cassé) · 3 775 · 3 737,8 · **EQL 3 720,3 / 3 721,2 = PDL**.
+- **Sweeps** : creux du 08/12 (3 754,8) puis 3 747,7 balayés à 20 h 10 jusqu'à 3 720,3, puis reprise en V ; tous les sommets jusqu'à 3 823,6 cassés en clôture.
+- **Fibonacci** (1H 3 720,3 → 3 852,5) : 0,5 = 3 786,4 · 0,618 = 3 770,8 · 0,786 = 3 748,6 → **OTE 3 748,6–3 770,8** ; prix (3 839) **hors OTE**.
+- **OB intacts** :
+  - ⭐⭐⭐⭐ **ACHETEUR 1H 3 781,4–3 790,3** (09/12, 18 h, **US**) : liquidité prise + FVG + BOS↑ + frais ; juste au-dessus de l'OTE (≈ 0,5).
+  - ⭐⭐⭐⭐ ACHETEUR 5m 3 755,9–3 783,3 (09/12, 21 h 15, US) : zone large, **recouvre l'OTE**.
+- **Plan principal (achat)** : 1er retour dans **3 781,4–3 790,3** (probable en Asie ou à l'ouverture européenne). Déclencheur 1m : CHoCH↑. Entrée ≈ 3 788, stop **3 776**, risque 12. Objectifs : 3 816,6, puis **3 852,5** ≈ **5:1**.
+- **Scénario alternatif** : si 3 781 cède, attendre l'OTE 3 749–3 771 (dans l'OB 5m) pour racheter avec un stop à 3 744 ; objectif 3 816 (≈ 2,5:1).
+- **Invalidation** : clôture 1H sous 3 748 (0,786). ⚠️ Volatilité post-Fed : réduis la taille et vérifie à 8 h que la zone n'a pas déjà été touchée.
+
+---
+
+## 4. NVDA : achat dans l'OB 5m 4★ + OTE (contre le 4H, rebond de fin de séance)
 
 | UT | Structure | Dernier signal |
 |---|---|---|
 | 4H | **Baissière** | BOS↓ 136,51 (07/12) |
-| 1H | **Baissière** | BOS↓ 136,51 |
-| 15m | Baissière | CHoCH↓ 130,38 (08/12, 20 h 45) |
-| 5m | Baissière | BOS↓ 130,10 (21 h 25) |
-| 1m | Baissière | clôture au plus bas (129,74) |
+| 1H | Baissière (range 128,78–134,35) | BOS↓ 136,51 |
+| 15m | **Haussière** | CHoCH↑ 132,17 (21 h 45) |
+| 5m | Haussière | CHoCH↑ 132,17 (21 h 55) |
+| 1m | Haussière | BOS↑ 130,63 puis clôture au plus haut (132,92) |
 
-**Biais global : VENDEUR.**
+**Biais global : NEUTRE.** Le 4H reste baissier, mais le 15m s'est retourné après le sweep de 21 h 20 : on joue le rebond, sur une petite taille.
 
-- **Résistances / BSL** : 130,95 · **EQH 131,70 / 131,85** · 132,26 · **132,92 = PDH**.
-- **Supports / SSL** : 129,58 · 129,02 · **128,75 = PDL** · **126,54** (plus bas du 07/12) · 124,50 (creux du 20/11).
-- **Sweeps** : 129,10 balayé à 17 h (rebond), 131,44 balayé à 20 h (rejet = départ de la baisse).
-- **Fibonacci** (4H/1H 141,18 → 126,54) : OTE **135,59–138,05** ; prix **hors OTE** (loin en dessous).
+- **Résistances / BSL** : 133,00 · EQH 133,19 / 133,36 · **EQH 133,60 / 133,64** · 133,96 · **134,35 = PDH** · 137,07–140 (offre 1H).
+- **Supports / SSL** : 132,17 · 130,31 · 129,15 · **EQL 128,75 / 128,78 (PDL, 2 touches)** · 126,54 · 124,50.
+- **Sweeps** : 131,73 balayé à l'ouverture (15 h 30, puis le spike) ; creux 131,10 / 131,74 balayés à 20 h ; descente à 128,78 qui **ne prend pas** les EQL 128,75.
+- **Fibonacci** (5m/15m 128,78 → 133,00) : 0,5 = 130,89 · 0,618 = 130,39 · 0,786 = 129,68 → **OTE 129,68–130,39**.
 - **OB intacts** :
-  - ⭐⭐⭐ **VENDEUR 5m 130,70–130,95** (08/12, 21 h 10, **US**) : FVG + BOS↓ + frais.
-  - ⭐⭐⭐ VENDEUR 5m 131,44–131,70 (08/12, 20 h 20, US) : FVG + CHoCH↓ + frais, sous les EQH 131,70/131,85.
-  - ⭐⭐⭐ VENDEUR 15m 137,67–139,49 (04/12, US) : **dans l'OTE**, loin.
-- **Plan principal (vente)** : 1er retour dans **130,70–130,95** après l'ouverture. Déclencheur 1m : CHoCH↓. Entrée ≈ 130,80, stop **131,15**, risque 0,35. Objectifs : 129,02, puis **128,75 (PDL)** ≈ **5,8:1**, puis 126,54.
-- **Scénario alternatif** : si l'action ouvre en gap au-dessus de 131, vendre dans 131,44–131,70 (après une mèche sur les EQH), avec un stop à 132,00 et 129,02 pour objectif (≈ 4:1).
-- **Invalidation** : clôture 1H au-dessus de 132,92 (PDH).
+  - ⭐⭐⭐⭐ **ACHETEUR 5m 129,76–131,29** (09/12, 21 h 15, **US**) : liquidité prise + FVG + CHoCH↑ + frais ; **la moitié basse est dans l'OTE**.
+  - ⭐⭐⭐⭐ VENDEUR 5m 138,08–139,49 (04/12, US) : loin.
+- **Plan principal (achat)** : pas d'ordre avant 15 h 35. 1er retour dans **129,76–130,39** (OB + OTE). Déclencheur 1m : CHoCH↑. Entrée ≈ 130,30, stop **128,60** (sous les EQL 128,75), risque 1,70. Objectifs : 133,00, puis **134,35** (PDH) ≈ **2,4:1**.
+- **Scénario alternatif (vente)** : ouverture en gap vers 133,6–134,35 avec mèche au-dessus des EQH 133,64, puis CHoCH↓ en 1m ; stop 134,70, objectif 132,17–131,30 (≥ 2:1).
+- **Invalidation** : clôture 15m sous 128,75 ; le biais 4H reprend la main et on vise 126,54.
 
 ---
 
-## 4. IREN : vente dans l'OB 5m situé dans l'OTE (au-dessus des EQH)
+## 5. IREN : achat au retour dans l'OB 5m 4★ (clôture au plus haut)
 
 | UT | Structure | Dernier signal |
 |---|---|---|
 | 4H | **Baissière** | BOS↓ 12,96 (08/12) |
-| 1H | **Baissière** | BOS↓ 12,96 |
-| 15m | Rebond | CHoCH↑ 13,35 (21 h 30) |
-| 5m | Rebond | BOS↑ 13,31 |
+| 1H | **Haussière** | CHoCH↑ 14,16 (09/12, 21 h) |
+| 15m | Haussière | CHoCH↑ 13,94 (21 h 30) |
+| 5m | Haussière | BOS↑ 14,01 (21 h 40) |
+| 1m | Haussière | BOS↑ 14,13 (21 h 52) |
 
-**Biais global : VENDEUR.** Le rebond de fin de séance vise la liquidité au-dessus.
+**Biais global : ACHETEUR à court terme** (1H retourné), mais le 4H reste baissier.
 
-- **Résistances / BSL** : **EQH 13,39 / 13,395 (PDH 13,39)** · **13,48 (triple sommet du 07/12)** · 14,00.
-- **Supports / SSL** : 13,255 · 13,135 / 13,155 · **12,68 = PDL** · 11,34 (creux du 25/11).
-- **Sweep** : PDL du 07/12 (12,96) cassé, puis creux 13,14 balayé à 19 h 35 avant le CHoCH↑.
-- **Fibonacci** (14,00 → 12,68) : 0,5 = 13,34 · 0,618 = 13,50 · 0,786 = 13,72 → **OTE 13,50–13,72** ; prix (13,33) juste sous l'OTE.
+- **Résistances / BSL** : **14,335 = PDH** · 14,37–14,48 (offre 5m) · **14,545** · EQH 14,81 / 14,82 · EQH 14,89 / 14,92.
+- **Supports / SSL** : 13,995 · 13,78 · 13,60 / 13,56 · EQL 13,455 / 13,465 · **13,33 = PDL** · **EQL 13,13 / 13,15** · 12,68.
+- **Sweeps** : creux 13,815 puis 13,715 balayés à 20 h (Fed), puis sommets 13,87 / 13,94 cassés à 20 h 55 et 21 h 05.
+- **Fibonacci** (1H 12,68 → 14,335) : 0,5 = 13,51 · 0,618 = 13,31 · 0,786 = 13,03 → **OTE 13,03–13,31** ; prix (14,305) **hors OTE**.
 - **OB intacts** :
-  - ⭐⭐⭐ **VENDEUR 5m 13,485–13,59** (07/12, 17 h 50, US) : FVG + BOS↓ + frais ; **dans l'OTE**, au-dessus des EQH 13,48.
-  - ⭐⭐⭐ ACHETEUR 5m 13,175–13,21 (08/12, 20 h 55, US) : FVG + BOS↑ + frais.
-  - ⭐⭐⭐ VENDEUR 4H/1H 14,305–14,545 (04/12, US).
-- **Plan principal (vente)** : prise des EQH 13,39 / 13,48, puis 1er retour dans **13,485–13,59**. Déclencheur 1m : CHoCH↓. Entrée ≈ 13,52, stop **13,66**, risque 0,14. Objectifs : 13,15, puis **12,96** ≈ **4:1**, puis 12,68.
-- **Scénario alternatif (achat court)** : 1er retour dans 13,175–13,21, stop 13,13, objectif 13,39–13,48 (≈ 3,5:1).
-- **Invalidation** : clôture 1H au-dessus de 13,72 (0,786).
+  - ⭐⭐⭐⭐ **ACHETEUR 5m 13,725–13,945** (09/12, 21 h 15, **US**) : liquidité prise + FVG + BOS↑ + frais.
+  - ⭐⭐⭐⭐ ACHETEUR 15m 13,465–13,655 (09/12, 20 h 15, US).
+  - ⭐⭐⭐⭐ ACHETEUR 15m 13,15–13,29 (08/12, 20 h 30, US) : **dans l'OTE**, loin.
+  - ⭐⭐⭐ VENDEUR 5m 14,37–14,48 (04/12, US) : juste au-dessus du PDH.
+- **Plan principal (achat)** : 1er retour dans **13,725–13,945**. Déclencheur 1m : CHoCH↑. Entrée ≈ 13,90, stop **13,68**, risque 0,22. Objectifs : 14,335, puis **14,545** ≈ **2,9:1**.
+- **Scénario alternatif (vente rapide)** : prise du PDH 14,335, puis rejet dans 14,37–14,48 (CHoCH↓ en 1m). Stop 14,56, objectif 13,95 (≈ 3:1).
+- **Invalidation** : clôture 1H sous 13,60 ; on regarde alors 13,465–13,655.
 
 ---
 
-## 5. XAU/USD (or) : vente au retour dans l'offre (créneau européen)
+## 6. MSTR : à éviter (OB vendeur collé au prix contre un 1H haussier, OB acheteur à −8 %)
 
 | UT | Structure | Dernier signal |
 |---|---|---|
-| 4H | **Baissière** | CHoCH↓ 3 790,4 (07/12) |
-| 1H | **Baissière** | CHoCH↓ 3 771,5 (08/12, 14 h) |
-| 15m | Baissière | BOS↓ 3 759,5 (22 h) |
-| 5m | Baissière | BOS↓ 3 762,6 |
+| 4H | **Haussière** | CHoCH↑ 66,06 (09/12) |
+| 1H | **Haussière** | CHoCH↑ 65,56 (09/12, 15 h) |
+| 15m | **Baissière** | CHoCH↓ 69,14 (20 h) |
+| 5m | Haussière | CHoCH↑ 69,44 (20 h 55) |
+| 1m | Haussière | CHoCH↑ 69,77 (21 h 56) |
 
-**Biais global : VENDEUR.**
+**Biais global : ACHETEUR**, mais le 15m est contraire et le gap du matin (65,03 → 67,69) n'est pas comblé.
 
-- **Résistances / BSL** : 3 768,5 · 3 771,0 · 3 777,0 / 3 778,9 · **EQH 3 798,8 / 3 799,0 (PDH 3 798,8)** · 3 823,7.
-- **Supports / SSL** : **3 757,0 = PDL** (le prix est dessus) · **3 747,7** (plus bas du 07/12) · 3 712,5 · 3 631 (EQL).
-- **Sweeps** : sommet 3 795,4 balayé à 15 h (début de la baisse), creux 3 766 balayés à 20 h et 20 h 30 sans tenir.
-- **Fibonacci** (1H 3 787,3 → 3 757,0) : 0,5 = 3 772,2 · 0,618 = 3 775,7 · 0,786 = 3 780,8 → **OTE 3 775,7–3 780,8** ; prix **hors OTE**.
+- **Résistances / BSL** : 70,30 · 70,82 · **EQH 71,10 / 71,23 (PDH 71,10)** · 72,225 · 75,40.
+- **Supports / SSL** : EQL 68,27 / 68,36 · 67,76 · **67,62 = PDL** · 65,03 (comblement du gap) · 64,28.
+- **Sweeps** : sommets 70,48 / 70,60 balayés à 17 h 05 et 17 h 15 ; 69,885 balayé à 19 h 15 avant la chute de la Fed.
+- **Fibonacci** (1H 60,96 → 71,10) : 0,5 = 66,03 · 0,618 = 64,83 · 0,786 = 63,13 → **OTE 63,13–64,83** ; prix (70,08) **hors OTE**.
 - **OB intacts** :
-  - ⭐⭐⭐ **VENDEUR 5m 3 763,5–3 768,5** (08/12, 21 h 30, US) : FVG + BOS↓ + frais.
-  - ⭐⭐⭐ VENDEUR 15m 3 771,9–3 777,4 (08/12, 18 h 15, US) : FVG + CHoCH↓ + frais ; **touche l'OTE**.
-  - ⭐⭐⭐ VENDEUR 5m 3 779,9–3 782,0 (08/12, 17 h 25, US) : **dans l'OTE**.
-- **Plan principal (vente)** : 1er retour dans **3 763,5–3 768,5**. Déclencheur 1m : CHoCH↓. Entrée ≈ 3 765, stop **3 771,5**, risque 6,5. Objectif : **3 747,7** ≈ **2,7:1**.
-- **Scénario alternatif** : si l'or casse le PDL 3 757 pendant la nuit puis remonte, vendre dans le 15m 3 771,9–3 777,4 (OTE), avec un stop à 3 783 et 3 757 pour objectif (≈ 3:1).
-- **Invalidation** : clôture 1H au-dessus de 3 787,3. ⚠️ Les zones peuvent être touchées pendant la nuit en Asie : vérifie leur fraîcheur à 8 h.
+  - ⭐⭐⭐⭐ VENDEUR 5m 70,355–70,73 (09/12, 19 h 50, US) : juste au-dessus du prix, **contre** le 1H.
+  - ⭐⭐⭐⭐ **ACHETEUR 15m/5m 64,28–64,85** (08/12, 21 h 45–21 h 55, US) : **dans l'OTE**, mais à −8 %.
+- **Plan (seulement si le prix y va)** : achat au 1er retour dans **64,28–64,85**. Déclencheur 1m : CHoCH↑. Stop 63,90, objectif 67,62 (≈ 4:1).
+- **Vente rapide possible** : 1er retour dans 70,355–70,73, avec stop 71,30 au-dessus des EQH et objectif 68,30 (≈ 2,3:1). Contre-tendance, donc petite taille.
+- **Invalidation** : MSTR suit le BTC. Si le BTC clôture en 1H au-dessus de 51 100, oublier la vente.
 
 ---
 
-## 6. MSTR : à éviter (unités contradictoires, déjà dans l'OTE sans OB frais)
+## 🏆 Classement pour la séance du 10/12
 
-| UT | Structure | Dernier signal |
-|---|---|---|
-| 4H | **Baissière** | BOS↓ 62,32 (08/12) |
-| 1H | **Baissière** | BOS↓ 62,94 |
-| 15m | Baissière | CHoCH↓ 64,53 |
-| 5m | **Haussière** | CHoCH↑ 62,03 puis BOS↑ 64,83 |
-
-**Biais global : VENDEUR**, mais le rebond de +3,4 points depuis 60,98 brouille la lecture.
-
-- **Résistances / BSL** : EQH 65,16 / 65,20 · 65,53 · **EQH 66,04 / 66,08 (PDH 66,04)**.
-- **Supports / SSL** : 64,33 (balayé à 21 h 55) · 62,94 · **60,98 = PDL**.
-- **Sweep** : plus bas du 07/12 (62,32) cassé puis repris ; creux 64,33 balayé à la clôture.
-- **Fibonacci** (1H 66,04 → 60,98) : 0,5 = 63,51 · 0,618 = 64,11 · 0,786 = 64,96 → **OTE 64,11–64,96** ; prix (64,39) **dans l'OTE**, mais aucun OB frais dedans.
-- **OB intacts** :
-  - ⭐⭐⭐ **VENDEUR 5m 66,67–67,02** (04/12, 17 h 15, US) : FVG + BOS↓ + frais, au-dessus des EQH 66,04/66,08.
-  - ⭐⭐⭐ ACHETEUR 5m 61,29–61,59 (08/12, 18 h 05, US) : FVG + CHoCH↑ + frais.
-- **Plan (seulement si le prix y va)** : prise des EQH 66,04/66,08, puis 1er retour dans **66,67–67,02**. Déclencheur 1m : CHoCH↓. Stop 67,30, objectif 64,33 (≈ 4:1).
-- **Alternatif** : achat dans 61,29–61,59, stop 60,90, objectif 62,94 (≈ 3,5:1).
-- **Invalidation** : clôture 1H au-dessus de 67,02. MSTR suit le BTC : si le BTC casse 48 267, oublier la vente.
-
----
-
-## 🏆 Classement pour la séance du 09/12
-
-1. **EUR/USD** : OB 5m 4★ dans l'OTE, aligné avec le 4H et le 1H (achat 1,08463–1,08486).
-2. **BTC/USD** : OB 5m 4★ juste au-dessus des EQH (vente 47 902–48 168).
-3. **NVDA** : biais net, OB 5m 3★ tout près de la clôture (vente 130,70–130,95).
-4. **IREN** : OB 3★ dans l'OTE, mais ~1 % au-dessus du prix.
-5. **XAU/USD** : biais clair, mais les zones risquent d'être touchées pendant la nuit.
-6. **MSTR** : à éviter, unités contradictoires et OB éloigné.
+1. **EUR/USD** : toutes les unités sont haussières, avec un OB 5m/15m 4★ compact juste sous le prix (achat 1,0861–1,0878).
+2. **BTC/USD** : 4H et 1H haussiers, OB 5m 4★ à 0,6 % sous le prix (achat 49 533–49 895).
+3. **XAU/USD** : biais net et OB 1H 4★ avec un ratio de 5:1, mais volatilité post-Fed et prix très étendu.
+4. **NVDA** : OB 4★ + OTE après le sweep, mais contre le 4H (petite taille).
+5. **IREN** : 1H retourné et OB 4★ propre, mais le 4H reste baissier et il y a de l'offre juste au-dessus du PDH.
+6. **MSTR** : à éviter, unités contradictoires et OB acheteur trop loin.
 
 ## 📏 Règles du jour
 
 1. **Aucun ordre dans les 5 premières minutes** (15 h 30–15 h 35 pour les actions ; 8 h–8 h 05 pour l'Europe).
-2. **Annonces macro** : aucun calendrier disponible dans les connecteurs. Vérifie le calendrier économique avant 14 h 30 (statistiques US) ; pas d'entrée 5 minutes avant ou après une annonce.
-3. **Risque max 1–2 % du compte par trade**, stop toujours posé, au plus 2 pertes de suite puis pause.
+2. **Annonces macro** : pas de calendrier dans les connecteurs. Le marché digère la Fed de mercredi soir ; jeudi, inscriptions hebdomadaires au chômage US à 14 h 30 (à confirmer sur ton calendrier). Pas d'entrée 5 minutes avant ou après une annonce.
+3. **Risque max 1–2 % du compte par trade**, stop toujours posé ; après 2 pertes de suite, pause.
 
 ## 🕐 Créneaux (heure de Paris)
 
