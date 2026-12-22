@@ -140,7 +140,7 @@
 - **Alternatif (achat profond)** : 1er retour dans **123,00–124,44** → CHoCH↑ en 1m, entrée 124,40, **stop 121,95**, objectif 132,44. **R ≈ 3,3:1.**
 - **Invalidation** : clôture 15m au-dessus de 142,40 (vente) / sous 121,95 (achat).
 
-## 6. IREN : à éviter (aucun OB à moins de 5 % du prix)
+## 6. IREN : à éviter (OB vendeur le plus proche à +12,7 %)
 
 | UT | Structure | Dernier signal |
 |---|---|---|
